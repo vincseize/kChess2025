@@ -180,6 +180,16 @@ document.addEventListener('DOMContentLoaded', () => {
         window.chessGame = new ChessGame();
     }
 
+    // ★ V1.7.5 : en mode bot, la partie ne démarre qu'au clic sur "Commencer"
+    const bootParams = new URLSearchParams(window.location.search);
+    if (bootParams.get('mode') === 'bot') {
+        const bootGame = window.chessGame?.core || window.chessGame;
+        if (bootGame?.gameState) {
+            bootGame.gameState.gameActive = false;
+            showBotStartGate();
+        }
+    }
+
     // Liaison pour mettre à jour les labels quand le moteur change d'état
     if (window.chessGame?.core) {
         // On intercepte le changement de tour
@@ -217,6 +227,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 1000);
 });
 
+// ★ V1.7.5 : écran d'attente "Commencer" par-dessus l'échiquier (mode bot).
+// Tant qu'il est affiché, gameActive = false : ni l'humain ni le bot ne jouent.
+window.showBotStartGate = function() {
+    const container = document.querySelector('.chess-container');
+    if (!container || document.getElementById('botStartGate')) return;
+
+    const t = (key, fallback) => window.getTranslation?.(key, fallback) || fallback;
+    const gate = document.createElement('div');
+    gate.id = 'botStartGate';
+    gate.style.cssText = 'position:absolute;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);backdrop-filter:blur(2px);border-radius:inherit;';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-success btn-lg shadow';
+    btn.innerHTML = `<i class="bi bi-play-fill me-1" aria-hidden="true"></i>${t('start_game', 'Démarrer la partie')}`;
+    btn.addEventListener('click', () => {
+        gate.remove();
+        const game = window.chessGame?.core || window.chessGame;
+        if (game?.gameState) game.gameState.gameActive = true;
+        ChessEventsManager.updatePlayerLabels();
+        handleBotTurn(); // au cas où le bot est blanc
+    });
+
+    gate.appendChild(btn);
+    container.appendChild(gate);
+};
+
 window.showReplayColorPicker = function() {
     document.getElementById('replayColorPicker')?.remove();
 
@@ -224,13 +261,25 @@ window.showReplayColorPicker = function() {
     const overlay = document.createElement('div');
     overlay.id = 'replayColorPicker';
     overlay.style.cssText = 'position:fixed;inset:0;z-index:20000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px;';
+
+    // ★ V1.7.6 : le bouton Rejouer propose uniquement la couleur choisie
+    // à l'origine (random → random seul, blanc → blanc seul, noir → noir seul)
+    const currentParams = new URLSearchParams(window.location.search);
+    const chosenType = currentParams.get('mode') === 'bot'
+        ? (currentParams.get('trainingColor') || currentParams.get('color') || 'white')
+        : (currentParams.get('color') || 'white');
+    const normalizedType = ['white', 'black', 'random'].includes(chosenType) ? chosenType : 'white';
+
+    const buttons = {
+        white: `<button type="button" data-replay-color="white" class="btn btn-light border" style="flex:1;padding:14px;font-weight:600">♔ ${t('white_player', 'Blancs')}</button>`,
+        black: `<button type="button" data-replay-color="black" class="btn btn-dark" style="flex:1;padding:14px;font-weight:600">♚ ${t('black_player', 'Noirs')}</button>`,
+        random: `<button type="button" data-replay-color="random" class="btn btn-success" style="flex:1;padding:14px;font-weight:600"><i class="bi bi-shuffle me-1" aria-hidden="true"></i>${t('random', 'Aléatoire')}</button>`
+    };
+
     overlay.innerHTML = `
         <div role="dialog" aria-modal="true" aria-labelledby="replayColorTitle" style="width:min(100%,420px);padding:24px;border-radius:16px;background:#fff;text-align:center;box-shadow:0 16px 50px rgba(0,0,0,.35)">
             <h2 id="replayColorTitle" style="margin:0 0 20px;font-size:1.35rem">${t('select_color', 'Choisir votre couleur')}</h2>
-            <div style="display:flex;gap:12px">
-                <button type="button" data-replay-color="white" class="btn btn-light border" style="flex:1;padding:14px;font-weight:600">♔ ${t('white_player', 'Blancs')}</button>
-                <button type="button" data-replay-color="black" class="btn btn-dark" style="flex:1;padding:14px;font-weight:600">♚ ${t('black_player', 'Noirs')}</button>
-            </div>
+            <div style="display:flex;gap:12px">${buttons[normalizedType]}</div>
             <button type="button" data-replay-cancel class="btn btn-link mt-3">${t('cancel', 'Annuler')}</button>
         </div>`;
 
@@ -244,8 +293,10 @@ window.showReplayColorPicker = function() {
         if (!colorButton) return;
 
         const params = new URLSearchParams(window.location.search);
-        params.set('color', colorButton.dataset.replayColor);
-        if (params.get('mode') === 'bot') params.set('trainingColor', colorButton.dataset.replayColor);
+        const trainingType = colorButton.dataset.replayColor;
+        // random → on tire la couleur ici (l'URL doit porter une couleur concrète)
+        params.set('color', trainingType === 'random' ? (Math.random() > 0.5 ? 'white' : 'black') : trainingType);
+        if (params.get('mode') === 'bot') params.set('trainingColor', trainingType);
         window.location.assign(`${window.location.pathname}?${params.toString()}`);
     });
 

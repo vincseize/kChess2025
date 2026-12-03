@@ -257,6 +257,24 @@
 .profile-fide-head p { margin: 0; color: var(--site-text-muted); font-size: 0.82rem; }
 .profile-fide-id { margin-top: 2px !important; font-size: 0.74rem !important; font-variant-numeric: tabular-nums; }
 
+/* ★ V1.8.2 : bouton refresh de la fiche joueur */
+.profile-fide-refresh {
+    flex: 0 0 auto;
+    margin-left: auto;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--site-border);
+    border-radius: 8px;
+    background: var(--site-surface-alt);
+    color: var(--site-text-muted);
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: color 140ms ease, border-color 140ms ease;
+}
+.profile-fide-refresh:hover { color: var(--site-text); border-color: var(--site-text-muted); }
+
 .profile-fide-photo {
     flex: 0 0 auto;
     width: 64px;

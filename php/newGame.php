@@ -184,9 +184,9 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
                                 aria-expanded="false">
                             <?php if ($searchDepth !== null): ?>
                             <span class="bot-search-depth"
-                                  title="<?php echo htmlspecialchars('Profondeur de recherche indiquée : ' . $searchDepth); ?>"
-                                  aria-label="<?php echo htmlspecialchars('Profondeur de recherche indiquée : ' . $searchDepth); ?>">
-                                <?php echo htmlspecialchars((string)$searchDepth); ?>
+                                  title="<?php echo htmlspecialchars(str_replace('{n}', (string)$searchDepth, $translations['search_depth_hint'] ?? 'Profondeur de recherche du bot : {n}')); ?>"
+                                  aria-label="<?php echo htmlspecialchars(str_replace('{n}', (string)$searchDepth, $translations['search_depth_hint'] ?? 'Profondeur de recherche du bot : {n}')); ?>">
+                                <?php echo htmlspecialchars($translations['search_depth'] ?? 'Profondeur'); ?> <?php echo htmlspecialchars((string)$searchDepth); ?>
                             </span>
                             <?php endif; ?>
                             <div class="mode-description">

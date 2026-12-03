@@ -75,6 +75,7 @@
     "pf_recent": "Letzte Suchen",
     "pf_clear_all": "Alle löschen",
     "pf_delete": "Diese Suche löschen",
+    "pf_refresh": "Profil aktualisieren",
     "pf_other_games": "Weitere Partien",
     "pf_zoom": "Vergrößern",
     "pf_close": "Schließen",
@@ -256,5 +257,7 @@
             "clock": "Unbegrenzt",
             "increment": "00:00:00"
         }
-    }
+    },
+    "search_depth": "Tiefe",
+    "search_depth_hint": "Suchtiefe des Bots: {n}"
 }

@@ -1,14 +1,12 @@
 /* chess-board-coordinates.css - Coordonnées a-h / 1-8
    Requis : votre chess-board.js actuel (addCoordinatesLabels) qui pose
    data-coord-horizontal (a-h, rangée du bas) et data-coord-vertical (1-8,
-   colonne de gauche) UNIQUEMENT sur les cases du bord.
+   colonne de droite) UNIQUEMENT sur les cases du bord.
 
-   Comportement :
-   - Mobile (< 768px)      : aux coins, À L'INTÉRIEUR des cases
-                             (chiffre en haut à gauche, lettre en bas à droite), blancs.
-   - Tablette/Desktop      : À L'EXTÉRIEUR du plateau
-                             (lettres au-dessous de la rangée du bas,
-                              chiffres à droite de la colonne... voir plus bas), blancs.
+   Comportement (V1.8) :
+   - Tous supports (mobile, tablette, desktop) : À L'INTÉRIEUR des cases
+     du bord (chiffre en haut à droite, lettre en bas à droite).
+     Plus grandes sur tablette/desktop.
 */
 
 /* ==========================================================
@@ -48,35 +46,25 @@
 }
 
 /* ==========================================================
-   TABLETTE / DESKTOP (>= 768px) : à l'extérieur du plateau
-   Lettres a-h en bas           : sous la rangée du bas
-   Chiffres 1-8 à gauche        : à gauche de la colonne... non,
-   chiffres à DROITE (col marquée data-coord-vertical est col 0 ;
-   votre JS place aussi le label sur col 7 en mode retourné).
-   Pour rester correct dans les deux orientations, on centre
-   les chiffres au milieu du bord SANS croiser : gauche en
-   position noir normal, et si vous préférez la droite,
-   remplacez `left/right` entre les deux blocs commentés.
+   TABLETTE / DESKTOP (>= 768px) : à l'intérieur aussi (V1.8),
+   simplement plus lisibles que sur mobile.
    ========================================================== */
 
 @media (min-width: 768px) {
 
-    /* Chiffres 1-8 à droite, à l'extérieur du plateau, en blanc.
-       Requiert le chess-board.js patché (labels chiffres posés sur la colonne h). */
     .chess-square[data-coord-vertical]::before {
-        top: 50%;
-        right: -20px;
+        top: 3px;
+        right: 4px;
         left: auto;
-        transform: translateY(-50%);
+        transform: none;
         font-size: 0.85rem;
     }
 
-    /* Lettres a-h en bas, à l'extérieur */
     .chess-square[data-coord-horizontal]::after {
-        bottom: -20px;
-        right: auto;
-        left: 50%;
-        transform: translateX(-50%);
+        bottom: 3px;
+        right: 4px;
+        left: auto;
+        transform: none;
         font-size: 0.85rem;
     }
 }

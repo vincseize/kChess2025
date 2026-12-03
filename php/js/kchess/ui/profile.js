@@ -32,6 +32,7 @@ const ProfilePage = {
         pf_recent: 'Recherches récentes',
         pf_clear_all: 'Tout effacer',
         pf_delete: 'Supprimer cette recherche',
+        pf_refresh: 'Actualiser la fiche',
         pf_other_games: 'Autres parties',
         pf_zoom: 'Voir en grand',
         pf_close: 'Fermer',
@@ -299,6 +300,15 @@ const ProfilePage = {
             who.appendChild(cp);
         }
         head.appendChild(who);
+        // ★ V1.8.2 : bouton refresh — recharge la fiche (classement FIDE à jour)
+        const refresh = document.createElement('button');
+        refresh.type = 'button';
+        refresh.className = 'profile-fide-refresh';
+        refresh.title = this.T.pf_refresh || 'Actualiser';
+        refresh.setAttribute('aria-label', (this.T.pf_refresh || 'Actualiser') + ' : ' + (p.name || ''));
+        refresh.innerHTML = '<i class="bi bi-arrow-clockwise" aria-hidden="true"></i>';
+        refresh.addEventListener('click', () => this.loadPlayer(p.id, true));
+        head.appendChild(refresh);
         card.appendChild(head);
 
         const grid = document.createElement('div');

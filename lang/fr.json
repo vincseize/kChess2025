@@ -75,6 +75,7 @@
     "pf_recent": "Recherches récentes",
     "pf_clear_all": "Tout effacer",
     "pf_delete": "Supprimer cette recherche",
+    "pf_refresh": "Actualiser la fiche",
     "pf_other_games": "Autres parties",
     "pf_zoom": "Voir en grand",
     "pf_close": "Fermer",
@@ -256,5 +257,7 @@
             "clock": "Illimité",
             "increment": "00:00:00"
         }
-    }
+    },
+    "search_depth": "Profondeur",
+    "search_depth_hint": "Profondeur de recherche du bot : {n}"
 }

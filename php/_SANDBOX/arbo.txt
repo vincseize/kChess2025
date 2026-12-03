@@ -1,285 +1,292 @@
 Arborescence du dossier : C:\xampp\htdocs\kChess2025
-📄 .gitignore
-📄 README.md
+Généré le : 03/12/2026 18:26
+Version : 1.8.2 | Copy; LRDS 2025-2026
+
+📄 .gitignore (0.3 Ko)
+📄 .htaccess (0.4 Ko)
+📄 README.md (5.4 Ko)
 📁 docs
-  📄 ARCHITECTURE_BOTS.md
-  📄 AUDIT_BOTS.md
-  📄 BOTS_DECISION_FLOWS.md
-  📄 PARTIES_FAVORITES.md
-  📄 README.md
-  📄 echecs_chapitre16.pdf
-  📄 echecs_structureDePions.jpg
+  📄 ARCHITECTURE_BOTS.md (12.4 Ko)
+  📄 AUDIT_BOTS.md (9.4 Ko)
+  📄 BOTS_DECISION_FLOWS.md (16.4 Ko)
+  📄 PARTIES_FAVORITES.md (0.3 Ko)
+  📄 README.md (4.7 Ko)
+  📄 echecs_chapitre16.pdf (1,100.7 Ko)
+  📄 echecs_structureDePions.jpg (102.7 Ko)
 📁 install
-  📄 AGENTS.md
+  📄 AGENTS.md (1.9 Ko)
+  📄 README.md (1.9 Ko)
 📁 lang
-  📄 de.json
-  📄 en.json
-  📄 es.json
-  📄 fr.json
+  📄 de.json (10.8 Ko)
+  📄 en.json (10.1 Ko)
+  📄 es.json (11.0 Ko)
+  📄 fr.json (11.0 Ko)
 📁 php
   📁 _SANDBOX
-    📄 .htaccess
-    📄 arbo.bat
-    📄 arbo.php
-    📄 arbo.txt
-    📄 gen_icons.py
-    📄 gen_icons_chrome.py
-  📄 admin.php
-  📄 app.php
+    📄 .htaccess (0.2 Ko)
+    📄 arbo.bat (0.3 Ko)
+    📄 arbo.php (1.5 Ko)
+    📄 arbo.txt (0.7 Ko)
+    📄 gen_icons.py (1.6 Ko)
+    📄 gen_icons_chrome.py (3.5 Ko)
+  📄 admin.php (27.4 Ko)
+  📄 app.php (8.0 Ko)
   📁 cache
+    📄 .htaccess (0.2 Ko)
     📁 fide
-      📄 0e917c7374809c33523a3ba335887c86.json
-      📄 9d7268c0754db2b28edfd0885c570cb0.json
-      📄 bd72798b7cb5ee4e200aa027e28cccde.json
-  📄 clock.php
+      📄 0e917c7374809c33523a3ba335887c86.json (3.7 Ko)
+      📄 9d7268c0754db2b28edfd0885c570cb0.json (0.1 Ko)
+      📄 bd72798b7cb5ee4e200aa027e28cccde.json (0.4 Ko)
+  📄 clock.php (13.5 Ko)
   📁 config
-    📄 clubs.json
-    📄 ftp-config.example.json
-    📄 ftp-config.json
-    📄 game-config.json
-    📄 parties.json
-  📄 config-loader.php
-  📄 content.php
-  📄 content_mobile.php
+    📄 .htaccess (0.3 Ko)
+    📄 clubs.json (0.4 Ko)
+    📄 ftp-config.example.json (0.7 Ko)
+    📄 ftp-config.json (0.7 Ko)
+    📄 game-config.json (52.6 Ko)
+    📄 parties.json (9.6 Ko)
+  📄 config-loader.php (10.6 Ko)
+  📄 content.php (12.3 Ko)
+  📄 content_mobile.php (11.3 Ko)
   📁 css
-    📄 all.min.css
-    📄 animate.min.css
-    📄 bootstrap-icons.css
-    📄 bootstrap.min.css
-    📄 font-awesome.min.css
+    📄 all.min.css (99.8 Ko)
+    📄 animate.min.css (68.1 Ko)
+    📄 bootstrap-icons.css (93.4 Ko)
+    📄 bootstrap.min.css (227.3 Ko)
+    📄 font-awesome.min.css (23.2 Ko)
     📁 kchess
-      📄 chess-board-animations.css
-      📄 chess-board-base.css
-      📄 chess-board-coordinates.css
-      📄 chess-board-pieces.css
-      📄 chess-board-special.css
-      📄 chess-board-states.css
-      📄 chess-pieces.css
-      📄 clock.css
-      📄 components.css
-      📄 layout.css
-      📄 newGame.css
-      📄 profile.css
-      📄 promotion-modal.css
-      📄 responsive.css
-      📄 utilities.css
-      📄 variables.css
-      📄 welcome-overlay.css
-    📄 lightbox.css
+      📄 chess-board-animations.css (0.6 Ko)
+      📄 chess-board-base.css (1.8 Ko)
+      📄 chess-board-coordinates.css (2.6 Ko)
+      📄 chess-board-pieces.css (1.2 Ko)
+      📄 chess-board-special.css (1.0 Ko)
+      📄 chess-board-states.css (5.6 Ko)
+      📄 chess-pieces.css (2.0 Ko)
+      📄 clock.css (13.9 Ko)
+      📄 components.css (5.7 Ko)
+      📄 layout.css (9.2 Ko)
+      📄 newGame.css (28.3 Ko)
+      📄 profile.css (21.4 Ko)
+      📄 promotion-modal.css (4.8 Ko)
+      📄 responsive.css (3.0 Ko)
+      📄 utilities.css (0.4 Ko)
+      📄 variables.css (0.7 Ko)
+      📄 welcome-overlay.css (1.8 Ko)
+    📄 lightbox.css (3.9 Ko)
     📁 presets
-      📄 preset1.css
-      📄 preset2.css
-      📄 preset3.css
-      📄 preset4.css
-      📄 preset5.css
-      📄 preset6.css
-    📄 responsive.css
-  📄 engine-scripts.php
-  📄 fide.php
-  📄 footer.php
-  📄 header.php
+      📄 preset1.css (1.1 Ko)
+      📄 preset2.css (1.1 Ko)
+      📄 preset3.css (1.1 Ko)
+      📄 preset4.css (1.1 Ko)
+      📄 preset5.css (1.1 Ko)
+      📄 preset6.css (1.1 Ko)
+    📄 responsive.css (1.8 Ko)
+  📄 engine-scripts.php (3.8 Ko)
+  📄 fide.php (5.1 Ko)
+  📄 footer.php (0.1 Ko)
+  📄 header.php (3.3 Ko)
   📁 img
     📁 chesspieces
       📁 wikipedia
-        📄 bB.png
-        📄 bK.png
-        📄 bN.png
-        📄 bP.png
-        📄 bQ.png
-        📄 bR.png
-        📄 wB.png
-        📄 wK.png
-        📄 wN.png
-        📄 wP.png
-        📄 wQ.png
-        📄 wR.png
-    📄 favicon.png
-    📄 icon-192x192.png
-    📄 icon-512x512.png
-    📄 icon.svg
-    📄 opera-game-poster.png
-    📄 opera-game.gif
-  📄 index.php
+        📄 bB.png (1.4 Ko)
+        📄 bK.png (2.9 Ko)
+        📄 bN.png (1.8 Ko)
+        📄 bP.png (0.8 Ko)
+        📄 bQ.png (2.6 Ko)
+        📄 bR.png (0.7 Ko)
+        📄 wB.png (2.3 Ko)
+        📄 wK.png (2.8 Ko)
+        📄 wN.png (2.3 Ko)
+        📄 wP.png (1.5 Ko)
+        📄 wQ.png (3.7 Ko)
+        📄 wR.png (1.1 Ko)
+    📄 favicon.png (2.9 Ko)
+    📄 icon-192x192.png (3.4 Ko)
+    📄 icon-512x512.png (3.4 Ko)
+    📄 icon.svg (1.6 Ko)
+    📄 opera-game-poster.png (28.3 Ko)
+    📄 opera-game.gif (515.8 Ko)
+  📄 index.php (4.9 Ko)
   📁 js
-    📄 bootstrap.bundle.min.js
-    📄 bootstrap.min.js
-    📄 check_device.js
-    📄 html5shiv.js
-    📄 jquery.countTo.js
-    📄 jquery.inview.min.js
-    📄 jquery.js
-    📄 jquery.min.js
+    📄 bootstrap.bundle.min.js (78.8 Ko)
+    📄 bootstrap.min.js (35.1 Ko)
+    📄 check_device.js (13.4 Ko)
+    📄 html5shiv.js (2.3 Ko)
+    📄 jquery.countTo.js (2.4 Ko)
+    📄 jquery.inview.min.js (1.2 Ko)
+    📄 jquery.js (94.1 Ko)
+    📄 jquery.min.js (87.4 Ko)
     📁 kchess
       📁 bots
-        📄 BoardAnalyzer.js
-        📄 BotBase.js
-        📄 BotCore.js
-        📄 ChessScanner.js
-        📄 Evaluator.js
-        📄 LadderBot.js
-        📄 Level_1.js
-        📄 Level_16.js
-        📄 Level_2.js
-        📄 Level_3.js
-        📄 Level_4.js
-        📄 Level_5.js
-        📄 Level_6.js
-        📄 Level_7.js
-        📄 Level_8.js
-        📄 SearchEngine.js
-        📄 bot-test-interface.js
-        📄 game_fonctions.js
-        📄 game_ouverture.js
+        📄 BoardAnalyzer.js (1.5 Ko)
+        📄 BotBase.js (2.1 Ko)
+        📄 BotCore.js (2.3 Ko)
+        📄 ChessScanner.js (2.3 Ko)
+        📄 Evaluator.js (8.7 Ko)
+        📄 LadderBot.js (9.5 Ko)
+        📄 Level_1.js (1.5 Ko)
+        📄 Level_16.js (13.1 Ko)
+        📄 Level_2.js (3.9 Ko)
+        📄 Level_3.js (0.8 Ko)
+        📄 Level_4.js (0.8 Ko)
+        📄 Level_5.js (0.8 Ko)
+        📄 Level_6.js (0.8 Ko)
+        📄 Level_7.js (0.8 Ko)
+        📄 Level_8.js (0.9 Ko)
+        📄 SearchEngine.js (13.0 Ko)
+        📄 bot-test-interface.js (6.9 Ko)
+        📄 game_fonctions.js (33.0 Ko)
+        📄 game_ouverture.js (1.8 Ko)
         📁 unitTests
-          📄 Bot_Process.php
-          📄 Bot_vs_Bot.php
+          📄 Bot_Process.php (4.9 Ko)
+          📄 Bot_vs_Bot.php (11.6 Ko)
           📁 css
-            📄 process-lab.css
-            📄 stress-test.css
+            📄 process-lab.css (9.4 Ko)
+            📄 stress-test.css (7.7 Ko)
           📁 img
-            📄 favicon.png
-            📄 icon-192x192.png
-            📄 icon-512x512.png
+            📄 favicon.png (2.9 Ko)
+            📄 icon-192x192.png (3.4 Ko)
+            📄 icon-512x512.png (3.4 Ko)
           📁 js
-            📄 ArenaAnalyst.js
-            📄 bot-helper.js
-            📄 process-lab.js
-            📄 stress-test-bot.js
-          📄 log_error.php
+            📄 ArenaAnalyst.js (4.2 Ko)
+            📄 bot-helper.js (0.9 Ko)
+            📄 process-lab.js (48.9 Ko)
+            📄 stress-test-bot.js (20.9 Ko)
+          📄 log_error.php (1.6 Ko)
           📁 results
-            📄 stress_test-White_L1-vs-Black_L16-RANDOM.json
-            📄 stress_test-White_L1-vs-Black_L2-RANDOM.json
-            📄 stress_test-White_L1-vs-Black_L2.json
-            📄 stress_test-White_L1-vs-Black_L6-RANDOM.json
-            📄 stress_test-White_L1-vs-Black_L8-RANDOM.json
-            📄 stress_test-White_L16-vs-Black_L1-RANDOM.json
-            📄 stress_test-White_L16-vs-Black_L3-RANDOM.json
-            📄 stress_test-White_L16-vs-Black_L8-RANDOM.json
-            📄 stress_test-White_L2-vs-Black_L1-RANDOM.json
-            📄 stress_test-White_L2-vs-Black_L1.json
-            📄 stress_test-White_L2-vs-Black_L3-RANDOM.json
-            📄 stress_test-White_L2-vs-Black_L3.json
-            📄 stress_test-White_L3-vs-Black_L1.json
-            📄 stress_test-White_L3-vs-Black_L16-RANDOM.json
-            📄 stress_test-White_L3-vs-Black_L2-RANDOM.json
-            📄 stress_test-White_L3-vs-Black_L2.json
-            📄 stress_test-White_L3-vs-Black_L4-RANDOM.json
-            📄 stress_test-White_L3-vs-Black_L4.json
-            📄 stress_test-White_L4-vs-Black_L3-RANDOM.json
-            📄 stress_test-White_L4-vs-Black_L3.json
-            📄 stress_test-White_L4-vs-Black_L5-RANDOM.json
-            📄 stress_test-White_L4-vs-Black_L5.json
-            📄 stress_test-White_L5-vs-Black_L1.json
-            📄 stress_test-White_L5-vs-Black_L2-RANDOM.json
-            📄 stress_test-White_L5-vs-Black_L3-RANDOM.json
-            📄 stress_test-White_L5-vs-Black_L4-RANDOM.json
-            📄 stress_test-White_L5-vs-Black_L4.json
-            📄 stress_test-White_L5-vs-Black_L6-RANDOM.json
-            📄 stress_test-White_L5-vs-Black_L6.json
-            📄 stress_test-White_L6-vs-Black_L1-RANDOM.json
-            📄 stress_test-White_L6-vs-Black_L5-RANDOM.json
-            📄 stress_test-White_L6-vs-Black_L5.json
-            📄 stress_test-White_L6-vs-Black_L7-RANDOM.json
-            📄 stress_test-White_L7-vs-Black_L6-RANDOM.json
-            📄 stress_test-White_L7-vs-Black_L6.json
-            📄 stress_test-White_L7-vs-Black_L8-RANDOM.json
-            📄 stress_test-White_L7-vs-Black_L8.json
-            📄 stress_test-White_L8-vs-Black_L1-RANDOM.json
-            📄 stress_test-White_L8-vs-Black_L1.json
-            📄 stress_test-White_L8-vs-Black_L16-RANDOM.json
-            📄 stress_test-White_L8-vs-Black_L7-RANDOM.json
-            📄 stress_test-White_L8-vs-Black_L7.json
+            📄 stress_test-White_L1-vs-Black_L16-RANDOM.json (3.5 Ko)
+            📄 stress_test-White_L1-vs-Black_L2-RANDOM.json (1.5 Ko)
+            📄 stress_test-White_L1-vs-Black_L2.json (59.3 Ko)
+            📄 stress_test-White_L1-vs-Black_L6-RANDOM.json (1.5 Ko)
+            📄 stress_test-White_L1-vs-Black_L8-RANDOM.json (3.3 Ko)
+            📄 stress_test-White_L16-vs-Black_L1-RANDOM.json (3.3 Ko)
+            📄 stress_test-White_L16-vs-Black_L3-RANDOM.json (2.9 Ko)
+            📄 stress_test-White_L16-vs-Black_L8-RANDOM.json (0.9 Ko)
+            📄 stress_test-White_L2-vs-Black_L1-RANDOM.json (73.1 Ko)
+            📄 stress_test-White_L2-vs-Black_L1.json (59.3 Ko)
+            📄 stress_test-White_L2-vs-Black_L3-RANDOM.json (14.9 Ko)
+            📄 stress_test-White_L2-vs-Black_L3.json (28.1 Ko)
+            📄 stress_test-White_L3-vs-Black_L1.json (0.9 Ko)
+            📄 stress_test-White_L3-vs-Black_L16-RANDOM.json (3.1 Ko)
+            📄 stress_test-White_L3-vs-Black_L2-RANDOM.json (12.9 Ko)
+            📄 stress_test-White_L3-vs-Black_L2.json (55.3 Ko)
+            📄 stress_test-White_L3-vs-Black_L4-RANDOM.json (6.7 Ko)
+            📄 stress_test-White_L3-vs-Black_L4.json (58.6 Ko)
+            📄 stress_test-White_L4-vs-Black_L3-RANDOM.json (15.4 Ko)
+            📄 stress_test-White_L4-vs-Black_L3.json (20.2 Ko)
+            📄 stress_test-White_L4-vs-Black_L5-RANDOM.json (9.6 Ko)
+            📄 stress_test-White_L4-vs-Black_L5.json (2.5 Ko)
+            📄 stress_test-White_L5-vs-Black_L1.json (644.7 Ko)
+            📄 stress_test-White_L5-vs-Black_L2-RANDOM.json (1.4 Ko)
+            📄 stress_test-White_L5-vs-Black_L3-RANDOM.json (1.9 Ko)
+            📄 stress_test-White_L5-vs-Black_L4-RANDOM.json (12.5 Ko)
+            📄 stress_test-White_L5-vs-Black_L4.json (12.7 Ko)
+            📄 stress_test-White_L5-vs-Black_L6-RANDOM.json (0.9 Ko)
+            📄 stress_test-White_L5-vs-Black_L6.json (6.8 Ko)
+            📄 stress_test-White_L6-vs-Black_L1-RANDOM.json (3.3 Ko)
+            📄 stress_test-White_L6-vs-Black_L5-RANDOM.json (0.9 Ko)
+            📄 stress_test-White_L6-vs-Black_L5.json (3.2 Ko)
+            📄 stress_test-White_L6-vs-Black_L7-RANDOM.json (0.9 Ko)
+            📄 stress_test-White_L7-vs-Black_L6-RANDOM.json (0.9 Ko)
+            📄 stress_test-White_L7-vs-Black_L6.json (6.7 Ko)
+            📄 stress_test-White_L7-vs-Black_L8-RANDOM.json (0.9 Ko)
+            📄 stress_test-White_L7-vs-Black_L8.json (6.8 Ko)
+            📄 stress_test-White_L8-vs-Black_L1-RANDOM.json (3.3 Ko)
+            📄 stress_test-White_L8-vs-Black_L1.json (0.9 Ko)
+            📄 stress_test-White_L8-vs-Black_L16-RANDOM.json (0.9 Ko)
+            📄 stress_test-White_L8-vs-Black_L7-RANDOM.json (0.9 Ko)
+            📄 stress_test-White_L8-vs-Black_L7.json (6.9 Ko)
       📁 check
-        📄 checkChess.js
-        📄 checkChessNulle.js
-        📄 checkFenPostion.js
+        📄 checkChess.js (3.9 Ko)
+        📄 checkChessNulle.js (4.6 Ko)
+        📄 checkFenPostion.js (4.8 Ko)
       📁 core
-        📄 board-position.js
-        📄 bot-manager.js
-        📄 chess-board.js
-        📄 chess-game-core.js
-        📄 chess-game.js
-        📄 fen-generator.js
-        📄 game-state.js
-        📄 game-status-manager.js
-        📄 pieces.js
+        📄 board-position.js (0.8 Ko)
+        📄 bot-manager.js (8.6 Ko)
+        📄 chess-board.js (9.7 Ko)
+        📄 chess-game-core.js (3.7 Ko)
+        📄 chess-game.js (7.0 Ko)
+        📄 fen-generator.js (7.3 Ko)
+        📄 game-state.js (3.6 Ko)
+        📄 game-status-manager.js (7.7 Ko)
+        📄 pieces.js (7.1 Ko)
       📁 debug
-        📄 device-logger.js
+        📄 device-logger.js (5.1 Ko)
       📁 ui
-        📄 bot-training-progress.js
-        📄 chess-clock.js
-        📄 chess-events.js
-        📄 chess-game-ui-clipboard.js
-        📄 chess-game-ui-core.js
-        📄 chess-game-ui-modals.js
-        📄 chess-game-ui-move-history.js
-        📄 chess-game-ui-styles.js
-        📄 chess-game-ui-timer.js
-        📄 new-game-handler.js
-        📄 pgn-parser.js
-        📄 profile.js
+        📄 bot-training-progress.js (7.7 Ko)
+        📄 chess-clock.js (18.7 Ko)
+        📄 chess-events.js (13.6 Ko)
+        📄 chess-game-ui-clipboard.js (10.7 Ko)
+        📄 chess-game-ui-core.js (14.4 Ko)
+        📄 chess-game-ui-modals.js (23.2 Ko)
+        📄 chess-game-ui-move-history.js (13.9 Ko)
+        📄 chess-game-ui-styles.js (30.9 Ko)
+        📄 chess-game-ui-timer.js (6.0 Ko)
+        📄 new-game-handler.js (12.9 Ko)
+        📄 pgn-parser.js (10.5 Ko)
+        📄 profile.js (38.5 Ko)
       📁 validators
-        📄 move-executor.js
-        📄 move-handler-core.js
+        📄 move-executor.js (8.2 Ko)
+        📄 move-handler-core.js (7.0 Ko)
         📁 move-pieces
-          📄 move-validator-bishop.js
-          📄 move-validator-king.js
-          📄 move-validator-knight.js
-          📄 move-validator-pawn.js
-          📄 move-validator-queen.js
-          📄 move-validator-rook.js
-          📄 move-validator-sliding.js
-          📄 move-validator.js
-        📄 move-state-manager.js
-        📄 promotion-manager.js
-        📄 special-moves-handler.js
-        📄 validator-interface.js
-    📄 lightbox.min.js
-    📄 mousescroll.js
-    📄 respond.min.js
-    📄 smoothscroll.js
-    📄 wow.min.js
-    📄 zone_navbar.js
-  📄 layoutMobile.php
-  📄 local-only.php
-  📄 manifest.json
-  📄 newGame.php
-  📄 parties_save.php
-  📄 profile.php
-  📄 project_flow_mapper.php
+          📄 move-validator-bishop.js (5.1 Ko)
+          📄 move-validator-king.js (10.4 Ko)
+          📄 move-validator-knight.js (5.3 Ko)
+          📄 move-validator-pawn.js (6.9 Ko)
+          📄 move-validator-queen.js (3.6 Ko)
+          📄 move-validator-rook.js (4.9 Ko)
+          📄 move-validator-sliding.js (3.2 Ko)
+          📄 move-validator.js (5.6 Ko)
+        📄 move-state-manager.js (5.7 Ko)
+        📄 promotion-manager.js (7.3 Ko)
+        📄 special-moves-handler.js (6.8 Ko)
+        📄 validator-interface.js (3.9 Ko)
+    📄 lightbox.min.js (7.6 Ko)
+    📄 mousescroll.js (9.3 Ko)
+    📄 respond.min.js (3.9 Ko)
+    📄 smoothscroll.js (6.4 Ko)
+    📄 wow.min.js (4.7 Ko)
+    📄 zone_navbar.js (2.0 Ko)
+  📄 layoutMobile.php (3.1 Ko)
+  📄 local-only.php (0.6 Ko)
+  📄 manifest.json (0.5 Ko)
+  📄 newGame.php (25.1 Ko)
+  📄 parties_save.php (3.2 Ko)
+  📄 profile.php (20.0 Ko)
+  📄 project_flow_mapper.php (3.0 Ko)
   📁 sounds
-    📄 clock-click.mp3
-    📄 tok.mp3
+    📄 clock-click.mp3 (2.5 Ko)
+    📄 tok.mp3 (16.5 Ko)
   📁 splashscreens
-    📄 splashscreen0.php
-    📄 splashscreen1.php
-  📄 sw.js
-📄 project_analyzer.php
-📄 project_report.json
+    📄 splashscreen0.php (3.7 Ko)
+    📄 splashscreen1.php (3.6 Ko)
+  📄 sw.js (0.2 Ko)
+📄 project_analyzer.php (5.2 Ko)
+📄 project_report.json (11.4 Ko)
 📁 python
-  📄 .gitattributes
-  📄 .gitignore
+  📄 .gitattributes (0.1 Ko)
+  📄 .gitignore (3.0 Ko)
   📁 ChessVision
-    📄 APCS_1_large - Copie.jpg
-    📄 APCS_1_large.jpg
-    📄 APCS_2_large.jpg
-    📄 img_ref.py
-    📄 img_to_fen.py
-    📄 reference_chessboard.jpg
-    📄 simple_chessboard.jpg
-  📄 README.md
+    📄 APCS_1_large - Copie.jpg (107.8 Ko)
+    📄 APCS_1_large.jpg (107.8 Ko)
+    📄 APCS_2_large.jpg (30.0 Ko)
+    📄 img_ref.py (6.4 Ko)
+    📄 img_to_fen.py (10.3 Ko)
+    📄 reference_chessboard.jpg (96.9 Ko)
+    📄 simple_chessboard.jpg (28.6 Ko)
+  📄 README.md (1.3 Ko)
   📁 SANDBOX
-    📄 load_json_sample.py
-    📄 menu_sample.py
-    📄 path_sample.py
-  📄 chess_ICEA_main.py
+    📄 load_json_sample.py (2.3 Ko)
+    📄 menu_sample.py (1.9 Ko)
+    📄 path_sample.py (0.1 Ko)
+  📄 chess_ICEA_main.py (1.1 Ko)
   📁 classes
-    📄 Check_pieces.py
-    📄 ChessUI.py
-    📄 MenuUI.py
-  📄 config.json
+    📄 Check_pieces.py (5.3 Ko)
+    📄 ChessUI.py (15.1 Ko)
+    📄 MenuUI.py (3.9 Ko)
+  📄 config.json (1.2 Ko)
   📁 images
-    📄 chess.png
-    📄 chess_logo.ico
-    📄 icon.png
-📄 todo.md
+    📄 chess.png (1.1 Ko)
+    📄 chess_logo.ico (2.6 Ko)
+    📄 icon.png (1.1 Ko)
+📄 todo.md (2.8 Ko)
