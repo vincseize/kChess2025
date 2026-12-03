@@ -355,7 +355,7 @@ function e(string $s): string {
         .same-details[open] summary { margin-bottom: 6px; }
         .same-details .row-same { opacity: .75; }
         #diffStatus { position: fixed; bottom: 18px; right: 18px; z-index: 10000; display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px; background: #232733; color: #e8e6e3; font-size: .88rem; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
-        #diffStatus .spin { width: 18px; height: 18px; flex: 0 0 auto; border-radius: 50%; border: 3px solid rgba(255,255,255,.2); border-top-color: #10B981; animation: spinspin 1s linear infinite; }
+        #diffStatus .spin, #uploadStatus .spin { width: 18px; height: 18px; flex: 0 0 auto; border-radius: 50%; border: 3px solid rgba(255,255,255,.2); border-top-color: #10B981; animation: spinspin 1s linear infinite; }
         @keyframes spinspin { to { transform: rotate(360deg); } }
         button, .btn { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid #d3d7de; background: #fff; cursor: pointer; }
         button.primary { background: #10B981; border-color: #10B981; color: #fff; font-weight: 700; }
@@ -428,7 +428,7 @@ function e(string $s): string {
             Le marqueur MAINTENANCE, config/ftp-config*.json, _SANDBOX/, cache/ et results/ ne partent jamais.</p>
         </div>
 
-        <form id="uploadForm" method="post" onsubmit="return confirm('Uploader les fichiers cochés vers le serveur ? Aucun transfert automatique : vous choisissez chaque fichier.');">
+        <form id="uploadForm" method="post" onsubmit="return uploadSubmit(this);">
             <h2 id="filesTitle">Fichiers à uploader (<<?= count($allFiles) ?>)</h2>
             <?php foreach ($syncEntries as $idx => $entry): ?>
                 <?php if (!is_array($entry)) continue; $files = sync_files($entry, $projectRoot); ?>
@@ -526,6 +526,18 @@ function e(string $s): string {
                 const up = document.getElementById('btnUpload');
                 if (up) { up.disabled = false; up.title = ''; }
             });
+
+    function uploadSubmit(form) {
+        if (!confirm('Uploader les fichiers cochés vers le serveur ? Aucun transfert automatique : vous choisissez chaque fichier.')) return false;
+        const btn = document.getElementById('btnUpload');
+        if (btn) btn.disabled = true;
+        const box = document.createElement('div');
+        box.id = 'uploadStatus';
+        box.style.cssText = 'position:fixed;bottom:18px;right:18px;z-index:10000;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;background:#232733;color:#e8e6e3;font-size:.88rem;box-shadow:0 10px 30px rgba(0,0,0,.35);';
+        box.innerHTML = '<div class="spin"></div><span>Upload en cours&hellip; ne fermez pas cette page.</span>';
+        document.body.appendChild(box);
+        return true;
+    }
     })();
     </script>
 </body>
