@@ -237,7 +237,9 @@
 .new-game-layout {
     display: grid;
     grid-template-columns: minmax(0, 0.95fr) minmax(390px, 1.05fr);
-    align-items: center;
+    /* ★ Desktop/tablette : le bloc intro (slogan + échiquier) est aligné en haut,
+       au niveau du premier level de droite */
+    align-items: start;
     gap: clamp(36px, 6vw, 82px);
     width: min(1120px, 100%);
     margin: auto;

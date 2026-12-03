@@ -31,6 +31,7 @@ progressivement.
 La durée de la partie, en minutes, correspond au niveau choisi. 
 " -> remonter tt le contenu au niveau du premier level de droite
 cette colonne reste fixe si on scroll pour voir les levels~~ ✅
+- ~~remonter le bloc "La Dame de Bellefontaine / Les échecs, progressivement. / La durée de la partie..." en haut de la page, desktop et tablette~~ ✅ *(V1.8.2 : `align-items: start` sur `.new-game-layout`)*
 
 Lorsqu on on choisit une couleur random, par defaut, que btn rejouer avec random seulement
 idem si choix blanc, ou noir
