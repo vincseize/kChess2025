@@ -46,6 +46,11 @@ $isLocalhost = kchess_is_local();           // ★ V1.7.6
                                         aria-label="<?php echo htmlspecialchars($translations['flip_board']); ?>">
                                     <i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> <span class="flip-board-label"><?php echo htmlspecialchars($translations['flip_board']); ?></span>
                                 </button>
+
+                                <button type="button" class="btn btn-outline-dark btn-sm" id="soundToggle"
+                                        title="<?php echo htmlspecialchars($translations['sound'] ?? 'Son'); ?>">
+                                    <i class="bi bi-volume-up-fill me-1" aria-hidden="true"></i> <span><?php echo htmlspecialchars($translations['sound'] ?? 'Son'); ?></span>
+                                </button>
                             </div>
                         </div>
                     </div>

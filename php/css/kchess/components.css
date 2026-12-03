@@ -246,6 +246,10 @@ footer.bg-dark {
     background-color: var(--site-background) !important;
 }
 
+/* ★ V1.8.3 : toggle son de partie */
+#soundToggle.is-on i { color: var(--success-color); }
+#soundToggle.is-off { opacity: 0.65; }
+
 @media (max-width: 767.98px) {
     .game-actions {
         display: flex !important;

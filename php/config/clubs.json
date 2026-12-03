@@ -1,12 +1,212 @@
 {
-  "_aide": "Un club = un nom + un pays (code fédération FIDE : FRA, ENG, ESP, GER...) + une ville (facultative) + ses joueurs. Un joueur = {\"name\": \"Nom Prénom\", \"fide\": \"code FIDE\"} ; le code FIDE est facultatif (sans code : pas d'Elo ni de fiche). Le club s'affiche sur la fiche d'un joueur dont le code FIDE figure ici. Le filtre pays du profil se base sur le champ country.",
-  "clubs": [
-    {
-      "id": "bellefontaine",
-      "name": "La Dame de Bellefontaine",
-      "country": "FRA",
-      "city": "",
-      "players": []
-    }
-  ]
+    "_aide": "Un club = un nom + un pays (code fédération FIDE : FRA, ENG, ESP, GER...) + une ville (facultative) + ses joueurs. Un joueur = {\"name\": \"Nom Prénom\", \"fide\": \"code FIDE\"} ; le code FIDE est facultatif (sans code : pas d'Elo ni de fiche). Le club s'affiche sur la fiche d'un joueur dont le code FIDE figure ici. Le filtre pays du profil se base sur le champ country.",
+    "clubs": [
+        {
+            "id": "bellefontaine",
+            "name": "La Dame de Bellefontaine",
+            "country": "FRA",
+            "city": "",
+            "players": [
+                {
+                    "name": "CEPISUL Desire"
+                },
+                {
+                    "name": "CHANCEREL Dominique"
+                },
+                {
+                    "name": "FEREOL Sy Jing"
+                }
+            ]
+        },
+        {
+            "id": "arsenal",
+            "name": "Arsenal",
+            "country": "FRA",
+            "city": "",
+            "players": [
+                {
+                    "name": "ABRAHAM David"
+                },
+                {
+                    "name": "ABRAHAM Lucas"
+                },
+                {
+                    "name": "ALEPSA Enzo"
+                },
+                {
+                    "name": "ALEXANDRE Beatrice"
+                },
+                {
+                    "name": "BABIN LEON-VOLNY Jemkah"
+                },
+                {
+                    "name": "BLANCHARD Diego-Francois"
+                },
+                {
+                    "name": "BUISSON Lionel"
+                },
+                {
+                    "name": "CASIMIR Sarah"
+                },
+                {
+                    "name": "CYPRIENNE FONSAT Ethan"
+                },
+                {
+                    "name": "DELIN Daphne"
+                },
+                {
+                    "name": "EL MAGNOUGI Adam"
+                },
+                {
+                    "name": "ELOISE Lenny"
+                },
+                {
+                    "name": "FRANCOIS-HAUGRIN Said"
+                },
+                {
+                    "name": "FRANCOIS-HAUGRIN BUC Swan"
+                },
+                {
+                    "name": "GIACOBBI TORRES Antoine"
+                },
+                {
+                    "name": "GIACOBBI TORRES Hadrien"
+                },
+                {
+                    "name": "LAVAL Yann"
+                },
+                {
+                    "name": "LUCE-ANTOINETTE Ruben"
+                },
+                {
+                    "name": "MILTON Patrick"
+                },
+                {
+                    "name": "PRUDENT Sylvio"
+                },
+                {
+                    "name": "ROY DE BELLEPLAINE Clement"
+                },
+                {
+                    "name": "SALOMON Ally"
+                },
+                {
+                    "name": "SALOMON Nina"
+                },
+                {
+                    "name": "SALOMON Noe"
+                },
+                {
+                    "name": "TORRES Melanie"
+                },
+                {
+                    "name": "VERNEUIL-SAINTE-LUCE Sacha"
+                }
+            ]
+        },
+        {
+            "id": "echecs-anl-e-moun",
+            "name": "Echecs Anlè Moun",
+            "country": "FRA",
+            "city": "",
+            "players": [
+                {
+                    "name": "ABISUR Celia"
+                },
+                {
+                    "name": "AMABLE Roland"
+                },
+                {
+                    "name": "BONIFACE Frederique"
+                },
+                {
+                    "name": "CAI Miko"
+                },
+                {
+                    "name": "GUILLAUME Marvin"
+                },
+                {
+                    "name": "JEAN-LOUIS Lukas"
+                },
+                {
+                    "name": "MERCAN Michelle"
+                },
+                {
+                    "name": "NARDOL Fred"
+                },
+                {
+                    "name": "WEISSLER Ellyjah"
+                },
+                {
+                    "name": "WILLMANN Michel"
+                }
+            ]
+        },
+        {
+            "id": "la-tour-de-pierres",
+            "name": "La Tour de Pierres",
+            "country": "FRA",
+            "city": "",
+            "players": [
+                {
+                    "name": "BEAUCHESNE Martin"
+                },
+                {
+                    "name": "BIMBIN Jilian Jade"
+                },
+                {
+                    "name": "HASLER Maximilian"
+                },
+                {
+                    "name": "HONTARREDE Nadine"
+                },
+                {
+                    "name": "LOUNICI Naim"
+                },
+                {
+                    "name": "ZOZOR Alain"
+                }
+            ]
+        },
+        {
+            "id": "le-roi-sal-een",
+            "name": "Le Roi Saléen",
+            "country": "FRA",
+            "city": "",
+            "players": [
+                {
+                    "name": "BADORC Nino"
+                },
+                {
+                    "name": "BAR Augustin"
+                },
+                {
+                    "name": "BARBOS Taylor"
+                },
+                {
+                    "name": "DIALLO JUST Akile"
+                },
+                {
+                    "name": "FLAUSSE Nathan"
+                },
+                {
+                    "name": "LAPOSTE Emmanuelle"
+                },
+                {
+                    "name": "PRESENT-LADISLAS Mathis"
+                }
+            ]
+        },
+        {
+            "id": "metz-benko-echecs-et-d-eveloppement",
+            "name": "Metz Benko Echecs et Développement",
+            "country": "FRA",
+            "city": "",
+            "players": [
+                {
+                    "name": "SLIWAKOWSKI Nome"
+                }
+            ]
+        }
+    ]
 }

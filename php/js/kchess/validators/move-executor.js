@@ -107,6 +107,7 @@ class MoveExecutor {
             null,
             'castling'
         );
+        window.KchessSound?.play(false); // ★ V1.8.3 : roque = coup simple
         this.completeTurn();
         return true;
     }
@@ -128,6 +129,7 @@ class MoveExecutor {
     }
 
     finalizePromotion(row, col, pieceType, move, selectedPiece, isCapture) {
+        window.KchessSound?.play(isCapture); // ★ V1.8.3
         const square = this.game.board.getSquare(row, col);
         const color = selectedPiece.piece.color;
 
@@ -149,6 +151,7 @@ class MoveExecutor {
     }
 
     finalizeMove(toRow, toCol, move, selectedPiece, isCapture) {
+        window.KchessSound?.play(isCapture); // ★ V1.8.3 : tchok / tchak
         if (this.game.gameState?.recordMove) {
             this.game.gameState.recordMove(
                 selectedPiece.row, selectedPiece.col, toRow, toCol, 

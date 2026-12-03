@@ -32,7 +32,7 @@ if (isset($_GET['new'])) {
     <style>
         :root { --padding-card: clamp(10px, 3vh, 25px); }
         html, body { height: 100%; margin: 0; padding: 0; background: #f8f9fa; overflow-x: hidden; }
-        body { display: flex; flex-direction: column; }
+        body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; /* ★ dvh : le footer reste visible sur tablette paysage (barres navigateur) */ }
         #gameSetupWrapper { flex: 1; display: flex; justify-content: center; align-items: center; width: 100%; padding: 20px 0; }
         .card-main-container { width: 95%; max-width: 500px; background: white; border-radius: 25px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); overflow: hidden; }
 
@@ -80,6 +80,7 @@ if (isset($_GET['new'])) {
         ?>
 
         <script src="js/kchess/core/pieces.js?v=<?php echo $version; ?>"></script>
+        <script src="js/kchess/core/sound-manager.js?v=<?php echo $version; ?>"></script>
         <script src="js/kchess/core/game-state.js?v=<?php echo $version; ?>"></script>
         <script src="js/kchess/core/board-position.js?v=<?php echo $version; ?>"></script>
         <script src="js/kchess/core/chess-board.js?v=<?php echo $version; ?>"></script>
