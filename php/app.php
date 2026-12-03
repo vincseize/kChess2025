@@ -1,7 +1,7 @@
 <?php
 // /php/app.php
 require_once __DIR__ . '/config-loader.php';
-kchess_maintenance_gate();
+if (function_exists('kchess_maintenance_gate')) { kchess_maintenance_gate(); }
 session_start();
 
 // 1. PROTECTION CACHE & CHARGEMENT CONFIG

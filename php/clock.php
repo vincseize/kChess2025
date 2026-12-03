@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/config-loader.php';
-kchess_maintenance_gate();
+if (function_exists('kchess_maintenance_gate')) { kchess_maintenance_gate(); }
 
 $config = loadGameConfig();
 $langCode = $config['current_lang'] ?? 'fr';
