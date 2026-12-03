@@ -70,12 +70,20 @@ V1.8.3
 
 - ~~r et D : moyen de retrouver sur Internet ts les joueurs d un club !?~~ ✅ *(R&D faite → docs/RD_CLUBS.md : FIDE = pas de champ club ; piste n°1 open data FFE (opendata.ffechecs.fr, api-ffe.chessxp.com) ; ECF clubs ; lichess team users / chess.com club members sans codes FIDE)*
 - ~~sur profile : recherche par club et 4 pays des langues dispo~~ ✅ *(champ country dans config/clubs.json + filtre pastilles Tous/France/England/España/Deutschland en mode club, traduit pf_country_* )* 
-- ~~éditeur des clubs dans profile (pas admin)~~ ✅ *(section locale « Clubs — édition locale » sur profile.php, localhost only : collage liste/CSV, fusion par code FIDE ou remplacement)*
-- ~~import joueurs via parsing page tournoi FFE (echecs.asso.fr)~~ ✅ *(URL liste des participants → fetch+parse (UA navigateur, repli SSL) → aperçu clubs cochés + pays → ajout en dur dans clubs.json ; validé tournoi 74370 Martinique, 6 clubs)*
-- restant : recherche membres par « Code du Club » sur Joueurs.aspx (POST WebForms __VIEWSTATE, non implémenté — la voie page tournoi couvre déjà le besoin)
-- ~~bug tablette paysage (partie bot) : sticky footer dépasse en bas, pas de scroll~~ ✅ *(V1.8.3 : `min-height: 100dvh` + flex column sur body dans app.php ; à confirmer sur tablette réelle)*
-- ~~option son pour les parties en cours, tchok/tchak quand une pièce bouge~~ ✅ *(V1.8.3 : sound-manager.js — synthèse Web Audio, pas de mp3 ; move = tchok 1800Hz, capture = tchak ; toggle #soundToggle dans les actions, ON par défaut, persisté localStorage `kchess.sound`, traduit `sound` 4 langues ; hooké sur move-executor : coup, promotion, roque chess960)*
-- idée : page profile sur 3 colonnes, joueurs/clubs à droite (à trancher)
+- restant : intégrer automatiquement les joueurs d un club depuis l open data FFE (alimente clubs.json) — ex: La Dame de Bellefontaine, Martinique
+
+V1.8.3
+
+ UI
+ajouter le Elo lors des parties en cours
+Ensuite 
+re equilibrer les levels entre eux
+
+l1 contre lev supp pas neccessaire car il joue en random
+Par contre l2 l3 etc , par difference de niveau
+stress test resultat sur 200 parties minum un ecart de en gros 60 40%
+
+On touche pas au level 16 pour le moment
 
 V2
 

@@ -140,6 +140,7 @@ $translations = $config['lang'][$lang];
 
 <script>
 window.translations = <?php echo json_encode($translations, JSON_UNESCAPED_UNICODE); ?>;
+window.botsElo = <?php echo json_encode($config['bots_elo'] ?? []); ?>;
 window.getTranslation = (key, def = '') => window.translations[key] || def;
 
 window.updatePlayerLabels = function(isBotGame = false, botColor = null, botLevel = null) {
@@ -152,7 +153,9 @@ window.updatePlayerLabels = function(isBotGame = false, botColor = null, botLeve
         : humanColor === 'white' ? 'black' : 'white';
 
     if (isBotGame) {
-        top.innerHTML = `<i class="bi bi-cpu me-1"></i> ${window.getTranslation('bot_level_label', 'Bot Level')} ${botLevel || 1}`;
+        const botElo = window.botsElo ? window.botsElo[String(botLevel)] : null;
+        const eloTag = botElo ? ` <span class="player-elo">~ ${botElo} Elo</span>` : '';
+        top.innerHTML = `<i class="bi bi-cpu me-1"></i> ${window.getTranslation('bot_level_label', 'Bot Level')} ${botLevel || 1}${eloTag}`;
         bottom.innerHTML = `<i class="bi bi-person me-1"></i> ${window.getTranslation('human_player', 'Human')}`;
     } else {
         top.innerHTML = `<i class="bi bi-person me-1"></i> ${window.getTranslation('black_player', 'Black')}`;

@@ -78,6 +78,11 @@ function sync_files(array $entry, string $root): array {
         $skip = false;
         foreach ($excludes as $ex) {
             if ($ex === '') continue;
+            // `_tmp_*` : préfixe avec wildcard final
+            if (str_ends_with($ex, '*') && str_starts_with($relInEntry, substr($ex, 0, -1))) {
+                $skip = true;
+                break;
+            }
             if ($relInEntry === $ex || str_starts_with($relInEntry, $ex . '/')) {
                 $skip = true;
                 break;

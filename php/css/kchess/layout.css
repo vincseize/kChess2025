@@ -69,6 +69,12 @@ footer {
     color: #f8f9fa;
 }
 
+/* Elo du bot, à côté du label de niveau */
+.player-elo {
+    opacity: 0.75;
+    font-weight: 400;
+}
+
 @media (min-width: 768px) {
     .chess-player-labels {
         max-width: 550px;

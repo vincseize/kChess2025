@@ -60,7 +60,9 @@ class ChessEventsManager {
 
             const labels = { white: t.white || 'Blancs', black: t.black || 'Noirs' };
             const humanLabel = t.human_player || 'Humain';
-            const botLabel = `${t.bot_level_label || 'Bot Level'} ${levelFromUrl}`;
+            const botElo = isBotMode && window.botsElo ? window.botsElo[String(levelFromUrl)] : null;
+            const eloTag = botElo ? ` <span class="player-elo">~ ${botElo} Elo</span>` : '';
+            const botLabel = `${t.bot_level_label || 'Bot Level'} ${levelFromUrl}${eloTag}`;
             topLabel.innerHTML = `<i class="bi ${isBotMode ? 'bi-cpu' : 'bi-person'} me-1"></i> ${isBotMode ? botLabel : labels.black}`;
             bottomLabel.innerHTML = `<i class="bi bi-person me-1"></i> ${isBotMode ? humanLabel : labels.white}`;
             topLabel.className = `badge player-label player-label-${isBotMode ? botColor : 'black'}`;
