@@ -71,6 +71,8 @@ if (isset($_GET['new'])) {
                 echo '<script src="js/kchess/bots/game_fonctions.js?v=' . $version . '"></script>';
                 echo '<script src="js/kchess/bots/game_ouverture.js?v=' . $version . '"></script>';
                 echo '<script src="js/kchess/bots/BotBase.js?v=' . $version . '"></script>';
+                echo '<script src="js/kchess/bots/BoardAnalyzer.js?v=' . $version . '"></script>';
+                echo '<script src="js/kchess/bots/LadderBot.js?v=' . $version . '"></script>';
                 echo '<script src="js/kchess/bots/Evaluator.js?v=' . $version . '"></script>';
                 echo '<script src="js/kchess/bots/SearchEngine.js?v=' . $version . '"></script>';
                 if (file_exists(__DIR__ . "/" . $botPath)) {
