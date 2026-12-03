@@ -420,6 +420,7 @@ function e(string $s): string {
                 <form method="post" style="display:inline;"><button type="submit" name="action" value="test">Tester la connexion</button></form>
                 <span id="btnMaintOn" style="display:inline;"><form method="post" style="display:inline;"><button type="submit" name="action" value="maintenance_on" class="danger">Mettre le site en attente</button></form></span>
                 <span id="btnMaintOff" style="display:none;"><form method="post" style="display:inline;"><button type="submit" name="action" value="maintenance_off" class="primary">Retirer la page d'attente</button></form></span>
+                <button type="submit" form="uploadForm" name="action" value="upload" class="primary">Uploader la sélection</button>
             </div>
             <p class="hint">Séquence recommandée : mettre en attente → uploader → retirer l'attente.<br>
             Le marqueur MAINTENANCE, config/ftp-config*.json, _SANDBOX/, cache/ et results/ ne partent jamais.</p>
@@ -451,10 +452,7 @@ function e(string $s): string {
                     <?php endif; ?>
                 </fieldset>
             <?php endforeach; ?>
-            <div class="toolbar">
-                <button type="submit" name="action" value="upload" class="primary">Uploader la sélection</button>
-                <span class="hint">Cases pré-cochées : uniquement les fichiers absents ou différents du serveur.</span>
-            </div>
+            <p class="hint">Cases pré-cochées : uniquement les fichiers absents ou différents du serveur. Le bouton « Uploader la sélection » se trouve dans la barre du haut.</p>
         </form>
     <?php endif; ?>
 
