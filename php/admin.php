@@ -7,6 +7,7 @@
 
 require_once __DIR__ . '/local-only.php';
 require_once __DIR__ . '/config-loader.php';
+$gameConfig = loadGameConfig();
 
 if (!kchess_is_local()) {
     http_response_code(403);
@@ -421,6 +422,7 @@ function e(string $s): string {
                 <span id="btnMaintOn" style="display:inline;"><form method="post" style="display:inline;"><button type="submit" name="action" value="maintenance_on" class="danger">Mettre le site en attente</button></form></span>
                 <span id="btnMaintOff" style="display:none;"><form method="post" style="display:inline;"><button type="submit" name="action" value="maintenance_off" class="primary">Retirer la page d'attente</button></form></span>
                 <button type="submit" form="uploadForm" name="action" value="upload" class="primary" id="btnUpload" disabled title="Désactivé tant que la comparaison locale ↔ serveur n'est pas terminée">Uploader la sélection</button>
+                <span class="hint" style="align-self:center;">Version <strong>v<?= e($gameConfig['version'] ?? '?') ?></strong></span>
             </div>
             <p class="hint">Séquence recommandée : mettre en attente → uploader → retirer l'attente.<br>
             Le marqueur MAINTENANCE, config/ftp-config*.json, _SANDBOX/, cache/ et results/ ne partent jamais.</p>
