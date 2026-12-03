@@ -66,6 +66,7 @@
     "training_done": "completed",
     "training_pending": "not completed",
     "reset_level": "Reset level",
+    "elo_estimate": "Bot Elo estimate",
     "reset_confirm": "Reset Level {level}?\n\nAll wins (White, Black, Random) are set back to 0.\nLevel {next} will be locked again.",
     "reset_done": "Level {level} reset: wins set back to 0.",
     "profile_search_hint": "Enter a FIDE ID (digits) or a name, then press Enter.",

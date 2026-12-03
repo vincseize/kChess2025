@@ -66,6 +66,7 @@
     "training_done": "terminé",
     "training_pending": "à faire",
     "reset_level": "Réinitialiser le niveau",
+    "elo_estimate": "Estimation Elo du bot",
     "reset_confirm": "Réinitialiser le Level {level} ?\n\nLes victoires (Blancs, Noirs, Aléatoire) sont remises à 0.\nLe Level {next} sera à nouveau verrouillé.",
     "reset_done": "Level {level} réinitialisé : victoires remises à 0.",
     "profile_search_hint": "Entrez un code FIDE (chiffres) ou un nom, puis Entrée.",

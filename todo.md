@@ -49,12 +49,12 @@ a b c d e f g h 1 2 3 4 5 6 7 8
 
 V1.8.1
 
-faire une estimation en elo, des levels 1 a 8
+- ~~faire une estimation en elo, des levels 1 a 8~~ ✅ *(game-config.json → `bots_elo` : badge `~ xxx Elo` dans l'accordéon des levels)*
 
 V1.8.2
 
-idealement levels 0 pas de elo ?
-level 8 1400 elo !?
+- ~~idealement levels 0 pas de elo ?~~ ✅ *(level 0 = humain, pas de badge)*
+- ~~level 8 1400 elo !?~~ ✅ *(L8 = 1400 ; L16 = 1600)*
 
 V1.8.2
 

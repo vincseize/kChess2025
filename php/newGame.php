@@ -196,7 +196,14 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
                                 <div class="mode-difficulty">
                                     <?php
                                         echo htmlspecialchars($botData['description'] ?? ($translations['computer_player'] ?? 'Ordinateur') . " " . $levelNum);
+                                        $botElo = $config['bots_elo'][$levelNum] ?? null;
                                     ?>
+                                    <?php if ($botElo !== null): ?>
+                                    <span class="bot-elo"
+                                          title="<?php echo htmlspecialchars($translations['elo_estimate'] ?? 'Estimation Elo du bot'); ?>">
+                                        ~ <?php echo (int)$botElo; ?> Elo
+                                    </span>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                             <div class="level-lock" aria-hidden="true" hidden>

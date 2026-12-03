@@ -547,6 +547,22 @@
     pointer-events: none;
 }
 
+/* ★ V1.8.1 : badge d'estimation Elo à côté de la description du level */
+.bot-elo {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 7px;
+    border: 1px solid color-mix(in srgb, var(--success-color) 45%, transparent);
+    border-radius: 9px;
+    color: var(--success-color);
+    background: color-mix(in srgb, var(--success-color) 10%, transparent);
+    font-size: 0.66rem;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
 .game-mode-btn:hover {
     border-color: var(--primary-color);
     filter: brightness(1.12);
