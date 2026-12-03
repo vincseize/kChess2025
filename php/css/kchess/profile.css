@@ -784,7 +784,11 @@ button.profile-club-player:focus-visible { border-color: var(--success-color); o
 .clubs-local-field span { color: var(--site-text-muted, #666); }
 .clubs-local-field input[type="url"],
 .clubs-local-field select,
-.clubs-local-field textarea { font: inherit; font-size: 0.85rem; padding: 8px 10px; border: 1px solid var(--site-border, rgba(0,0,0,.2)); border-radius: 8px; background: var(--site-bg, #fff); color: inherit; width: 100%; box-sizing: border-box; }
+.clubs-local-field textarea { font: inherit; font-size: 0.85rem; padding: 8px 10px; border: 1px solid var(--site-border, rgba(0,0,0,.2)); border-radius: 8px; background: var(--site-surface-alt, #fff); color: var(--site-text, #111); width: 100%; box-sizing: border-box; }
+.clubs-local-field ::placeholder { color: var(--site-text-muted, #666); opacity: 0.8; }
+.clubs-local-field input:focus,
+.clubs-local-field select:focus,
+.clubs-local-field textarea:focus { border-color: var(--success-color); outline: none; }
 .clubs-local-field textarea { resize: vertical; font-family: monospace; white-space: pre; }
 .clubs-local-field--narrow { max-width: 260px; }
 .clubs-local-check { font-size: 0.8rem; display: flex; align-items: center; gap: 8px; }
