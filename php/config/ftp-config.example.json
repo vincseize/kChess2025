@@ -1,0 +1,28 @@
+{
+    "host": "ftp.exemple.com",
+    "port": 21,
+    "ssl": false,
+    "timeout": 20,
+    "user": "utilisateur_ftp",
+    "pass": "mot_de_passe_ftp",
+    "remote_root": "/charlychess",
+    "maintenance_marker": "MAINTENANCE",
+    "sync": [
+        {
+            "local": "php/",
+            "remote": "/",
+            "exclude": [
+                "_SANDBOX/",
+                "cache/",
+                "admin.php",
+                "project_flow_mapper.php",
+                "config/ftp-config.json",
+                "config/ftp-config.example.json"
+            ]
+        },
+        {
+            "local": "lang/",
+            "remote": "/lang/"
+        }
+    ]
+}

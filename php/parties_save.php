@@ -1,6 +1,7 @@
 <?php
 // parties_save.php — ajoute une partie dans config/parties.json (LOCALHOST uniquement)
 require_once __DIR__ . '/local-only.php';
+kchess_maintenance_gate();
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 

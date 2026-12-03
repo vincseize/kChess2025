@@ -58,8 +58,8 @@ V1.8.2
 
 V1.8.2
 
-Panel admin en local pour upload fichier en ftp, via config json
-une page d attente, Genre site in release, le temps de l upload
+- ~~Panel admin en local pour upload fichier en ftp, via config json~~ ✅ *(php/admin.php, localhost only, liste `sync` de config/ftp-config.json ; credentials gitignoreés)*
+- ~~une page d attente, Genre site in release, le temps de l upload~~ ✅ *(marqueur MAINTENANCE posé/retiré par le panel → 503 "Site en cours de mise à jour" sur tous les points d'entrée)*
 
 V2
 

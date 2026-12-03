@@ -2,6 +2,7 @@
 // profile.php
 require_once __DIR__ . '/config-loader.php';
 require_once __DIR__ . '/local-only.php';
+kchess_maintenance_gate();
 $isLocal = kchess_is_local();
 $config = loadGameConfig();
 $currentLang = $config['current_lang'] ?? 'fr';

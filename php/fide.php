@@ -5,6 +5,8 @@
 // Les réponses sont gardées 24 h dans php/cache/fide/ pour ménager le service.
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
+require_once __DIR__ . '/config-loader.php';
+kchess_maintenance_gate();
 
 const FIDE_API_BASE = 'https://lichess.org/api/fide';
 const FIDE_CACHE_TTL = 86400;

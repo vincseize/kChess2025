@@ -1,0 +1,360 @@
+<?php
+// admin.php — Panel admin LOCAL de déploiement FTP (V1.8.2)
+// Accessible uniquement depuis la machine de l'administrateur (localhost).
+// Pose/retire le marqueur MAINTENANCE sur le serveur distant (page d'attente
+// "site in release" affichée par kchess_maintenance_gate()), puis upload les
+// fichiers sélectionnés selon la liste `sync` de config/ftp-config.json.
+
+require_once __DIR__ . '/local-only.php';
+require_once __DIR__ . '/config-loader.php';
+
+if (!kchess_is_local()) {
+    http_response_code(403);
+    exit('403 — Panel réservé au localhost.');
+}
+
+// Anti-CSRF : un POST ne vient que du localhost lui-même.
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $originHost = '';
+    foreach (['HTTP_ORIGIN', 'HTTP_REFERER'] as $key) {
+        if (!empty($_SERVER[$key])) {
+            $originHost = parse_url($_SERVER[$key], PHP_URL_HOST) ?? '';
+            break;
+        }
+    }
+    $originHost = strtolower((string)$originHost);
+    if ($originHost !== '' && !in_array($originHost, ['localhost', '127.0.0.1', '[::1]'], true)) {
+        http_response_code(403);
+        exit('403 — Origine non autorisée.');
+    }
+}
+
+$projectRoot = dirname(__DIR__);
+$configPath = __DIR__ . '/config/ftp-config.json';
+$examplePath = __DIR__ . '/config/ftp-config.example.json';
+
+$ftpConfig = null;
+$configError = null;
+if (is_file($configPath)) {
+    $ftpConfig = json_decode((string)file_get_contents($configPath), true);
+    if (!is_array($ftpConfig)) {
+        $configError = 'config/ftp-config.json est invalide (JSON illisible).';
+    } elseif (empty($ftpConfig['host']) || empty($ftpConfig['user']) || !isset($ftpConfig['remote_root'])) {
+        $configError = 'config/ftp-config.json est incomplet : host, user et remote_root sont requis.';
+    }
+} else {
+    $configError = 'Créez config/ftp-config.json à partir de config/ftp-config.example.json.';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// Fonctions FTP
+// ═══════════════════════════════════════════════════════════════
+
+/** Liste les fichiers d'une entrée `sync` (chemins relatifs à la racine du projet). */
+function sync_files(array $entry, string $root): array {
+    $localBase = $root . '/' . trim($entry['local'], '/');
+    if (!is_dir($localBase)) {
+        return [];
+    }
+    $prefixLen = strlen($root . '/');
+    $excludes = array_map(fn($e) => trim(str_replace('\\', '/', (string)$e), '/'), $entry['exclude'] ?? []);
+    $out = [];
+    $iterator = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($localBase, FilesystemIterator::SKIP_DOTS)
+    );
+    foreach ($iterator as $file) {
+        if (!$file->isFile()) continue;
+        $path = str_replace('\\', '/', $file->getPathname());
+        $rel = substr($path, $prefixLen);              // ex. php/app.php
+        $relInEntry = substr($path, strlen($localBase) + 1); // ex. app.php
+        $skip = false;
+        foreach ($excludes as $ex) {
+            if ($ex === '') continue;
+            if ($relInEntry === $ex || str_starts_with($relInEntry, $ex . '/')) {
+                $skip = true;
+                break;
+            }
+        }
+        if ($skip) continue;
+        $out[] = [
+            'rel' => $rel,
+            'rel_in_entry' => $relInEntry,
+            'size' => $file->getSize(),
+            'mtime' => $file->getMTime(),
+        ];
+    }
+    usort($out, fn($a, $b) => strcmp($a['rel'], $b['rel']));
+    return $out;
+}
+
+/** Chemin distant complet d'un fichier, selon son entrée `sync`. */
+function remote_path_for(array $entry, string $relInEntry, array $cfg): string {
+    return rtrim($cfg['remote_root'], '/') . '/'
+        . trim($entry['remote'], '/') . ($entry['remote'] === '/' ? '' : '/')
+        . $relInEntry;
+}
+
+/** Connexion FTP ; retourne [stream|null, message]. */
+function ftp_connect_cfg(array $cfg): array {
+    if (!function_exists('ftp_connect')) {
+        return [null, "L'extension FTP de PHP est désactivée (ext/ftp)."];
+    }
+    $timeout = (int)($cfg['timeout'] ?? 20);
+    $stream = !empty($cfg['ssl']) && function_exists('ftp_ssl_connect')
+        ? @ftp_ssl_connect($cfg['host'], (int)($cfg['port'] ?? 21), $timeout)
+        : @ftp_connect($cfg['host'], (int)($cfg['port'] ?? 21), $timeout);
+    if (!$stream) {
+        return [null, "Connexion impossible à {$cfg['host']}:" . ($cfg['port'] ?? 21) . '.'];
+    }
+    if (!@ftp_login($stream, (string)$cfg['user'], (string)($cfg['pass'] ?? ''))) {
+        ftp_close($stream);
+        return [null, 'Identifiants FTP refusés.'];
+    }
+    @ftp_pasv($stream, true);
+    return [$stream, null];
+}
+
+/** Crée les dossiers distants manquants d'un chemin complet. */
+function ftp_mkdir_recursive($stream, string $remoteFile): void {
+    $dir = dirname($remoteFile);
+    $segments = explode('/', trim($dir, '/'));
+    $acc = '';
+    foreach ($segments as $seg) {
+        if ($seg === '') continue;
+        $acc .= '/' . $seg;
+        if (@ftp_chdir($stream, $acc)) {
+            @ftp_chdir($stream, '/');
+            continue;
+        }
+        @ftp_mkdir($stream, $acc);
+    }
+}
+
+/** Vérifie l'état du marqueur MAINTENANCE distant ; retourne true/false/null (serveur injoignable). */
+function maintenance_state($cfg): ?bool {
+    if (!is_array($cfg)) return null;
+    [$stream, $err] = ftp_connect_cfg($cfg);
+    if ($err !== null) return null;
+    $marker = rtrim($cfg['remote_root'], '/') . '/' . ltrim((string)($cfg['maintenance_marker'] ?? 'MAINTENANCE'), '/');
+    $size = @ftp_size($stream, $marker);
+    ftp_close($stream);
+    return $size !== -1;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// Traitement des actions POST
+// ═══════════════════════════════════════════════════════════════
+
+$log = [];
+$action = $_POST['action'] ?? '';
+$hasConfig = is_array($ftpConfig) && $configError === null;
+
+if ($action !== '' && !$hasConfig) {
+    $log[] = ['err', 'Configuration FTP absente ou invalide : action annulée.'];
+} elseif ($action === 'test') {
+    [$stream, $err] = ftp_connect_cfg($ftpConfig);
+    if ($err !== null) {
+        $log[] = ['err', $err];
+    } else {
+        $sysType = @ftp_systype($stream) ?: '?';
+        $pwd = @ftp_pwd($stream) ?: '?';
+        $marker = rtrim($ftpConfig['remote_root'], '/') . '/' . ltrim((string)($ftpConfig['maintenance_marker'] ?? 'MAINTENANCE'), '/');
+        $log[] = ['ok', "Connexion OK — serveur $sysType, répertoire courant $pwd."];
+        $log[] = ['info', 'Marqueur maintenance (' . $marker . ') : ' . (@ftp_size($stream, $marker) !== -1 ? 'ACTIF' : 'inactif') . '.'];
+        ftp_close($stream);
+    }
+} elseif ($action === 'maintenance_on') {
+    [$stream, $err] = ftp_connect_cfg($ftpConfig);
+    if ($err !== null) {
+        $log[] = ['err', $err];
+    } else {
+        $marker = rtrim($ftpConfig['remote_root'], '/') . '/' . ltrim((string)($ftpConfig['maintenance_marker'] ?? 'MAINTENANCE'), '/');
+        $tmp = tempnam(sys_get_temp_dir(), 'kchess_maint');
+        ftp_mkdir_recursive($stream, $marker);
+        if (@ftp_put($stream, $marker, $tmp, FTP_BINARY)) {
+            $log[] = ['ok', 'Page d’attente activée (marqueur posé) : ' . $marker];
+        } else {
+            $log[] = ['err', 'Impossible de poser le marqueur : ' . $marker];
+        }
+        unlink($tmp);
+        ftp_close($stream);
+    }
+} elseif ($action === 'maintenance_off') {
+    [$stream, $err] = ftp_connect_cfg($ftpConfig);
+    if ($err !== null) {
+        $log[] = ['err', $err];
+    } else {
+        $marker = rtrim($ftpConfig['remote_root'], '/') . '/' . ltrim((string)($ftpConfig['maintenance_marker'] ?? 'MAINTENANCE'), '/');
+        if (@ftp_delete($stream, $marker)) {
+            $log[] = ['ok', 'Page d’attente retirée (marqueur supprimé).'];
+        } else {
+            $log[] = ['info', 'Aucun marqueur à supprimer.'];
+        }
+        ftp_close($stream);
+    }
+} elseif ($action === 'upload') {
+    set_time_limit(0);
+    @ignore_user_abort(true);
+    [$stream, $err] = ftp_connect_cfg($ftpConfig);
+    if ($err !== null) {
+        $log[] = ['err', $err];
+    } else {
+        $selected = $_POST['files'] ?? [];
+        if (!is_array($selected) || $selected === []) {
+            $log[] = ['err', 'Aucun fichier sélectionné.'];
+        } else {
+            $syncEntries = $ftpConfig['sync'] ?? [];
+            $done = 0;
+            $ko = 0;
+            $bytes = 0;
+            foreach ($selected as $token) {
+                $parts = explode('|', (string)$token, 3);
+                if (count($parts) !== 3) continue;
+                [$idx, $rel, $relInEntry] = $parts;
+                $entry = $syncEntries[(int)$idx] ?? null;
+                if ($entry === null) continue;
+                $localFile = $projectRoot . '/' . $rel;
+                $remoteFile = remote_path_for($entry, $relInEntry, $ftpConfig);
+                if (!is_file($localFile)) {
+                    $log[] = ['err', "$rel : introuvable en local."];
+                    $ko++;
+                    continue;
+                }
+                ftp_mkdir_recursive($stream, $remoteFile);
+                if (@ftp_put($stream, $remoteFile, $localFile, FTP_BINARY)) {
+                    $log[] = ['ok', "$rel → $remoteFile (" . number_format(filesize($localFile) / 1024, 1) . " Ko)"];
+                    $done++;
+                    $bytes += filesize($localFile);
+                } else {
+                    $log[] = ['err', "$rel → $remoteFile : ÉCHEC de l'upload."];
+                    $ko++;
+                }
+            }
+            $log[] = [$ko > 0 ? 'err' : 'ok', "Terminé : $done fichier(s) envoyé(s), $ko échec(s), " . number_format($bytes / 1024, 1) . ' Ko transférés.'];
+        }
+        ftp_close($stream);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// Construction de la liste des fichiers à synchroniser
+// ═══════════════════════════════════════════════════════════════
+
+$syncEntries = $hasConfig ? ($ftpConfig['sync'] ?? []) : [];
+$allFiles = [];
+foreach ($syncEntries as $idx => $entry) {
+    foreach (sync_files(is_array($entry) ? $entry : ['local' => (string)$entry], $projectRoot) as $f) {
+        $f['idx'] = $idx;
+        $allFiles[] = $f;
+    }
+}
+$maintenanceOn = $hasConfig ? maintenance_state($ftpConfig) : null;
+
+function e(string $s): string {
+    return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+}
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Panel admin — Déploiement FTP — CharlyChess</title>
+    <style>
+        body { margin: 0; padding: 24px; background: #f4f5f7; color: #23272e; font-family: 'Segoe UI', system-ui, sans-serif; }
+        h1 { font-size: 1.25rem; margin: 0 0 4px; }
+        h2 { font-size: 1.05rem; margin: 28px 0 10px; }
+        .subtitle { color: #6b7280; font-size: .9rem; margin: 0 0 20px; }
+        .card { background: #fff; border: 1px solid #e2e4e9; border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+        .badge-on { background: #fdecea; color: #c0392b; }
+        .badge-off { background: #e7f6ef; color: #1e8e5a; }
+        .badge-unknown { background: #eef0f3; color: #6b7280; }
+        button, .btn { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid #d3d7de; background: #fff; cursor: pointer; }
+        button.primary { background: #10B981; border-color: #10B981; color: #fff; font-weight: 700; }
+        button.danger { background: #fff; border-color: #e07b74; color: #c0392b; }
+        button:hover { filter: brightness(.97); }
+        table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+        th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid #eef0f3; }
+        td.num { text-align: right; color: #6b7280; white-space: nowrap; }
+        fieldset.sync { border: 1px solid #e2e4e9; border-radius: 10px; margin: 0 0 14px; padding: 10px 14px; }
+        fieldset.sync legend { font-weight: 700; font-size: .85rem; padding: 0 6px; }
+        pre.log { background: #1a1d24; color: #d7dade; border-radius: 10px; padding: 14px 16px; font-size: .82rem; max-height: 340px; overflow: auto; }
+        pre.log .ok { color: #6ee7a8; }
+        pre.log .err { color: #ff8f86; }
+        pre.log .info { color: #8ab4f8; }
+        .notice { background: #fff7e0; border: 1px solid #ecd9a0; border-radius: 10px; padding: 12px 16px; font-size: .9rem; }
+        .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .hint { color: #6b7280; font-size: .8rem; margin-top: 6px; }
+    </style>
+</head>
+<body>
+    <h1>Panel admin — Déploiement FTP</h1>
+    <p class="subtitle">CharlyChess — accessible uniquement en localhost (V1.8.2)</p>
+
+    <?php if ($configError !== null): ?>
+        <div class="notice"><?= e($configError) ?></div>
+    <?php else: ?>
+        <div class="card">
+            <strong><?= e($ftpConfig['host']) ?><?= !empty($ftpConfig['ssl']) ? ' (FTPS)' : '' ?></strong>
+            → <code><?= e($ftpConfig['remote_root']) ?></code>
+            &nbsp;&nbsp;
+            Page d'attente :
+            <?php if ($maintenanceOn === true): ?>
+                <span class="badge badge-on">ACTIVE</span>
+            <?php elseif ($maintenanceOn === false): ?>
+                <span class="badge badge-off">inactive</span>
+            <?php else: ?>
+                <span class="badge badge-unknown">serveur injoignable</span>
+            <?php endif; ?>
+            <div class="toolbar" style="margin-top:12px;">
+                <form method="post" style="display:inline;"><button type="submit" name="action" value="test">Tester la connexion</button></form>
+                <?php if ($maintenanceOn === true): ?>
+                <form method="post" style="display:inline;"><button type="submit" name="action" value="maintenance_off" class="primary">Retirer la page d'attente</button></form>
+                <?php else: ?>
+                <form method="post" style="display:inline;"><button type="submit" name="action" value="maintenance_on" class="danger">Mettre le site en attente</button></form>
+                <?php endif; ?>
+            </div>
+            <p class="hint">Séquence recommandée : mettre en attente → uploader → retirer l'attente.</p>
+        </div>
+
+        <form method="post">
+            <h2>Fichiers à uploader (<?= count($allFiles) ?>)</h2>
+            <?php foreach ($syncEntries as $idx => $entry): ?>
+                <?php if (!is_array($entry)) continue; $files = sync_files($entry, $projectRoot); ?>
+                <fieldset class="sync">
+                    <legend><?= e($entry['local']) ?> → <?= e($ftpConfig['remote_root']) . e($entry['remote']) ?></legend>
+                    <?php if ($files === []): ?>
+                        <p class="hint">Aucun fichier (dossier absent ou tout exclu).</p>
+                    <?php else: ?>
+                    <table>
+                        <?php foreach ($files as $f): ?>
+                        <tr>
+                            <td style="width:26px;">
+                                <input type="checkbox" id="f<?= $idx.'_'.md5($f['rel']) ?>" name="files[]"
+                                       value="<?= $idx.'|'.e($f['rel']).'|'.e($f['rel_in_entry']) ?>">
+                            </td>
+                            <td><label for="f<?= $idx.'_'.md5($f['rel']) ?>"><?= e($f['rel']) ?></label></td>
+                            <td class="num"><?= number_format($f['size'] / 1024, 1) ?> Ko</td>
+                            <td class="num"><?= date('d/m H:i', $f['mtime']) ?></td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </table>
+                    <?php endif; ?>
+                </fieldset>
+            <?php endforeach; ?>
+            <div class="toolbar">
+                <button type="submit" name="action" value="upload" class="primary">Uploader la sélection</button>
+                <span class="hint">Le marqueur MAINTENANCE, config/ftp-config*.json, _SANDBOX/ et cache/ ne partent jamais.</span>
+            </div>
+        </form>
+    <?php endif; ?>
+
+    <?php if ($log !== []): ?>
+        <h2>Journal</h2>
+        <pre class="log"><?php foreach ($log as [$level, $line]): ?><span class="<?= e($level) ?>"><?= e($line) ?></span>
+<?php endforeach; ?></pre>
+    <?php endif; ?>
+</body>
+</html>

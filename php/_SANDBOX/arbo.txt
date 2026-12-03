@@ -1,4 +1,5 @@
 Arborescence du dossier : C:\xampp\htdocs\kChess2025
+📄 .gitignore
 📄 README.md
 📁 docs
   📄 ARCHITECTURE_BOTS.md
@@ -17,11 +18,13 @@ Arborescence du dossier : C:\xampp\htdocs\kChess2025
   📄 fr.json
 📁 php
   📁 _SANDBOX
+    📄 .htaccess
     📄 arbo.bat
     📄 arbo.php
     📄 arbo.txt
     📄 gen_icons.py
     📄 gen_icons_chrome.py
+  📄 admin.php
   📄 app.php
   📁 cache
     📁 fide
@@ -31,6 +34,8 @@ Arborescence du dossier : C:\xampp\htdocs\kChess2025
   📄 clock.php
   📁 config
     📄 clubs.json
+    📄 ftp-config.example.json
+    📄 ftp-config.json
     📄 game-config.json
     📄 parties.json
   📄 config-loader.php

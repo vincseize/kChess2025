@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/config-loader.php';
+kchess_maintenance_gate();
 session_start();
 
 // Désactiver le cache pour garantir la fraîcheur des données

@@ -8,6 +8,7 @@ $isMobile = isMobile();
 $targetPage = 'app.php';
 
 require_once __DIR__ . '/config-loader.php';
+kchess_maintenance_gate();
 $config = loadGameConfig();
 $currentLang = $config['current_lang'] ?? 'fr';
 $translations = $config['lang'][$currentLang] ?? [];

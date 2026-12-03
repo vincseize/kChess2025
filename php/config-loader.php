@@ -1,6 +1,38 @@
 <?php
 // config-loader.php - VERSION COMPLÈTE avec chargement des langues depuis /lang/
 
+/**
+ * ★ V1.8.2 : page d'attente pendant un upload FTP.
+ * Le marqueur MAINTENANCE (fichier vide à côté des scripts PHP) est posé et retiré
+ * par admin.php sur le serveur distant. En local il n'existe jamais : no-op.
+ */
+function kchess_maintenance_gate(): void {
+    if (!file_exists(__DIR__ . '/MAINTENANCE')) {
+        return;
+    }
+    http_response_code(503);
+    header('Content-Type: text/html; charset=utf-8');
+    header('Retry-After: 300');
+    echo '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">'
+        . '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
+        . '<title>Site en mise à jour — CharlyChess</title>'
+        . '<style>'
+        . 'body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1a1d24;color:#e8e6e3;'
+        . "font-family:'Segoe UI',system-ui,sans-serif;text-align:center;padding:20px;}"
+        . '.card{max-width:420px;padding:40px 32px;border-radius:20px;background:#232733;'
+        . 'box-shadow:0 20px 50px rgba(0,0,0,.4);}'
+        . '.spinner{width:44px;height:44px;margin:0 auto 24px;border-radius:50%;'
+        . 'border:4px solid rgba(255,255,255,.15);border-top-color:#10B981;animation:spin 1s linear infinite;}'
+        . '@keyframes spin{to{transform:rotate(360deg)}}'
+        . 'h1{font-size:1.3rem;margin:0 0 12px;}p{margin:4px 0;color:#a8a5a0;font-size:.95rem;}'
+        . '</style></head><body><div class="card"><div class="spinner"></div>'
+        . '<h1>Site en cours de mise à jour</h1>'
+        . '<p>Une nouvelle version est en cours d’installation.</p>'
+        . '<p>Site in release — back in a few minutes.</p>'
+        . '</div></body></html>';
+    exit;
+}
+
 function loadGameConfig() {
     $configFile = __DIR__ . '/config/game-config.json';
 
