@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/config-loader.php';
 if (function_exists('kchess_maintenance_gate')) { kchess_maintenance_gate(); }
+require_once __DIR__ . '/local-only.php';
 session_start();
 
 // Désactiver le cache pour garantir la fraîcheur des données
@@ -79,13 +80,22 @@ if (isset($_GET['lang'])) {
 ?>
 
     <div class="stress-test-tag d-none d-md-block">
-        <a href="js/kchess/bots/unitTests/Bot_vs_Bot.php" 
-           target="_blank" 
+        <?php if (kchess_is_local()): // ★ outils dev : local + Desktop uniquement (cf. V1.7.6) ?>
+        <a href="admin.php"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-outline-secondary btn-sm shadow-sm me-2"
+           style="background: var(--site-surface); color: var(--site-text-muted); border-color: var(--site-border); backdrop-filter: blur(4px); border-radius: 10px; font-weight: 600;">
+            <i class="bi bi-cloud-arrow-up me-1"></i> Déploiement FTP
+        </a>
+        <a href="js/kchess/bots/unitTests/Bot_vs_Bot.php"
+           target="_blank"
            rel="noopener noreferrer"
            class="btn btn-outline-secondary btn-sm shadow-sm"
            style="background: var(--site-surface); color: var(--site-text-muted); border-color: var(--site-border); backdrop-filter: blur(4px); border-radius: 10px; font-weight: 600;">
             <i class="bi bi-speedometer2 me-1"></i> Stress Test
         </a>
+        <?php endif; ?>
     </div>
 
     <div id="gameWrapper">
