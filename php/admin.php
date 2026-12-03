@@ -420,7 +420,7 @@ function e(string $s): string {
                 <form method="post" style="display:inline;"><button type="submit" name="action" value="test">Tester la connexion</button></form>
                 <span id="btnMaintOn" style="display:inline;"><form method="post" style="display:inline;"><button type="submit" name="action" value="maintenance_on" class="danger">Mettre le site en attente</button></form></span>
                 <span id="btnMaintOff" style="display:none;"><form method="post" style="display:inline;"><button type="submit" name="action" value="maintenance_off" class="primary">Retirer la page d'attente</button></form></span>
-                <button type="submit" form="uploadForm" name="action" value="upload" class="primary">Uploader la sélection</button>
+                <button type="submit" form="uploadForm" name="action" value="upload" class="primary" id="btnUpload" disabled title="Désactivé tant que la comparaison locale ↔ serveur n'est pas terminée">Uploader la sélection</button>
             </div>
             <p class="hint">Séquence recommandée : mettre en attente → uploader → retirer l'attente.<br>
             Le marqueur MAINTENANCE, config/ftp-config*.json, _SANDBOX/, cache/ et results/ ne partent jamais.</p>
@@ -519,7 +519,11 @@ function e(string $s): string {
                 if (h2) h2.textContent = 'Fichiers à uploader (' + (sameCount + diffCount) + ') — ' + diffCount + ' pré-coché(s)';
             })
             .catch(() => {})
-            .finally(() => { if (box) box.remove(); });
+            .finally(() => {
+                if (box) box.remove();
+                const up = document.getElementById('btnUpload');
+                if (up) { up.disabled = false; up.title = ''; }
+            });
     })();
     </script>
 </body>
