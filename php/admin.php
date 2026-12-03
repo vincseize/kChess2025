@@ -208,6 +208,80 @@ if ($action === 'save_credentials') {
             $log[] = ['ok', 'Identifiants enregistrés dans config/ftp-config.json (fichier local, jamais versionné).'];
         }
     }
+// ═══════════════════════════════════════════════════════════════
+// Éditeur des clubs (V1.8.3) : colle une liste "Nom, code FIDE" ou un CSV
+// (ex. export Papi) → met à jour les joueurs du club dans config/clubs.json
+// ═══════════════════════════════════════════════════════════════
+} elseif ($action === 'save_clubs') {
+    $clubsPath = __DIR__ . '/config/clubs.json';
+    $clubsData = json_decode((string)@file_get_contents($clubsPath), true);
+    if (!is_array($clubsData) || !isset($clubsData['clubs']) || !is_array($clubsData['clubs'])) {
+        $log[] = ['err', 'config/clubs.json illisible ou sans clé "clubs".'];
+    } else {
+        $clubId = trim((string)($_POST['club_id'] ?? ''));
+        $raw = (string)($_POST['players_raw'] ?? '');
+        if (!mb_check_encoding($raw, 'UTF-8')) {
+            $raw = mb_convert_encoding($raw, 'UTF-8', 'Windows-1252, ISO-8859-1, UTF-8');
+        }
+        $mode = ($_POST['clubs_mode'] ?? 'merge') === 'replace' ? 'replace' : 'merge';
+        $skipHeader = !empty($_POST['clubs_skip_header']);
+
+        $lines = preg_split('/\r\n|\r|\n/', $raw) ?: [];
+        $players = [];
+        $skipped = 0;
+        foreach ($lines as $i => $line) {
+            if ($i === 0 && $skipHeader) continue;
+            $line = trim($line);
+            if ($line === '') continue;
+            $name = '';
+            $fide = '';
+            foreach (preg_split('/[,;\t]/', $line) as $part) {
+                $part = trim($part, " \t\"'");
+                if ($part === '') continue;
+                if (preg_match('/^\d{3,10}$/', $part)) {
+                    $fide = $fide === '' ? $part : $fide;
+                } elseif ($name === '') {
+                    $name = $part;
+                }
+            }
+            if ($name === '' && $fide === '') { $skipped++; continue; }
+            $players[] = ['name' => $name !== '' ? $name : $fide, 'fide' => $fide];
+        }
+
+        $clubFound = false;
+        foreach ($clubsData['clubs'] as &$club) {
+            if ((string)($club['id'] ?? '') === $clubId) {
+                $clubFound = true;
+                $existing = is_array($club['players'] ?? null) ? $club['players'] : [];
+                if ($mode === 'replace') {
+                    $club['players'] = $players;
+                } else {
+                    // fusion : les lignes collées écrasent les entrées de même code FIDE, sinon ajout
+                    $byFide = [];
+                    foreach ($existing as $p) {
+                        if (is_array($p) && isset($p['fide']) && $p['fide'] !== '') $byFide[(string)$p['fide']] = $p;
+                    }
+                    foreach ($players as $p) {
+                        if ($p['fide'] !== '') $byFide[$p['fide']] = $p;
+                        else $existing[] = $p;
+                    }
+                    $club['players'] = array_merge(array_values(array_filter($existing, fn($p) => !isset($p['fide']) || $p['fide'] === '')), array_values($byFide));
+                }
+                break;
+            }
+        }
+        unset($club);
+
+        if (!$clubFound) {
+            $log[] = ['err', "Club « $clubId » introuvable dans clubs.json."];
+        } elseif ($players === []) {
+            $log[] = ['err', 'Aucune ligne exploitable (format attendu : Nom, code FIDE — séparateurs , ; ou tabulation).'];
+        } elseif (file_put_contents($clubsPath, json_encode($clubsData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "\n") === false) {
+            $log[] = ['err', 'Écriture impossible de config/clubs.json.'];
+        } else {
+            $log[] = ['ok', "Club « $clubId » : " . count($players) . " ligne(s) traitée(s), mode $mode" . ($skipped ? ", $skipped ignorée(s)" : '') . '. Total joueurs : ' . count($clubsData['clubs'][array_search($clubId, array_column($clubsData['clubs'], 'id'))]['players'] ?? []) . '.'];
+        }
+    }
 } elseif ($action !== '' && !$hasConfig) {
     $log[] = ['err', 'Configuration FTP absente ou invalide : action annulée.'];
 } elseif ($action === 'test') {
@@ -405,6 +479,43 @@ function e(string $s): string {
             <div class="toolbar" style="margin-top:12px;">
                 <button type="submit" name="action" value="save_credentials">Enregistrer les identifiants</button>
                 <span class="hint">Écrit <code>php/config/ftp-config.json</code> — fichier local, jamais versionné (présent dans .gitignore).</span>
+            </div>
+        </form>
+    </div>
+
+    <?php // ★ V1.8.3 : éditeur local des clubs (alimente config/clubs.json, jamais uploadé) ?>
+    <?php
+        $clubsPath = __DIR__ . '/config/clubs.json';
+        $clubsData = json_decode((string)@file_get_contents($clubsPath), true);
+        $clubs = is_array($clubsData['clubs'] ?? null) ? $clubsData['clubs'] : [];
+    ?>
+    <div class="card">
+        <h2 style="margin-top:0;">Éditeur des clubs (local, <code>config/clubs.json</code>)</h2>
+        <form method="post">
+            <label>Club à alimenter
+                <select name="club_id">
+                    <?php foreach ($clubs as $c): ?>
+                    <option value="<?= e((string)($c['id'] ?? '')) ?>">
+                        <?= e(($c['name'] ?? $c['id'] ?? '?') . ' — ' . count($c['players'] ?? []) . ' joueur(s)') ?>
+                    </option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+            <label style="display:block;margin-top:10px;">Joueurs (une ligne par joueur : <code>Nom, code FIDE</code> — séparateurs <code>,</code> <code>;</code> ou tabulation ; le code FIDE est facultatif, collez aussi un CSV)
+                <textarea name="players_raw" rows="8" style="width:100%;font-family:monospace;" placeholder="Dupont Jean, 1234567&#10;Martin Marie; 7654321&#10;1234569"></textarea>
+            </label>
+            <label style="display:block;margin:8px 0;">
+                <input type="checkbox" name="clubs_skip_header" value="1"> Ignorer la première ligne (en-tête CSV)
+            </label>
+            <label style="display:block;margin:8px 0;">
+                <input type="radio" name="clubs_mode" value="merge" checked> Fusionner (les lignes collées écrasent les joueurs de même code FIDE, les autres sont conservés)
+            </label>
+            <label style="display:block;margin:8px 0;">
+                <input type="radio" name="clubs_mode" value="replace"> Remplacer toute la liste du club
+            </label>
+            <div class="toolbar" style="margin-top:12px;">
+                <button type="submit" name="action" value="save_clubs">Enregistrer les joueurs</button>
+                <span class="hint">Écrit <code>php/config/clubs.json</code> (fichier versionné, non uploadé). La fiche de chaque joueur apparaît ensuite sur la page Profil, mode Club.</span>
             </div>
         </form>
     </div>
