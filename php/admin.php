@@ -13,6 +13,13 @@ if (!kchess_is_local()) {
     exit('403 — Panel réservé au localhost.');
 }
 
+// Déploiement réservé au poste local, sur Desktop (jamais depuis un mobile/tablette).
+$isMobileUa = preg_match('/(android|iphone|ipad|ipod|blackberry|opera mini|windows phone|mobile)/i', $_SERVER['HTTP_USER_AGENT'] ?? '');
+if ($isMobileUa) {
+    http_response_code(403);
+    exit('403 — Déploiement réservé à Desktop (accés depuis un appareil mobile refusé).');
+}
+
 // Anti-CSRF : un POST ne vient que du localhost lui-même.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $originHost = '';
@@ -149,7 +156,39 @@ $log = [];
 $action = $_POST['action'] ?? '';
 $hasConfig = is_array($ftpConfig) && $configError === null;
 
-if ($action !== '' && !$hasConfig) {
+// Identifiants saisis dans le panneau → écrits dans config/ftp-config.json (fichier local, jamais versionné)
+if ($action === 'save_credentials') {
+    $user = trim((string)($_POST['cred_user'] ?? ''));
+    $pass = (string)($_POST['cred_pass'] ?? '');
+    $host = trim((string)($_POST['cred_host'] ?? ''));
+    $port = (int)($_POST['cred_port'] ?? 0);
+    $root = trim((string)($_POST['cred_root'] ?? ''));
+    if ($user === '' || $pass === '' || $host === '' || $root === '') {
+        $log[] = ['err', 'Hôte, identifiant, mot de passe et dossier distant sont requis.'];
+    } else {
+        // Base : config existante, sinon l'exemple fourni
+        $cfg = is_array($ftpConfig) ? $ftpConfig : null;
+        if ($cfg === null) {
+            $example = json_decode((string)@file_get_contents($examplePath), true);
+            $cfg = is_array($example) ? $example : [];
+        }
+        $cfg['host'] = $host;
+        if ($port > 0) {
+            $cfg['port'] = $port;
+        }
+        $cfg['user'] = $user;
+        $cfg['pass'] = $pass;
+        $cfg['remote_root'] = $root[0] === '/' ? $root : '/' . $root;
+        if (file_put_contents($configPath, json_encode($cfg, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n") === false) {
+            $log[] = ['err', 'Écriture impossible de config/ftp-config.json.'];
+        } else {
+            $ftpConfig = $cfg;
+            $configError = null;
+            $hasConfig = true;
+            $log[] = ['ok', 'Identifiants enregistrés dans config/ftp-config.json (fichier local, jamais versionné).'];
+        }
+    }
+} elseif ($action !== '' && !$hasConfig) {
     $log[] = ['err', 'Configuration FTP absente ou invalide : action annulée.'];
 } elseif ($action === 'test') {
     [$stream, $err] = ftp_connect_cfg($ftpConfig);
@@ -287,11 +326,41 @@ function e(string $s): string {
         .notice { background: #fff7e0; border: 1px solid #ecd9a0; border-radius: 10px; padding: 12px 16px; font-size: .9rem; }
         .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
         .hint { color: #6b7280; font-size: .8rem; margin-top: 6px; }
+        .fields { display: flex; gap: 14px; flex-wrap: wrap; }
+        .fields label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: #4b5563; }
+        .fields input { font: inherit; padding: 7px 10px; border: 1px solid #d3d7de; border-radius: 8px; min-width: 160px; }
     </style>
 </head>
 <body>
     <h1>Panel admin — Déploiement FTP</h1>
-    <p class="subtitle">CharlyChess — accessible uniquement en localhost (V1.8.2)</p>
+    <p class="subtitle">CharlyChess — accessible uniquement en localhost, sur Desktop (V1.8.2)</p>
+
+    <div class="card">
+        <h2 style="margin-top:0;">Identifiants FTP (recharge du fichier local)</h2>
+        <form method="post">
+            <div class="fields">
+                <label>Hôte FTP
+                    <input type="text" name="cred_host" value="<?= e(is_array($ftpConfig) ? (string)($ftpConfig['host'] ?? '') : '') ?>" placeholder="149.232.211.119">
+                </label>
+                <label>Port
+                    <input type="number" name="cred_port" value="<?= e((string)(is_array($ftpConfig) ? ($ftpConfig['port'] ?? 21) : 21)) ?>" min="1" max="65535">
+                </label>
+                <label>Dossier distant
+                    <input type="text" name="cred_root" value="<?= e(is_array($ftpConfig) ? (string)($ftpConfig['remote_root'] ?? '/charlychess') : '/charlychess') ?>">
+                </label>
+                <label>Identifiant
+                    <input type="text" name="cred_user" value="<?= e(is_array($ftpConfig) ? (string)($ftpConfig['user'] ?? '') : '') ?>" autocomplete="off">
+                </label>
+                <label>Mot de passe
+                    <input type="password" name="cred_pass" value="<?= e(is_array($ftpConfig) ? (string)($ftpConfig['pass'] ?? '') : '') ?>" autocomplete="off">
+                </label>
+            </div>
+            <div class="toolbar" style="margin-top:12px;">
+                <button type="submit" name="action" value="save_credentials">Enregistrer les identifiants</button>
+                <span class="hint">Écrit <code>php/config/ftp-config.json</code> — fichier local, jamais versionné (présent dans .gitignore).</span>
+            </div>
+        </form>
+    </div>
 
     <?php if ($configError !== null): ?>
         <div class="notice"><?= e($configError) ?></div>
@@ -319,7 +388,7 @@ function e(string $s): string {
             <p class="hint">Séquence recommandée : mettre en attente → uploader → retirer l'attente.</p>
         </div>
 
-        <form method="post">
+        <form method="post" onsubmit="return confirm('Uploader les fichiers cochés vers le serveur ? Aucun transfert automatique : vous choisissez chaque fichier.');">
             <h2>Fichiers à uploader (<?= count($allFiles) ?>)</h2>
             <?php foreach ($syncEntries as $idx => $entry): ?>
                 <?php if (!is_array($entry)) continue; $files = sync_files($entry, $projectRoot); ?>
