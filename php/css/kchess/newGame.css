@@ -466,14 +466,25 @@
     position: relative;
 }
 
+/* ★ V1.8.2 : on assombrit les éléments un par un (et non le bouton entier)
+   pour que le badge Elo reste vert et lisible même level verrouillé */
 .level-accordion.is-locked .game-mode-btn {
-    opacity: 0.4;
     cursor: not-allowed;
+}
+
+.level-accordion.is-locked .game-mode-btn .bot-search-depth,
+.level-accordion.is-locked .game-mode-btn .mode-description > div:first-child,
+.level-accordion.is-locked .game-mode-btn .bot-training-progress,
+.level-accordion.is-locked .game-mode-btn .level-status {
+    opacity: 0.4;
     filter: grayscale(0.6);
 }
 
+.level-accordion.is-locked .game-mode-btn .mode-difficulty {
+    color: color-mix(in srgb, var(--site-text-muted) 50%, transparent);
+}
+
 .level-accordion.is-locked .game-mode-btn:hover {
-    filter: grayscale(0.6);
     border-color: var(--site-border);
 }
 
