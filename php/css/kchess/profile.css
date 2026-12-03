@@ -769,3 +769,31 @@ button.profile-club-player:focus-visible { border-color: var(--success-color); o
     .profile-search-clear,
     .profile-reset-all-btn { transition: none; }
 }
+/* ── Clubs — édition locale (localhost uniquement, V1.8.3) ── */
+.clubs-local { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--site-border, rgba(0,0,0,.12)); }
+.clubs-local h2 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; margin: 0 0 14px; }
+.clubs-local h2 i { color: var(--success-color); }
+.clubs-local-msg { margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; }
+.clubs-local-msg.is-ok { background: rgba(46, 160, 67, .12); color: var(--success-color); }
+.clubs-local-msg.is-err { background: rgba(220, 53, 69, .12); color: #b02a37; }
+.clubs-local-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.clubs-local-card { background: var(--site-panel, rgba(0,0,0,.03)); border: 1px solid var(--site-border, rgba(0,0,0,.12)); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.clubs-local-card--wide { grid-column: 1 / -1; }
+.clubs-local-card h3 { margin: 0; font-size: 0.92rem; }
+.clubs-local-field { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; }
+.clubs-local-field span { color: var(--site-text-muted, #666); }
+.clubs-local-field input[type="url"],
+.clubs-local-field select,
+.clubs-local-field textarea { font: inherit; font-size: 0.85rem; padding: 8px 10px; border: 1px solid var(--site-border, rgba(0,0,0,.2)); border-radius: 8px; background: var(--site-bg, #fff); color: inherit; width: 100%; box-sizing: border-box; }
+.clubs-local-field textarea { resize: vertical; font-family: monospace; white-space: pre; }
+.clubs-local-field--narrow { max-width: 260px; }
+.clubs-local-check { font-size: 0.8rem; display: flex; align-items: center; gap: 8px; }
+.clubs-local-radios { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; }
+.clubs-local-radios label { display: flex; align-items: flex-start; gap: 8px; }
+.clubs-local-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.clubs-local-group { display: flex; align-items: baseline; gap: 8px; font-size: 0.82rem; padding: 8px 10px; border: 1px solid var(--site-border, rgba(0,0,0,.12)); border-radius: 8px; }
+.clubs-local-group span { margin-left: auto; color: var(--site-text-muted, #666); font-size: 0.75rem; }
+.clubs-local-note { margin: 0; font-size: 0.75rem; color: var(--site-text-muted, #666); }
+.clubs-local-note code { font-size: 0.72rem; }
+.clubs-local .profile-search-btn { align-self: flex-start; }
+@media (max-width: 900px) { .clubs-local-grid { grid-template-columns: 1fr; } }

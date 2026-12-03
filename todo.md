@@ -70,7 +70,9 @@ V1.8.3
 
 - ~~r et D : moyen de retrouver sur Internet ts les joueurs d un club !?~~ ✅ *(R&D faite → docs/RD_CLUBS.md : FIDE = pas de champ club ; piste n°1 open data FFE (opendata.ffechecs.fr, api-ffe.chessxp.com) ; ECF clubs ; lichess team users / chess.com club members sans codes FIDE)*
 - ~~sur profile : recherche par club et 4 pays des langues dispo~~ ✅ *(champ country dans config/clubs.json + filtre pastilles Tous/France/England/España/Deutschland en mode club, traduit pf_country_* )* 
-- restant : intégrer automatiquement les joueurs d un club depuis l open data FFE (alimente clubs.json) — ex: La Dame de Bellefontaine, Martinique
+- ~~éditeur des clubs dans profile (pas admin)~~ ✅ *(section locale « Clubs — édition locale » sur profile.php, localhost only : collage liste/CSV, fusion par code FIDE ou remplacement)*
+- ~~import joueurs via parsing page tournoi FFE (echecs.asso.fr)~~ ✅ *(URL liste des participants → fetch+parse (UA navigateur, repli SSL) → aperçu clubs cochés + pays → ajout en dur dans clubs.json ; validé tournoi 74370 Martinique, 6 clubs)*
+- restant : recherche membres par « Code du Club » sur Joueurs.aspx (POST WebForms __VIEWSTATE, non implémenté — la voie page tournoi couvre déjà le besoin)
 
 
 V2

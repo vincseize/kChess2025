@@ -50,3 +50,32 @@ Conclusion : **impossible de passer par la FIDE directement** pour un effectif d
   traduites (clés `pf_country_*`), visibles uniquement en mode club ; la recherche relance
   le filtrage.
 - Lien vers la recherche avancée FIDE conservé (utile par pays/joueur, pas par club).
+
+## Import par page tournoi FFE (V1.8.3, implémenté)
+
+- Le site echecs.asso.fr répond à un GET curl simple avec un User-Agent navigateur
+  (le blocage « automated access » ne concerne pas curl) ; charset UTF-8 déclaré.
+- La page « Liste des participants » (`Resultats.aspx?URL=Tournois/Id/xxx/xxx&Action=Ls`)
+  contient un tableau par joueur : colonnes Nr / (vide) / Nom / Elo / Cat. / Fede / Ligue /
+  Club. Le parsing détecte la ligne d'en-tête pour trouver les index de « Nom » et « Club ».
+- Implémenté dans `php/profile.php`, section locale « Clubs — édition locale »
+  (visible uniquement sur localhost) :
+  1. carte **Éditeur des clubs** (transférée depuis admin.php) : collage d'une liste
+     « Nom, code FIDE » ou d'un CSV, séparateurs `,` `;` ou tabulation, en-tête optionnel,
+     fusion (par code FIDE) ou remplacement ;
+  2. carte **Import FFE — page tournoi** : on colle l'URL de la liste des participants,
+     le serveur fetch + parse, puis aperçu des clubs trouvés (checkbox par club, nombre
+     de joueurs) ; on choisit le pays (FRA/ENG/ESP/GER) et on ajoute : les nouveaux clubs
+     sont créés dans `config/clubs.json` (id = slug), les joueurs existants (même nom
+     normalisé) sont conservés avec leur code FIDE, les joueurs importés n'ont pas de code
+     FIDE (à compléter ensuite via l'éditeur) ;
+  3. les POST sont gardés par une vérification d'origine (Origin/Referer localhost).
+- Repli SSL : si la config CA de XAMPP est absente (`SSL certificate problem`), le fetch
+  repart sans vérification (outil local uniquement).
+- Flux de travail validé de bout en bout avec le tournoi 74370 (Martinique) : 6 clubs
+  détectés (Arsenal, Echecs Anlè Moun, La Dame de Bellefontaine, La Tour de Pierres,
+  Le Roi Saléen, Metz Benko...), création de clubs + fusion joueurs OK.
+- Reste possible : la recherche de membres par « Code du Club » sur Joueurs.aspx
+  (POST ASP.NET WebForms avec __VIEWSTATE/__EVENTVALIDATION) — non implémenté ; la voie
+  page tournoi couvre déjà le besoin (les joueurs d'un club apparaissent dans ses
+  tournois).
