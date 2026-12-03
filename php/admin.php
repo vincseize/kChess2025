@@ -306,13 +306,22 @@ foreach ($syncEntries as $idx => $entry) {
         $allFiles[] = $f;
     }
 }
-$maintenanceOn = null;
-$remoteIndex = null;
-if ($hasConfig && $allFiles !== []) {
-    [$maintenanceOn, $remoteIndex] = ftp_remote_diff($ftpConfig, $allFiles);
-    if ($remoteIndex === null) {
-        $log[] = ['err', 'Serveur injoignable : impossible de comparer avec le distant (cases non pré-cochées).'];
+// ★ Comparaison locale ↔ distant en AJAX (?ajax=diff) : la page s'affiche
+// immédiatement, la comparaison (un aller-retour FTP par fichier) tourne
+// en arrière-plan avec un indicateur visible.
+if (($_GET['ajax'] ?? '') === 'diff') {
+    header('Content-Type: application/json; charset=utf-8');
+    if (!$hasConfig || $allFiles === []) {
+        echo json_encode(['ok' => false]);
+    } else {
+        [$on, $index] = ftp_remote_diff($ftpConfig, $allFiles);
+        echo json_encode([
+            'ok' => $index !== null,
+            'maintenance_on' => $on,
+            'diff' => $index ?? [],
+        ], JSON_UNESCAPED_UNICODE);
     }
+    exit;
 }
 
 function e(string $s): string {
@@ -344,6 +353,9 @@ function e(string $s): string {
         .same-details summary { cursor: pointer; font-size: .82rem; color: #1e8e5a; font-weight: 600; }
         .same-details[open] summary { margin-bottom: 6px; }
         .same-details .row-same { opacity: .75; }
+        #diffStatus { position: fixed; bottom: 18px; right: 18px; z-index: 10000; display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px; background: #232733; color: #e8e6e3; font-size: .88rem; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+        #diffStatus .spin { width: 18px; height: 18px; flex: 0 0 auto; border-radius: 50%; border: 3px solid rgba(255,255,255,.2); border-top-color: #10B981; animation: spinspin 1s linear infinite; }
+        @keyframes spinspin { to { transform: rotate(360deg); } }
         button, .btn { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid #d3d7de; background: #fff; cursor: pointer; }
         button.primary { background: #10B981; border-color: #10B981; color: #fff; font-weight: 700; }
         button.danger { background: #fff; border-color: #e07b74; color: #c0392b; }
@@ -403,27 +415,18 @@ function e(string $s): string {
             <strong><?= e($ftpConfig['host']) ?><?= !empty($ftpConfig['ssl']) ? ' (FTPS)' : '' ?></strong>
             → <code><?= e($ftpConfig['remote_root']) ?></code>
             &nbsp;&nbsp;
-            Page d'attente :
-            <?php if ($maintenanceOn === true): ?>
-                <span class="badge badge-on">ACTIVE</span>
-            <?php elseif ($maintenanceOn === false): ?>
-                <span class="badge badge-off">inactive</span>
-            <?php else: ?>
-                <span class="badge badge-unknown">serveur injoignable</span>
-            <?php endif; ?>
+            Page d'attente : <span id="maintenanceBadge" class="badge badge-unknown">vérification…</span>
             <div class="toolbar" style="margin-top:12px;">
                 <form method="post" style="display:inline;"><button type="submit" name="action" value="test">Tester la connexion</button></form>
-                <?php if ($maintenanceOn === true): ?>
-                <form method="post" style="display:inline;"><button type="submit" name="action" value="maintenance_off" class="primary">Retirer la page d'attente</button></form>
-                <?php else: ?>
-                <form method="post" style="display:inline;"><button type="submit" name="action" value="maintenance_on" class="danger">Mettre le site en attente</button></form>
-                <?php endif; ?>
+                <span id="btnMaintOn" style="display:inline;"><form method="post" style="display:inline;"><button type="submit" name="action" value="maintenance_on" class="danger">Mettre le site en attente</button></form></span>
+                <span id="btnMaintOff" style="display:none;"><form method="post" style="display:inline;"><button type="submit" name="action" value="maintenance_off" class="primary">Retirer la page d'attente</button></form></span>
             </div>
-            <p class="hint">Séquence recommandée : mettre en attente → uploader → retirer l'attente.</p>
+            <p class="hint">Séquence recommandée : mettre en attente → uploader → retirer l'attente.<br>
+            Le marqueur MAINTENANCE, config/ftp-config*.json, _SANDBOX/, cache/ et results/ ne partent jamais.</p>
         </div>
 
-        <form method="post" onsubmit="return confirm('Uploader les fichiers cochés vers le serveur ? Aucun transfert automatique : vous choisissez chaque fichier.');">
-            <h2>Fichiers à uploader (<?= count($allFiles) ?>)<?php if (is_array($remoteIndex)): $diffCount = count(array_filter($remoteIndex, fn($s) => $s !== 'same')); ?> — <?= $diffCount ?> différent(s) pré-coché(s)<?php endif; ?></h2>
+        <form id="uploadForm" method="post" onsubmit="return confirm('Uploader les fichiers cochés vers le serveur ? Aucun transfert automatique : vous choisissez chaque fichier.');">
+            <h2 id="filesTitle">Fichiers à uploader (<<?= count($allFiles) ?>)</h2>
             <?php foreach ($syncEntries as $idx => $entry): ?>
                 <?php if (!is_array($entry)) continue; $files = sync_files($entry, $projectRoot); ?>
                 <fieldset class="sync">
@@ -431,71 +434,26 @@ function e(string $s): string {
                     <?php if ($files === []): ?>
                         <p class="hint">Aucun fichier (dossier absent ou tout exclu).</p>
                     <?php else: ?>
-                    <?php
-                        // ★ Fichiers identiques regroupés dans un onglet replié par défaut
-                        $toUpload = [];
-                        $identical = [];
-                        foreach ($files as $f) {
-                            $state = is_array($remoteIndex) ? ($remoteIndex[$f['rel']] ?? null) : null;
-                            if ($state === 'same') {
-                                $identical[] = $f;
-                            } else {
-                                $toUpload[] = $f;
-                            }
-                        }
-                    ?>
-                    <?php if ($toUpload !== []): ?>
                     <table>
-                        <?php foreach ($toUpload as $f): $state = is_array($remoteIndex) ? ($remoteIndex[$f['rel']] ?? null) : null; ?>
-                        <tr>
+                        <?php foreach ($files as $f): ?>
+                        <tr data-rel="<?= e($f['rel']) ?>">
                             <td style="width:26px;">
                                 <input type="checkbox" id="f<?= $idx.'_'.md5($f['rel']) ?>" name="files[]"
-                                       value="<?= $idx.'|'.e($f['rel']).'|'.e($f['rel_in_entry']) ?>"
-                                       <?php if ($state === 'diff' || $state === 'absent') echo 'checked'; ?>>
+                                       value="<?= $idx.'|'.e($f['rel']).'|'.e($f['rel_in_entry']) ?>">
                             </td>
                             <td><label for="f<?= $idx.'_'.md5($f['rel']) ?>"><?= e($f['rel']) ?></label></td>
                             <td class="num"><?= number_format($f['size'] / 1024, 1) ?> Ko</td>
                             <td class="num"><?= date('d/m H:i', $f['mtime']) ?></td>
-                            <td class="num">
-                                <?php if ($state === 'absent'): ?>
-                                    <span class="badge badge-absent">absent</span>
-                                <?php elseif ($state === 'diff'): ?>
-                                    <span class="badge badge-diff">différent</span>
-                                <?php else: ?>
-                                    <span class="badge badge-unknown">—</span>
-                                <?php endif; ?>
-                            </td>
+                            <td class="num"><span class="badge badge-unknown">…</span></td>
                         </tr>
                         <?php endforeach; ?>
                     </table>
-                    <?php else: ?>
-                        <p class="hint">Déjà à jour côté serveur.</p>
-                    <?php endif; ?>
-                    <?php if ($identical !== []): ?>
-                    <details class="same-details">
-                        <summary>Identiques — déjà à jour sur le serveur (<?= count($identical) ?>)</summary>
-                        <table>
-                            <?php foreach ($identical as $f): ?>
-                            <tr class="row-same">
-                                <td style="width:26px;">
-                                    <input type="checkbox" id="f<?= $idx.'_'.md5($f['rel']) ?>" name="files[]"
-                                           value="<?= $idx.'|'.e($f['rel']).'|'.e($f['rel_in_entry']) ?>">
-                                </td>
-                                <td><label for="f<?= $idx.'_'.md5($f['rel']) ?>"><?= e($f['rel']) ?></label></td>
-                                <td class="num"><?= number_format($f['size'] / 1024, 1) ?> Ko</td>
-                                <td class="num"><?= date('d/m H:i', $f['mtime']) ?></td>
-                                <td class="num"><span class="badge badge-off">identique</span></td>
-                            </tr>
-                            <?php endforeach; ?>
-                        </table>
-                    </details>
-                    <?php endif; ?>
                     <?php endif; ?>
                 </fieldset>
             <?php endforeach; ?>
             <div class="toolbar">
                 <button type="submit" name="action" value="upload" class="primary">Uploader la sélection</button>
-                <span class="hint">Le marqueur MAINTENANCE, config/ftp-config*.json, _SANDBOX/ et cache/ ne partent jamais.</span>
+                <span class="hint">Cases pré-cochées : uniquement les fichiers absents ou différents du serveur.</span>
             </div>
         </form>
     <?php endif; ?>
@@ -505,5 +463,66 @@ function e(string $s): string {
         <pre class="log"><?php foreach ($log as [$level, $line]): ?><span class="<?= e($level) ?>"><?= e($line) ?></span>
 <?php endforeach; ?></pre>
     <?php endif; ?>
+
+    <div id="diffStatus"><div class="spin"></div><span>Comparaison locale ↔ serveur en cours…</span></div>
+    <script>
+    (function () {
+        const box = document.getElementById('diffStatus');
+        fetch('admin.php?ajax=diff')
+            .then(r => r.json())
+            .then(data => {
+                if (!data || data.ok !== true) return;
+
+                // Badge + bouton maintenance
+                const mb = document.getElementById('maintenanceBadge');
+                if (mb) {
+                    if (data.maintenance_on === true) {
+                        mb.outerHTML = '<span id="maintenanceBadge" class="badge badge-on">ACTIVE</span>';
+                        const on = document.getElementById('btnMaintOn'); if (on) on.style.display = 'none';
+                        const off = document.getElementById('btnMaintOff'); if (off) off.style.display = '';
+                    } else if (data.maintenance_on === false) {
+                        mb.outerHTML = '<span id="maintenanceBadge" class="badge badge-off">inactive</span>';
+                    } else {
+                        mb.outerHTML = '<span id="maintenanceBadge" class="badge badge-unknown">serveur injoignable</span>';
+                    }
+                }
+
+                // Pré-cochage + onglet unique replié pour les identiques
+                let sameCount = 0, diffCount = 0;
+                const details = document.createElement('details');
+                details.className = 'same-details';
+                details.innerHTML = '<summary>Identiques — déjà à jour sur le serveur (<span id="sameCount">0</span>)</summary><table><tbody></tbody></table>';
+                const sameBody = details.querySelector('tbody');
+
+                document.querySelectorAll('tr[data-rel]').forEach(tr => {
+                    const st = data.diff[tr.dataset.rel];
+                    const badgeTd = tr.lastElementChild;
+                    const cb = tr.querySelector('input[type=checkbox]');
+                    if (st === 'same') {
+                        sameCount++;
+                        if (cb) cb.checked = false;
+                        badgeTd.innerHTML = '<span class="badge badge-off">identique</span>';
+                        sameBody.appendChild(tr);
+                    } else if (st === 'diff' || st === 'absent') {
+                        diffCount++;
+                        if (cb) cb.checked = true;
+                        badgeTd.innerHTML = st === 'absent'
+                            ? '<span class="badge badge-absent">absent</span>'
+                            : '<span class="badge badge-diff">différent</span>';
+                    }
+                });
+
+                if (sameCount > 0) {
+                    details.querySelector('#sameCount').textContent = sameCount;
+                    const form = document.getElementById('uploadForm');
+                    if (form) form.appendChild(details);
+                }
+                const h2 = document.getElementById('filesTitle');
+                if (h2) h2.textContent = 'Fichiers à uploader (' + (sameCount + diffCount) + ') — ' + diffCount + ' pré-coché(s)';
+            })
+            .catch(() => {})
+            .finally(() => { if (box) box.remove(); });
+    })();
+    </script>
 </body>
 </html>
