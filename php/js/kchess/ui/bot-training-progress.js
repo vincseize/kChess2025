@@ -128,9 +128,14 @@ const BotTrainingProgress = {
             return false;
         }
 
-        // Type de victoire à créditer : trainingColor si valide, sinon couleur joueur
-        const requestedType = this.normalizeColor(params.get('trainingColor'));
-        const trainingType = this.types.includes(requestedType) ? requestedType : playerColor;
+        // Type de victoire à créditer : trainingColor brut s'il est un type connu
+        // (ex. 'random', que normalizeColor ne peut pas normaliser), sinon couleur
+        // normalisée, sinon couleur joueur
+        const rawTraining = String(params.get('trainingColor') || '').toLowerCase().trim();
+        const requestedType = this.types.includes(rawTraining)
+            ? rawTraining
+            : this.normalizeColor(params.get('trainingColor'));
+        const trainingType = requestedType || playerColor;
 
         const progress = this.readProgress();
         const levelProgress = (progress[level] && typeof progress[level] === 'object' && !Array.isArray(progress[level]))
