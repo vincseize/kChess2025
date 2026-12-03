@@ -5,7 +5,7 @@
     "timeout": 20,
     "user": "utilisateur_ftp",
     "pass": "mot_de_passe_ftp",
-    "remote_root": "/charlychess",
+    "remote_root": "/charlychess/php",
     "maintenance_marker": "MAINTENANCE",
     "sync": [
         {
@@ -17,12 +17,13 @@
                 "admin.php",
                 "project_flow_mapper.php",
                 "config/ftp-config.json",
-                "config/ftp-config.example.json"
+                "config/ftp-config.example.json",
+                "js/kchess/bots/unitTests/results/"
             ]
         },
         {
             "local": "lang/",
-            "remote": "/lang/"
+            "remote": "/../lang/"
         }
     ]
 }
