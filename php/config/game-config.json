@@ -5,6 +5,7 @@
     "author2": "von Vincseize",
     "default_theme": "classic",
     "default_lang": "fr",
+    "available_langs": ["fr", "en", "es", "de"],
     "splashscreen": {
         "loading": true,
         "version": 0,

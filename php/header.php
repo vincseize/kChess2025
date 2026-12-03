@@ -1,5 +1,5 @@
 <?php
-// header.php - fragment <head> uniquement, inclus par app.php / clock.php / etc.
+// header.php - fragment <head> uniquement, inclus par app.php
 require_once __DIR__ . '/config-loader.php';
 
 $config = loadGameConfig();
@@ -43,7 +43,7 @@ logConfigInfo($config);
         });
     </script>
 
-    <!-- CSS Chess - AVEC VERSION POUR CACHE -->
+    <!-- CSS Chess réorganisé - AVEC VERSION POUR CACHE -->
     <link href="css/kchess/variables.css?version=<?php echo $version; ?>" rel="stylesheet">
     <link href="css/kchess/layout.css?version=<?php echo $version; ?>" rel="stylesheet">
     <link href="css/kchess/components.css?version=<?php echo $version; ?>" rel="stylesheet">

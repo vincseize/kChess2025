@@ -51,8 +51,9 @@ function loadTranslations(array $config): array {
         return $translations;
     }
 
-    // /lang/ est à la racine, deux niveaux au-dessus de php/config-loader.php
-    $langDir = dirname(__DIR__, 2) . '/lang';
+    // ★ /lang/ est à la racine, un seul niveau au-dessus de php/config-loader.php
+    // __DIR__ = .../php  →  dirname(__DIR__) = .../kChess2025  →  .../kChess2025/lang
+    $langDir = dirname(__DIR__) . '/lang';
 
     foreach ($available as $code) {
         $file = $langDir . '/' . $code . '.json';

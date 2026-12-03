@@ -418,7 +418,6 @@
 
 .new-game-content {
     width: 100%;
-    /* Tous les levels visibles : c'est la page qui défile, plus le panneau */
     max-height: none;
     margin: 0;
     padding: clamp(22px, 3vw, 34px);
@@ -465,7 +464,6 @@
     position: relative;
 }
 
-/* ÉTAT VERROUILLÉ */
 .level-accordion.is-locked .game-mode-btn {
     opacity: 0.4;
     cursor: not-allowed;
@@ -496,7 +494,6 @@
     font-size: 1rem;
 }
 
-/* FLASH */
 @keyframes levelFlash {
     0%, 100% { background: transparent; }
     50% { background: color-mix(in srgb, #f85149 22%, transparent); }
@@ -655,7 +652,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   STATUT LEVEL : bouton reset "R" (remplace le point vert)
+   STATUT LEVEL : bouton reset "R"
    ═══════════════════════════════════════════════════════════════ */
 
 .level-status {
@@ -683,11 +680,11 @@
     opacity: 1;
 }
 
-/* Sur un level complété : le point vert disparaît, R prend sa place */
 .level-accordion.is-completed .level-complete-dot {
     display: none;
 }
 
+/* ★ V1.7.5 : R en ROUGE permanent */
 .level-reset-btn {
     display: inline-flex;
     align-items: center;
@@ -695,13 +692,13 @@
     width: 28px;
     height: 28px;
     padding: 0;
-    border: 1px solid var(--site-border);
+    border: 1px solid #f85149;
     border-radius: 6px;
-    background: var(--site-surface);
-    color: var(--site-text-muted);
+    background: color-mix(in srgb, #f85149 14%, var(--site-surface));
+    color: #f85149;
     font: inherit;
     font-size: 0.85rem;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1;
     cursor: pointer;
     transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
@@ -709,9 +706,9 @@
 
 .level-reset-btn:hover,
 .level-reset-btn:focus-visible {
-    border-color: #f85149;
-    background: color-mix(in srgb, #f85149 12%, var(--site-surface));
-    color: #f85149;
+    border-color: #ff6b63;
+    background: color-mix(in srgb, #f85149 28%, var(--site-surface));
+    color: #ffb3ad;
     outline: none;
     transform: rotate(-45deg);
 }
@@ -724,7 +721,6 @@
     display: none;
 }
 
-/* Ancien check-icon : neutralisé pour ne pas interférer avec R / point vert */
 .check-icon {
     display: none;
 }
@@ -796,7 +792,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   PICKER COULEUR INLINE (AGRANDI)
+   PICKER COULEUR INLINE
    ═══════════════════════════════════════════════════════════════ */
 
 .inline-color-picker {
@@ -936,8 +932,9 @@
         font-size: 0.82rem;
     }
 
+    /* ★ Le nom de l'app reste visible sur mobile */
     .home-navbar-brand span {
-        display: none;
+        display: inline;
     }
 
     .home-navbar-brand i {
@@ -1144,7 +1141,6 @@
         animation: none;
     }
 }
-/* Message après reset d'un level */
 #levelToast {
     position: fixed;
     left: 50%;
@@ -1168,7 +1164,6 @@
     transform: translate(-50%, 0);
 }
 
-/* Barre de défilement bien visible : les levels 5, 6, 7, 8, 16... sont plus bas */
 .new-game-content::-webkit-scrollbar {
     width: 10px;
 }

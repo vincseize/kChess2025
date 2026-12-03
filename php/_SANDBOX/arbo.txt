@@ -10,6 +10,11 @@ Arborescence du dossier : C:\xampp\htdocs\kChess2025
   📄 echecs_structureDePions.jpg
 📁 install
   📄 AGENTS.md
+📁 lang
+  📄 de.json
+  📄 en.json
+  📄 es.json
+  📄 fr.json
 📁 php
   📁 _SANDBOX
     📄 arbo.bat

@@ -12,6 +12,13 @@ V1.7.5 ✅
 - ~~icone blc noir ok~~ ✅
 - ~~en haut a droite , un lettre R en rouge qui permet de reset les parties gagnées en noir blanc random~~ ✅
 - ~~si level avec ces 3 parties differentes gagnées, cela debloque le level suivant~~ ✅ *(déjà en place)*
+- en human versus bot, un btn commencer
+ca commencera plus automatiquement
+btn parametres en bas a droite, que en mode localhost
+- sur la home desktop, remonter la pertie gauche en haut , la zone avec le Slogan et l echiquier
+- arbo.bat, generer aussi ds le txt la date du fichier
+ajouter , avant version barre vertical de separation| 
+ Copy; LRDS 2025-this Y
 
 V1.7.6 ✅
 
@@ -24,6 +31,10 @@ progressivement.
 La durée de la partie, en minutes, correspond au niveau choisi. 
 " -> remonter tt le contenu au niveau du premier level de droite
 cette colonne reste fixe si on scroll pour voir les levels~~ ✅
+
+Lorsqu on on choisit une couleur random, par defaut, que btn rejouer avec random seulement
+idem si choix blanc, ou noir
+- icones couleur avec lesquel on a gagné, un peu plus visible
 
 - ~~stress test n apparait que en localhost~~ ✅
 
@@ -44,6 +55,11 @@ V1.8.2
 
 idealement levels 0 pas de elo ?
 level 8 1400 elo !?
+
+V1.8.2
+
+Panel admin en local pour upload fichier en ftp, via config json
+une page d attente, Genre site in release, le temps de l upload
 
 V2
 
