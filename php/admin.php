@@ -340,6 +340,10 @@ function e(string $s): string {
         .badge-unknown { background: #eef0f3; color: #6b7280; }
         .badge-absent { background: #fdecea; color: #c0392b; }
         .badge-diff { background: #fff3e0; color: #b26a00; }
+        .same-details { margin-top: 10px; }
+        .same-details summary { cursor: pointer; font-size: .82rem; color: #1e8e5a; font-weight: 600; }
+        .same-details[open] summary { margin-bottom: 6px; }
+        .same-details .row-same { opacity: .75; }
         button, .btn { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid #d3d7de; background: #fff; cursor: pointer; }
         button.primary { background: #10B981; border-color: #10B981; color: #fff; font-weight: 700; }
         button.danger { background: #fff; border-color: #e07b74; color: #c0392b; }
@@ -427,8 +431,22 @@ function e(string $s): string {
                     <?php if ($files === []): ?>
                         <p class="hint">Aucun fichier (dossier absent ou tout exclu).</p>
                     <?php else: ?>
+                    <?php
+                        // ★ Fichiers identiques regroupés dans un onglet replié par défaut
+                        $toUpload = [];
+                        $identical = [];
+                        foreach ($files as $f) {
+                            $state = is_array($remoteIndex) ? ($remoteIndex[$f['rel']] ?? null) : null;
+                            if ($state === 'same') {
+                                $identical[] = $f;
+                            } else {
+                                $toUpload[] = $f;
+                            }
+                        }
+                    ?>
+                    <?php if ($toUpload !== []): ?>
                     <table>
-                        <?php foreach ($files as $f): $state = is_array($remoteIndex) ? ($remoteIndex[$f['rel']] ?? null) : null; ?>
+                        <?php foreach ($toUpload as $f): $state = is_array($remoteIndex) ? ($remoteIndex[$f['rel']] ?? null) : null; ?>
                         <tr>
                             <td style="width:26px;">
                                 <input type="checkbox" id="f<?= $idx.'_'.md5($f['rel']) ?>" name="files[]"
@@ -443,8 +461,6 @@ function e(string $s): string {
                                     <span class="badge badge-absent">absent</span>
                                 <?php elseif ($state === 'diff'): ?>
                                     <span class="badge badge-diff">différent</span>
-                                <?php elseif ($state === 'same'): ?>
-                                    <span class="badge badge-off">identique</span>
                                 <?php else: ?>
                                     <span class="badge badge-unknown">—</span>
                                 <?php endif; ?>
@@ -452,6 +468,28 @@ function e(string $s): string {
                         </tr>
                         <?php endforeach; ?>
                     </table>
+                    <?php else: ?>
+                        <p class="hint">Déjà à jour côté serveur.</p>
+                    <?php endif; ?>
+                    <?php if ($identical !== []): ?>
+                    <details class="same-details">
+                        <summary>Identiques — déjà à jour sur le serveur (<?= count($identical) ?>)</summary>
+                        <table>
+                            <?php foreach ($identical as $f): ?>
+                            <tr class="row-same">
+                                <td style="width:26px;">
+                                    <input type="checkbox" id="f<?= $idx.'_'.md5($f['rel']) ?>" name="files[]"
+                                           value="<?= $idx.'|'.e($f['rel']).'|'.e($f['rel_in_entry']) ?>">
+                                </td>
+                                <td><label for="f<?= $idx.'_'.md5($f['rel']) ?>"><?= e($f['rel']) ?></label></td>
+                                <td class="num"><?= number_format($f['size'] / 1024, 1) ?> Ko</td>
+                                <td class="num"><?= date('d/m H:i', $f['mtime']) ?></td>
+                                <td class="num"><span class="badge badge-off">identique</span></td>
+                            </tr>
+                            <?php endforeach; ?>
+                        </table>
+                    </details>
+                    <?php endif; ?>
                     <?php endif; ?>
                 </fieldset>
             <?php endforeach; ?>
