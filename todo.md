@@ -12,13 +12,13 @@ V1.7.5 ✅
 - ~~icone blc noir ok~~ ✅
 - ~~en haut a droite , un lettre R en rouge qui permet de reset les parties gagnées en noir blanc random~~ ✅
 - ~~si level avec ces 3 parties differentes gagnées, cela debloque le level suivant~~ ✅ *(déjà en place)*
-- en human versus bot, un btn commencer
-ca commencera plus automatiquement
-btn parametres en bas a droite, que en mode localhost
-- sur la home desktop, remonter la pertie gauche en haut , la zone avec le Slogan et l echiquier
-- arbo.bat, generer aussi ds le txt la date du fichier
+- ~~en human versus bot, un btn commencer
+ca commencera plus automatiquement~~ ✅ *(V1.8.2 : écran « Démarrer la partie », gameActive=false tant que pas cliqué)*
+- ~~btn parametres en bas a droite, que en mode localhost~~ ✅ *(gear bot-test-interface.js, chargé localhost uniquement)*
+- ~~sur la home desktop, remonter la pertie gauche en haut , la zone avec le Slogan et l echiquier~~ ✅ *(cf. V1.7.6, align-items: start)*
+- ~~arbo.bat, generer aussi ds le txt la date du fichier
 ajouter , avant version barre vertical de separation| 
- Copy; LRDS 2025-this Y
+ Copy; LRDS 2025-this Y~~ ✅ *(arbo.php : date, `Version : x | Copy; LRDS 2025-Y`, tailles en Ko)*
 
 V1.7.6 ✅
 
@@ -33,9 +33,9 @@ La durée de la partie, en minutes, correspond au niveau choisi.
 cette colonne reste fixe si on scroll pour voir les levels~~ ✅
 - ~~remonter le bloc "La Dame de Bellefontaine / Les échecs, progressivement. / La durée de la partie..." en haut de la page, desktop et tablette~~ ✅ *(V1.8.2 : `align-items: start` sur `.new-game-layout`)*
 
-Lorsqu on on choisit une couleur random, par defaut, que btn rejouer avec random seulement
-idem si choix blanc, ou noir
-- icones couleur avec lesquel on a gagné, un peu plus visible
+- ~~Lorsqu on on choisit une couleur random, par defaut, que btn rejouer avec random seulement
+idem si choix blanc, ou noir~~ ✅ *(chess-events.js : le picker ne propose que la couleur choisie)*
+- ~~icones couleur avec lesquel on a gagné, un peu plus visible~~ ✅ *(27px + état is-complete, commit ef36309)*
 
 - ~~stress test n apparait que en localhost~~ ✅
 
@@ -43,10 +43,12 @@ idem si choix blanc, ou noir
 
 V1.8
 
-pour Desktop tablette, marquer les cases , dans les cases
+- ~~pour Desktop tablette, marquer les cases , dans les cases
 a b c d e f g h 1 2 3 4 5 6 7 8
 pour Mobile, marquer les cases , si possible dans les cases
-a b c d e f g h 1 2 3 4 5 6 7 8
+a b c d e f g h 1 2 3 4 5 6 7 8~~ ✅ *(chess-board-coordinates.css : dans les cases sur tous supports)*
+- ~~a gauche de 0 , 1 dans la div panel ajouter le texte : profondeur
+verifier la les traductions globales aussi~~ ✅ *(badge traduit `search_depth` + `search_depth_hint`, 4 langues)*
 
 V1.8.1
 
@@ -56,6 +58,8 @@ V1.8.2
 
 - ~~idealement levels 0 pas de elo ?~~ ✅ *(level 0 = humain, pas de badge)*
 - ~~level 8 1400 elo !?~~ ✅ *(L8 = 1400 ; L16 = 1600)*
+
+- ~/profile.php, garde les recherche en memoire storage , avec refresh possible, et ou delete possible~ ✅ *(historique `kchess.profile.searches` + delete/clear existants ; bouton refresh fiche ajouté)*
 
 V1.8.2
 

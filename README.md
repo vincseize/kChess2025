@@ -1,6 +1,6 @@
 # CharlyChess
 
-CharlyChess V1.7 is a responsive, local chess application built with PHP, JavaScript, and CSS.
+CharlyChess V1.8.2 is a responsive, local chess application built with PHP, JavaScript, and CSS.
 It supports human-vs-human games, chess bots, Chess960, and a standalone chess clock.
 The web app is available in French, English, Spanish, and German.
 
@@ -18,7 +18,10 @@ The application uses PHP, JavaScript, and browser storage.
 - **Human vs Human:** choose a time control before starting. The clock stays stopped until **Start Game** is pressed.
 - **Human vs Human 960:** choose either side or a random side; the board uses a randomized Chess960 starting position and the same time-control selector and explicit start behavior.
 - **Chess960 home shortcut:** opens a game with a newly randomized Chess960 position.
-- **Bots:** choose a bot level and side. The level sets the game duration in minutes (level 1 = 1 minute, level 2 = 2 minutes, and so on), with no increment.
+- **Bots:** choose a bot level and side. The level sets the game duration in minutes (level 1 = 1 minute, level 2 = 2 minutes, and so on), with no increment. Each bot level shows an estimated Elo badge (`bots_elo` in `php/config/game-config.json`).
+- **Bot game start:** a bot game waits for the **Start Game** button; neither the player nor the bot moves before it is pressed.
+- **Bot training progress:** per level, winning as White, as Black, and with a random color lights the three icons in the level accordion (`localStorage` key `kchess.botTrainingProgress.v1`). The three icons together unlock the next level. The red **R** button appears only when all three are won and resets that level only.
+- **Replay color:** the replay dialog offers only the color type originally chosen (random → random, white → white, black → black).
 - **Level 6:** builds on Level 5's positional strategy and additionally rewards control of the central squares.
 - **Clock:** open the standalone clock from the home page. Choose a preset or enter a custom time control. Black presses their clock to start; players tap the active clock after each move.
 
@@ -31,13 +34,31 @@ The standalone clock remembers its selected cadence and custom cadences separate
 
 Bot durations are defined by the game level in `php/js/kchess/ui/chess-game-ui-timer.js`; `bots_clock` is not used to select the bot game's initial time.
 
+## Player profile
+
+`php/profile.php` searches FIDE-rated players by name or FIDE ID (`php/fide.php` proxy) and club players from `php/config/clubs.json`.
+Search history is kept in browser local storage (`kchess.profile.searches`): reopen a player from the list, delete one entry, clear all, or refresh a loaded profile card to update its ratings.
+
+## Board coordinates
+
+Coordinates `a-h` / `1-8` are rendered inside the edge squares on every support (mobile, tablet, desktop), following the board orientation.
+
+## Local deployment (admin panel)
+
+`php/admin.php` is a localhost-only, Desktop-only FTP deployment panel:
+
+- Tests the FTP connection, puts the site in maintenance (remote `MAINTENANCE` marker → 503 waiting page on every entry point), uploads the selected files (`sync` list from `php/config/ftp-config.json`), and removes the waiting page.
+- Credentials live in `php/config/ftp-config.json` (gitignored, never versioned); see `php/config/ftp-config.example.json` for the format.
+- Never uploaded: the maintenance marker, `config/ftp-config*.json`, `_SANDBOX/`, `cache/`, and unit-test results.
+- Post-deployment permissions and checklist: [install/README.md](install/README.md).
+
 ## Languages and documentation
 
 The interface supports French (`fr`), English (`en`), Spanish (`es`), and German (`de`).
 The home-page language selector changes the language and saves it in the PHP session and a cookie.
 The `<html lang>` attribute follows the selected locale.
 
-Translations live in `php/config/game-config.json`, under `lang`.
+Translations live in the JSON files of `/lang/` (`fr.json`, `en.json`, `es.json`, `de.json`), loaded by `php/config-loader.php`.
 Each locale has the same keys, including a nested `clock` group and nested bot titles/descriptions.
 When adding or editing a locale:
 
@@ -51,8 +72,11 @@ When adding or editing a locale:
 
 - `php/index.php` — web app home and new-game setup.
 - `php/app.php` — game page and responsive layouts.
+- `php/profile.php` — player profile, FIDE search, and training progress.
+- `php/admin.php` — localhost-only FTP deployment panel (see above).
 - `php/clock.php` — standalone chess clock.
-- `php/config/game-config.json` — app settings, colors, translations, and bot metadata.
+- `php/config/game-config.json` — app settings, colors, bots metadata (`bots_elo`), and splashscreen settings.
+- `lang/` — interface translations (`fr`, `en`, `es`, `de`).
 - `php/js/kchess/` — chess engine, validators, bot logic, and UI.
 - `php/css/kchess/` — board, clock, responsive, and modal styles.
 - `python/` — separate Tkinter/Python chess project and image-to-FEN utilities; see [python/README.md](python/README.md).
