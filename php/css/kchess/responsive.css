@@ -70,6 +70,23 @@
         max-width: 100% !important;
         max-height: 100%;
     }
+
+    /* Échiquier toujours carré (jamais déformé) : si les container queries
+       sont supportées, on dimensionne au min(largeur, hauteur) du conteneur. */
+    .game-page .chess-board-container {
+        container-type: size;
+    }
+}
+
+@supports (width: 1cqh) {
+    @media (min-width: 992px) {
+        .game-page .chess-board {
+            width: min(100cqw, 100cqh);
+            height: min(100cqw, 100cqh);
+            max-width: none !important;
+            max-height: none !important;
+        }
+    }
 }
 
 @media (max-width: 767.98px) {

@@ -9,6 +9,7 @@ class PromotionManager {
     constructor(game) {
         this.game = game;
         this.promotionHistory = { queen: 0, rook: 0, bishop: 0, knight: 0 };
+        this.pendingPromotion = false;
     }
 
     /**
@@ -33,20 +34,14 @@ class PromotionManager {
         if (isBot || isArena) {
             const options = ['queen', 'rook', 'bishop', 'knight'];
             const randomPiece = options[Math.floor(Math.random() * options.length)];
-            
+
             if (PromotionManager.consoleLog && !isArena) {
                 console.log(`🤖 Bot Promotion : Choix aléatoire -> ${randomPiece}`);
             }
 
-            // Performance : En mode Arena, on traite immédiatement sans délai
-            if (isArena) {
-                this.handleChoice(randomPiece, row, col, callback);
-            } else {
-                // Petit délai pour le confort visuel en jeu standard
-                setTimeout(() => {
-                    this.handleChoice(randomPiece, row, col, callback);
-                }, 500);
-            }
+            // Résolution immédiate : on ne garde jamais le verrou isPromoting
+            // pendant un délai asynchrone (source de blocage du bot).
+            this.handleChoice(randomPiece, row, col, callback);
             return;
         }
 
@@ -116,6 +111,7 @@ class PromotionManager {
 
         document.addEventListener('keydown', handleEsc);
         document.body.appendChild(modal);
+        this.pendingPromotion = true;
         modal.querySelector('.promotion-option')?.focus();
     }
 
@@ -127,6 +123,7 @@ class PromotionManager {
         if (this.game.moveHandler) {
             this.game.moveHandler.isPromoting = false;
         }
+        this.pendingPromotion = false;
 
         if (selectedPiece) {
             const square = this.game.board.getSquare(row, col);

@@ -137,14 +137,24 @@ async function handleBotTurn() {
                 const logMove = move.notation || `[${move.fromRow},${move.fromCol}] -> [${move.toRow},${move.toCol}]`;
                 ChessEventsManager.log(`Bot joue : ${logMove}`, 'success');
                 
-                // EXECUTION DES CLICS SIMULÉS
+                // EXECUTION DES CLICS SIMULÉS (avec vérification + retry :
+                // si un clic est avalé, le bot doit rejouer au lieu de figer la partie)
                 // 1. Sélection de la pièce
                 game.handleSquareClick(move.fromRow, move.fromCol, true);
-                
-                // 2. Clic sur la destination
-                setTimeout(() => {
+
+                // 2. Clic sur la destination, puis contrôle du changement de tour
+                let botRetries = 0;
+                const playBotDestination = () => {
                     game.handleSquareClick(move.toRow, move.toCol, true);
-                }, 250);
+                    const gs = game.gameState;
+                    if (gs?.gameActive && gs.currentPlayer === botColor && botRetries < 2) {
+                        botRetries++;
+                        ChessEventsManager.log(`Coup du bot non appliqué, nouvelle tentative (${botRetries}/2)`, 'warn');
+                        game.handleSquareClick(move.fromRow, move.fromCol, true);
+                        setTimeout(playBotDestination, 250);
+                    }
+                };
+                setTimeout(playBotDestination, 250);
             }
         } catch (error) {
             ChessEventsManager.log(`Erreur pendant le calcul du bot: ${error.message}`, 'error');

@@ -164,10 +164,11 @@ class ChessGameMoveHandler {
 
         if (this.isPromoting) {
             // SÉCURITÉ : Si on est en "promotion" mais qu'aucune fenêtre de promotion n'est ouverte
-            // ou si le PromotionManager n'existe pas, on débloque de force.
-            const isModalOpen = document.querySelector('.promotion-modal, #promotion-overlay'); 
-            if (!isModalOpen && !this.game.promotionManager) {
-                console.warn("⚠️ Correction automatique : Verrou promotion levé (Manager ou UI absent)");
+            // et qu'aucune modale n'est en attente de résolution, le verrou est orphelin : on débloque.
+            const isModalOpen = document.querySelector('.promotion-modal, #promotion-overlay');
+            const pm = this.game.promotionManager;
+            if (!isModalOpen && (!pm || pm.pendingPromotion !== true)) {
+                console.warn("⚠️ Correction automatique : Verrou promotion orphelin levé");
                 this.isPromoting = false;
                 return true;
             }
