@@ -66,6 +66,13 @@ V1.8.2
 - ~~Panel admin en local pour upload fichier en ftp, via config json~~ ✅ *(php/admin.php, localhost only, liste `sync` de config/ftp-config.json ; credentials gitignoreés)*
 - ~~une page d attente, Genre site in release, le temps de l upload~~ ✅ *(marqueur MAINTENANCE posé/retiré par le panel → 503 "Site en cours de mise à jour" sur tous les points d'entrée)*
 
+V1.8.3
+
+- ~~r et D : moyen de retrouver sur Internet ts les joueurs d un club !?~~ ✅ *(R&D faite → docs/RD_CLUBS.md : FIDE = pas de champ club ; piste n°1 open data FFE (opendata.ffechecs.fr, api-ffe.chessxp.com) ; ECF clubs ; lichess team users / chess.com club members sans codes FIDE)*
+- ~~sur profile : recherche par club et 4 pays des langues dispo~~ ✅ *(champ country dans config/clubs.json + filtre pastilles Tous/France/England/España/Deutschland en mode club, traduit pf_country_* )* 
+- restant : intégrer automatiquement les joueurs d un club depuis l open data FFE (alimente clubs.json) — ex: La Dame de Bellefontaine, Martinique
+
+
 V2
 
 Nom de domaine

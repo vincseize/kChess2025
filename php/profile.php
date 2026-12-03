@@ -152,6 +152,25 @@ if ($profileStandalone):
                         <span><?php echo htmlspecialchars($translations['pf_mode_club'] ?? 'Club'); ?></span>
                     </button>
                 </div>
+                <div class="profile-mode profile-club-countries" id="profileClubCountries" role="group"
+                     aria-label="<?php echo htmlspecialchars($translations['pf_country_label'] ?? 'Pays'); ?>"
+                     hidden>
+                    <button type="button" class="profile-country-btn is-active" data-country="all" aria-pressed="true">
+                        <?php echo htmlspecialchars($translations['pf_country_all'] ?? 'Tous'); ?>
+                    </button>
+                    <button type="button" class="profile-country-btn" data-country="FRA" aria-pressed="false">
+                        <?php echo htmlspecialchars($translations['pf_country_fra'] ?? 'France'); ?>
+                    </button>
+                    <button type="button" class="profile-country-btn" data-country="ENG" aria-pressed="false">
+                        <?php echo htmlspecialchars($translations['pf_country_eng'] ?? 'England'); ?>
+                    </button>
+                    <button type="button" class="profile-country-btn" data-country="ESP" aria-pressed="false">
+                        <?php echo htmlspecialchars($translations['pf_country_esp'] ?? 'España'); ?>
+                    </button>
+                    <button type="button" class="profile-country-btn" data-country="GER" aria-pressed="false">
+                        <?php echo htmlspecialchars($translations['pf_country_ger'] ?? 'Deutschland'); ?>
+                    </button>
+                </div>
                 <label for="profileSearchInput" class="section-title profile-search-label">
                     <?php echo htmlspecialchars($translations['profile_search_label'] ?? 'Nom, prénom ou code FIDE'); ?>
                 </label>

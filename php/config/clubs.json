@@ -1,9 +1,10 @@
 {
-  "_aide": "Un club = un nom + une ville (facultative) + ses joueurs. Un joueur = {\"name\": \"Nom Prénom\", \"fide\": \"code FIDE\"} ; le code FIDE est facultatif (sans code : pas d'Elo ni de fiche). Le club s'affiche sur la fiche d'un joueur dont le code FIDE figure ici.",
+  "_aide": "Un club = un nom + un pays (code fédération FIDE : FRA, ENG, ESP, GER...) + une ville (facultative) + ses joueurs. Un joueur = {\"name\": \"Nom Prénom\", \"fide\": \"code FIDE\"} ; le code FIDE est facultatif (sans code : pas d'Elo ni de fiche). Le club s'affiche sur la fiche d'un joueur dont le code FIDE figure ici. Le filtre pays du profil se base sur le champ country.",
   "clubs": [
     {
       "id": "bellefontaine",
       "name": "La Dame de Bellefontaine",
+      "country": "FRA",
       "city": "",
       "players": []
     }

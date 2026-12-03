@@ -11,6 +11,7 @@ const ProfilePage = {
     HISTORY_KEY: 'kchess.profile.searches',
     HISTORY_MAX: 20,
     mode: 'player',
+    clubCountry: 'all',
 
     // Textes (surchargés par window.PROFILE_I18N venant de profile.php)
     T: Object.assign({
@@ -33,6 +34,12 @@ const ProfilePage = {
         pf_clear_all: 'Tout effacer',
         pf_delete: 'Supprimer cette recherche',
         pf_refresh: 'Actualiser la fiche',
+        pf_country_label: 'Pays',
+        pf_country_all: 'Tous',
+        pf_country_fra: 'France',
+        pf_country_eng: 'England',
+        pf_country_esp: 'España',
+        pf_country_ger: 'Deutschland',
         pf_other_games: 'Autres parties',
         pf_zoom: 'Voir en grand',
         pf_close: 'Fermer',
@@ -723,6 +730,21 @@ const ProfilePage = {
     bindMode() {
         document.querySelectorAll('.profile-mode-btn').forEach(b =>
             b.addEventListener('click', () => this.setMode(b.dataset.mode)));
+        // ★ V1.8.3 : filtre pays (4 langues dispo) en mode club
+        document.querySelectorAll('.profile-country-btn').forEach(b =>
+            b.addEventListener('click', () => this.setClubCountry(b.dataset.country)));
+    },
+
+    setClubCountry(country) {
+        this.clubCountry = country || 'all';
+        document.querySelectorAll('.profile-country-btn').forEach(b => {
+            const on = b.dataset.country === this.clubCountry;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        // relance la recherche courante avec le nouveau filtre
+        const input = document.getElementById('profileSearchInput');
+        if (this.mode === 'club' && input && input.value.trim()) this.searchClub(input.value);
     },
 
     setMode(mode) {
@@ -732,6 +754,8 @@ const ProfilePage = {
             b.classList.toggle('is-active', on);
             b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
+        const countries = document.getElementById('profileClubCountries');
+        if (countries) countries.hidden = this.mode !== 'club';
         const input = document.getElementById('profileSearchInput');
         const hint = document.querySelector('.profile-search-hint');
         const label = document.querySelector('.profile-search-label');
@@ -753,7 +777,11 @@ const ProfilePage = {
 
     searchClub(q) {
         const n = this.norm(q);
-        const found = this.CLUBS.filter(c => !n || this.norm(c.name).includes(n) || this.norm(c.city).includes(n));
+        const country = (this.clubCountry || 'all').toUpperCase();
+        const found = this.CLUBS.filter(c => {
+            if (country !== 'all' && String(c.country || '').toUpperCase() !== country) return false;
+            return !n || this.norm(c.name).includes(n) || this.norm(c.city).includes(n);
+        });
         if (!found.length) return this.setBox(this.note(this.T.pf_club_none));
         if (found.length === 1) return this.showClub(found[0]);
         const wrap = document.createElement('div');

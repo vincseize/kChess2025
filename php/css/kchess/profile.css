@@ -600,6 +600,30 @@ body.profile-modal-open { overflow: hidden; }
 .profile-mode-btn:hover,
 .profile-mode-btn:focus-visible { color: var(--site-text); outline: none; }
 .profile-mode-btn.is-active { background: var(--success-color); color: #04201a; }
+
+/* ★ V1.8.3 : filtre pays (mode club, 4 langues dispo) */
+.profile-club-countries { margin-top: 8px; gap: 4px; }
+.profile-country-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid var(--site-border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--site-text-muted);
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.profile-country-btn:hover,
+.profile-country-btn:focus-visible { color: var(--site-text); outline: none; }
+.profile-country-btn.is-active {
+    background: color-mix(in srgb, var(--success-color) 16%, transparent);
+    border-color: var(--success-color);
+    color: var(--site-text);
+}
 .profile-history.is-off { display: none; }
 
 /* ── Club ── */
