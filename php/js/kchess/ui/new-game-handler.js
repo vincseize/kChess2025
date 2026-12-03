@@ -118,8 +118,8 @@ const NewGameHandler = {
             const resetBtn = acc.querySelector('.level-reset-btn');
 
             acc.classList.toggle('is-completed', completed);
-            // R visible dès qu'il y a une victoire à effacer
-            if (resetBtn) resetBtn.hidden = !this.isLevelStarted(level);
+            // R visible uniquement quand les 3 modes (blanc, noir, aléatoire) sont gagnés
+            if (resetBtn) resetBtn.hidden = !this.isLevelComplete(level);
         });
     },
 
