@@ -1,6 +1,9 @@
 # Secrets et configuration de déploiement FTP (panel admin local)
 php/config/ftp-config.json
 
+# Sorties générées des tests de bots (jamais versionnées)
+php/js/kchess/bots/unitTests/results/
+
 # Fichiers système et éditeurs
 .DS_Store
 Thumbs.db

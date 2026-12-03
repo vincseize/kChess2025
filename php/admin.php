@@ -137,15 +137,34 @@ function ftp_mkdir_recursive($stream, string $remoteFile): void {
     }
 }
 
-/** Vérifie l'état du marqueur MAINTENANCE distant ; retourne true/false/null (serveur injoignable). */
-function maintenance_state($cfg): ?bool {
-    if (!is_array($cfg)) return null;
-    [$stream, $err] = ftp_connect_cfg($cfg);
-    if ($err !== null) return null;
+/**
+ * Compare les fichiers locaux au serveur distant (une seule connexion).
+ * Retourne [état maintenance|null, rel => 'absent'|'diff'|'same'].
+ */
+function ftp_remote_diff(array $cfg, array $allFiles): array {
     $marker = rtrim($cfg['remote_root'], '/') . '/' . ltrim((string)($cfg['maintenance_marker'] ?? 'MAINTENANCE'), '/');
-    $size = @ftp_size($stream, $marker);
+    [$stream, $err] = ftp_connect_cfg($cfg);
+    if ($err !== null) {
+        return [null, null];
+    }
+    $maintenanceOn = @ftp_size($stream, $marker) !== -1;
+    $entries = $cfg['sync'] ?? [];
+    $index = [];
+    foreach ($allFiles as $f) {
+        $entry = $entries[$f['idx']] ?? null;
+        if (!is_array($entry)) continue;
+        $remote = remote_path_for($entry, $f['rel_in_entry'], $cfg);
+        $rsize = @ftp_size($stream, $remote);
+        if ($rsize === -1) {
+            $index[$f['rel']] = 'absent';
+            continue;
+        }
+        $rmtime = @ftp_mdtm($stream, $remote);
+        $same = $rsize === $f['size'] && ($rmtime === false || $rmtime >= $f['mtime'] - 2);
+        $index[$f['rel']] = $same ? 'same' : 'diff';
+    }
     ftp_close($stream);
-    return $size !== -1;
+    return [$maintenanceOn, $index];
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -287,7 +306,14 @@ foreach ($syncEntries as $idx => $entry) {
         $allFiles[] = $f;
     }
 }
-$maintenanceOn = $hasConfig ? maintenance_state($ftpConfig) : null;
+$maintenanceOn = null;
+$remoteIndex = null;
+if ($hasConfig && $allFiles !== []) {
+    [$maintenanceOn, $remoteIndex] = ftp_remote_diff($ftpConfig, $allFiles);
+    if ($remoteIndex === null) {
+        $log[] = ['err', 'Serveur injoignable : impossible de comparer avec le distant (cases non pré-cochées).'];
+    }
+}
 
 function e(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
@@ -300,6 +326,8 @@ function e(string $s): string {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Panel admin — Déploiement FTP — CharlyChess</title>
+    <link rel="icon" type="image/svg+xml" href="img/icon.svg">
+    <link rel="alternate icon" type="image/png" href="img/favicon.png">
     <style>
         body { margin: 0; padding: 24px; background: #f4f5f7; color: #23272e; font-family: 'Segoe UI', system-ui, sans-serif; }
         h1 { font-size: 1.25rem; margin: 0 0 4px; }
@@ -310,6 +338,8 @@ function e(string $s): string {
         .badge-on { background: #fdecea; color: #c0392b; }
         .badge-off { background: #e7f6ef; color: #1e8e5a; }
         .badge-unknown { background: #eef0f3; color: #6b7280; }
+        .badge-absent { background: #fdecea; color: #c0392b; }
+        .badge-diff { background: #fff3e0; color: #b26a00; }
         button, .btn { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid #d3d7de; background: #fff; cursor: pointer; }
         button.primary { background: #10B981; border-color: #10B981; color: #fff; font-weight: 700; }
         button.danger { background: #fff; border-color: #e07b74; color: #c0392b; }
@@ -389,7 +419,7 @@ function e(string $s): string {
         </div>
 
         <form method="post" onsubmit="return confirm('Uploader les fichiers cochés vers le serveur ? Aucun transfert automatique : vous choisissez chaque fichier.');">
-            <h2>Fichiers à uploader (<?= count($allFiles) ?>)</h2>
+            <h2>Fichiers à uploader (<?= count($allFiles) ?>)<?php if (is_array($remoteIndex)): $diffCount = count(array_filter($remoteIndex, fn($s) => $s !== 'same')); ?> — <?= $diffCount ?> différent(s) pré-coché(s)<?php endif; ?></h2>
             <?php foreach ($syncEntries as $idx => $entry): ?>
                 <?php if (!is_array($entry)) continue; $files = sync_files($entry, $projectRoot); ?>
                 <fieldset class="sync">
@@ -398,15 +428,27 @@ function e(string $s): string {
                         <p class="hint">Aucun fichier (dossier absent ou tout exclu).</p>
                     <?php else: ?>
                     <table>
-                        <?php foreach ($files as $f): ?>
+                        <?php foreach ($files as $f): $state = is_array($remoteIndex) ? ($remoteIndex[$f['rel']] ?? null) : null; ?>
                         <tr>
                             <td style="width:26px;">
                                 <input type="checkbox" id="f<?= $idx.'_'.md5($f['rel']) ?>" name="files[]"
-                                       value="<?= $idx.'|'.e($f['rel']).'|'.e($f['rel_in_entry']) ?>">
+                                       value="<?= $idx.'|'.e($f['rel']).'|'.e($f['rel_in_entry']) ?>"
+                                       <?php if ($state === 'diff' || $state === 'absent') echo 'checked'; ?>>
                             </td>
                             <td><label for="f<?= $idx.'_'.md5($f['rel']) ?>"><?= e($f['rel']) ?></label></td>
                             <td class="num"><?= number_format($f['size'] / 1024, 1) ?> Ko</td>
                             <td class="num"><?= date('d/m H:i', $f['mtime']) ?></td>
+                            <td class="num">
+                                <?php if ($state === 'absent'): ?>
+                                    <span class="badge badge-absent">absent</span>
+                                <?php elseif ($state === 'diff'): ?>
+                                    <span class="badge badge-diff">différent</span>
+                                <?php elseif ($state === 'same'): ?>
+                                    <span class="badge badge-off">identique</span>
+                                <?php else: ?>
+                                    <span class="badge badge-unknown">—</span>
+                                <?php endif; ?>
+                            </td>
                         </tr>
                         <?php endforeach; ?>
                     </table>
