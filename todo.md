@@ -74,16 +74,21 @@ V1.8.3
 
 V1.8.3
 
- UI
-ajouter le Elo lors des parties en cours
-Ensuite 
-re equilibrer les levels entre eux
+- ~~UI : ajouter le Elo lors des parties en cours~~ ✅ *(label bot « Bot Niveau N ~ xxx Elo », chess-events.js + fallback content/content_mobile)*
+- ~~son des coups, tchok/tchak en partie~~ ✅ *(sound-manager.js, Web Audio ; confirmé en partie réelle)*
+- ~~bug tablette paysage : footer dépasse en bas~~ ✅ *(min-height 100dvh dans app.php ; confirmé sur tablette réelle)*
+- ~~fix critique : bot niveaux 3 a 8 ne jouaient pas (LadderBot.js jamais chargé par app.php)~~ ✅ *(cba41d1)*
+- re equilibrer les levels entre eux — EN COURS (pause, relance nuit)
+  - l1 contre lev supp pas neccessaire car il joue en random
+  - par contre l2 l3 etc, par difference de niveau : cible ~60/40 sur 200 parties min
+  - on touche pas au level 16 pour le moment
+  - baselines 200 parties (harnais headless php/_tmp_arena_headless.php, a supprimer en fin de chantier) : L2vL3 → L3 gagne 94 % (trop) ; L3vL4 → L4 68 % (OK) ; L4vL5 → L5 81 % (trop) ; L5vL6, L6vL7, L7vL8 : a relancer
+  - levier : noise (L3=110, L4=55, L5=130, L6=85, L7=50, L8=20) ; candidats : L3→160, L5→200, puis cascade sur L6/L7/L8
 
-l1 contre lev supp pas neccessaire car il joue en random
-Par contre l2 l3 etc , par difference de niveau
-stress test resultat sur 200 parties minum un ecart de en gros 60 40%
-
-On touche pas au level 16 pour le moment
+CONTRAINTE : les modifs de levels ne doivent pas affecter les storages de parties gagnees
+des joueurs en ligne — OK par construction : `kchess.botTrainingProgress.v1` est indexé par
+numéro de level uniquement (`{"3":{"white":true,"black":true,"random":true}}`), aucun hash
+de config ni version de bot ; les réglages (noise, replyLimit...) n'invalident rien.
 
 V2
 
