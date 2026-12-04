@@ -113,9 +113,108 @@ function kchess_ffe_parse_tournoi(string $html): array {
     return $groups;
 }
 
+// V1.8.3 : recherche de clubs — POST simple (form classique) ClubNom sur ListeClubs.aspx
+function kchess_ffe_post(string $url, array $fields): ?string {
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS,
+        CURLOPT_TIMEOUT => 20,
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => http_build_query($fields),
+        CURLOPT_USERAGENT => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36',
+    ]);
+    $out = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    if ($code === 0 && stripos(curl_error($ch), 'SSL certificate') !== false) {
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
+        $out = curl_exec($ch);
+        $code = (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    }
+    curl_close($ch);
+    return ($code === 200 && is_string($out) && $out !== '') ? $out : null;
+}
+
+// Résultat de recherche de clubs : colonnes Dep. / Commune / Club + lien FicheClub.aspx?Ref=n
+function kchess_ffe_parse_clubs_list(string $html): array {
+    $clubs = [];
+    if (!preg_match_all('/<tr[^>]*>(.*?)<\/tr>/s', $html, $rows)) return $clubs;
+    foreach ($rows[1] as $row) {
+        if (!preg_match_all('/<t[dh][^>]*>(.*?)<\/t[dh]>/s', $row, $cs)) continue;
+        $cells = array_map(
+            fn($c) => html_entity_decode(trim(strip_tags($c)), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            $cs[1]
+        );
+        if (count($cells) < 3 || in_array('Club', $cells, true)) continue;
+        if (preg_match('/FicheClub\.aspx\?Ref=(\d+)/', $row, $m)) {
+            $clubs[(int)$m[1]] = [
+                'ref' => (int)$m[1],
+                'name' => $cells[2],
+                'commune' => $cells[1],
+                'dep' => $cells[0],
+            ];
+        }
+    }
+    return $clubs;
+}
+
+// Effectif d'un club : colonnes NrFFE / Nom et Prénom / Af. / ... (NrFFE = lettre + 5 chiffres)
+function kchess_ffe_parse_members(string $html): array {
+    $players = [];
+    if (!preg_match_all('/<tr[^>]*>(.*?)<\/tr>/s', $html, $rows)) return $players;
+    foreach ($rows[1] as $row) {
+        if (!preg_match_all('/<t[dh][^>]*>(.*?)<\/t[dh]>/s', $row, $cs)) continue;
+        $cells = array_map(
+            fn($c) => html_entity_decode(trim(strip_tags($c)), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            $cs[1]
+        );
+        if (count($cells) < 2 || ($cells[0] ?? '') === 'NrFFE') continue;
+        $ffe = $cells[0];
+        $name = $cells[1];
+        if ($name === '' || !preg_match('/^[A-Z][0-9]{5}$/', $ffe)) continue;
+        $players[] = ['name' => $name, 'ffe' => $ffe];
+    }
+    return $players;
+}
+
+// Ajoute (ou retrouve) un club dans $data puis fusionne les joueurs (par nom normalisé).
+// Renvoie le nombre de nouveaux joueurs ajoutés.
+function kchess_clubs_upsert_players(array &$data, string $clubName, array $players, string $country): int {
+    $key = kchess_norm_txt($clubName);
+    $club = null;
+    foreach ($data['clubs'] as &$c) {
+        if (kchess_norm_txt((string)($c['name'] ?? '')) === $key) { $club = &$c; break; }
+    }
+    unset($c);
+    if ($club === null) {
+        $id = kchess_slug($clubName);
+        $ids = array_column($data['clubs'], 'id');
+        $n = 2;
+        while (in_array($id, $ids, true)) { $id .= '-' . $n++; }
+        $data['clubs'][] = ['id' => $id, 'name' => $clubName, 'country' => $country, 'city' => '', 'players' => []];
+        $club = &$data['clubs'][array_key_last($data['clubs'])];
+    }
+    $existing = [];
+    foreach (($club['players'] ?? []) as $p) {
+        $existing[kchess_norm_txt((string)($p['name'] ?? ''))] = $p;
+    }
+    $added = 0;
+    foreach ($players as $p) {
+        $k = kchess_norm_txt((string)($p['name'] ?? ''));
+        if (!isset($existing[$k])) $added++;
+        $existing[$k] = array_merge($p, $existing[$k] ?? []);
+    }
+    $club['players'] = array_values($existing);
+    unset($club);
+    return $added;
+}
+
 $clubsNotice = '';
 $clubsError = '';
 $ffeGroups = null;
+$ffeClubList = null;
 
 if ($isLocal && $_SERVER['REQUEST_METHOD'] === 'POST') {
     // Anti-CSRF : le POST vient du localhost lui-même
@@ -191,42 +290,61 @@ if ($isLocal && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 $clubsError = 'Aucun club coché.';
             } else {
                 $data = kchess_clubs_load();
-                $addedClubs = 0;
+                $clubsBefore = count($data['clubs']);
                 $addedPlayers = 0;
                 foreach ($selected as $clubName) {
                     $players = is_array($payload[(string)$clubName] ?? null) ? $payload[$clubName] : [];
                     if ($players === []) continue;
-                    $key = kchess_norm_txt((string)$clubName);
-                    $club = null;
-                    foreach ($data['clubs'] as &$c) {
-                        if (kchess_norm_txt((string)($c['name'] ?? '')) === $key) { $club = &$c; break; }
-                    }
-                    unset($c);
-                    if ($club === null) {
-                        $id = kchess_slug((string)$clubName);
-                        $ids = array_column($data['clubs'], 'id');
-                        $n = 2;
-                        while (in_array($id, $ids, true)) { $id .= '-' . $n++; }
-                        $data['clubs'][] = ['id' => $id, 'name' => (string)$clubName, 'country' => $country, 'city' => '', 'players' => []];
-                        $club = &$data['clubs'][array_key_last($data['clubs'])];
-                        $addedClubs++;
-                    }
-                    $existing = [];
-                    foreach (($club['players'] ?? []) as $p) {
-                        $existing[kchess_norm_txt((string)($p['name'] ?? ''))] = $p;
-                    }
-                    foreach ($players as $p) {
-                        $k = kchess_norm_txt((string)($p['name'] ?? ''));
-                        if (!isset($existing[$k])) $addedPlayers++;
-                        $existing[$k] = array_merge($p, $existing[$k] ?? []);
-                    }
-                    $club['players'] = array_values($existing);
-                    unset($club);
+                    $addedPlayers += kchess_clubs_upsert_players($data, (string)$clubName, $players, $country);
                 }
+                $addedClubs = count($data['clubs']) - $clubsBefore;
                 if (kchess_clubs_save($data)) {
                     $clubsNotice = "Profil FFE importé : $addedClubs nouveau(x) club(s), $addedPlayers nouveau(x) joueur(s).";
                 } else {
                     $clubsError = 'Écriture impossible de config/clubs.json.';
+                }
+            }
+        } elseif ($action === 'clubs_ffe_club_search') {
+            $clubName = trim((string)($_POST['ffe_club_name'] ?? ''));
+            if (mb_strlen($clubName) < 3) {
+                $clubsError = 'Indiquez le nom du club (au moins 3 caractères).';
+            } else {
+                $html = kchess_ffe_post('https://www.echecs.asso.fr/ListeClubs.aspx?Action=CLUB', ['ClubNom' => $clubName]);
+                if ($html === null) {
+                    $clubsError = 'Recherche FFE inaccessible (echecs.asso.fr).';
+                } else {
+                    $found = kchess_ffe_parse_clubs_list($html);
+                    if ($found === []) {
+                        $ffeClubList = null;
+                        $clubsError = 'Aucun club trouvé pour « ' . $clubName . ' ».';
+                    } else {
+                        $ffeClubList = $found;
+                    }
+                }
+            }
+        } elseif ($action === 'clubs_ffe_club_save') {
+            $ref = (int)($_POST['ffe_club_ref'] ?? 0);
+            $names = is_array($_POST['ffe_club_names'] ?? null) ? $_POST['ffe_club_names'] : [];
+            $clubName = trim((string)($names[(string)$ref] ?? ''));
+            if ($ref <= 0 || $clubName === '') {
+                $clubsError = 'Sélection de club invalide.';
+            } else {
+                $html = kchess_ffe_fetch('https://www.echecs.asso.fr/ListeJoueurs.aspx?Action=JOUEURCLUBREF&ClubRef=' . $ref . '&JrTri=Nom');
+                if ($html === null) {
+                    $clubsError = 'Liste des membres inaccessible (echecs.asso.fr).';
+                } else {
+                    $players = kchess_ffe_parse_members($html);
+                    if ($players === []) {
+                        $clubsError = 'Aucun licencié trouvé pour ce club.';
+                    } else {
+                        $data = kchess_clubs_load();
+                        $added = kchess_clubs_upsert_players($data, $clubName, $players, 'FRA');
+                        if (kchess_clubs_save($data)) {
+                            $clubsNotice = 'Club « ' . $clubName . ' » : ' . count($players) . ' licencié(s) FFE, ' . $added . ' nouveau(x) joueur(s) enregistré(s).';
+                        } else {
+                            $clubsError = 'Écriture impossible de config/clubs.json.';
+                        }
+                    }
                 }
             }
         }
@@ -514,6 +632,39 @@ if ($profileStandalone):
                         </label>
                         <button type="submit" class="profile-search-btn">Ajouter les clubs cochés</button>
                         <p class="clubs-local-note">Les joueurs existants (même nom) sont conservés avec leur code FIDE. Les joueurs importés n’ont pas de code FIDE : complétez-les ensuite via l’éditeur si besoin.</p>
+                    </form>
+                    <?php endif; ?>
+
+                    <form class="clubs-local-card" method="post" action="profile.php">
+                        <input type="hidden" name="action" value="clubs_ffe_club_search">
+                        <h3>Import FFE — effectif d’un club</h3>
+                        <label class="clubs-local-field">
+                            <span>Nom du club (recherche fédérale, ex. : La Dame de Bellefontaine)</span>
+                            <input type="text" name="ffe_club_name" required minlength="3"
+                                   placeholder="Bellefontaine">
+                        </label>
+                        <button type="submit" class="profile-search-btn">Rechercher le club</button>
+                        <p class="clubs-local-note">Recherche par nom sur echecs.asso.fr, puis import de tous les licenciés du club (nom + n° de licence FFE) dans <code>clubs.json</code>.</p>
+                    </form>
+
+                    <?php if (is_array($ffeClubList) && $ffeClubList !== []): ?>
+                    <form class="clubs-local-card clubs-local-card--wide" method="post" action="profile.php">
+                        <input type="hidden" name="action" value="clubs_ffe_club_save">
+                        <h3>Clubs trouvés — importer l’effectif</h3>
+                        <div class="clubs-local-groups">
+                            <?php foreach ($ffeClubList as $club): ?>
+                                <label class="clubs-local-group">
+                                    <input type="radio" name="ffe_club_ref"
+                                           value="<?php echo (int)$club['ref']; ?>" required>
+                                    <strong><?php echo htmlspecialchars((string)$club['name']); ?></strong>
+                                    <span><?php echo htmlspecialchars(trim(($club['dep'] ?? '') . ' — ' . ($club['commune'] ?? ''), ' —')); ?></span>
+                                    <input type="hidden" name="ffe_club_names[<?php echo (int)$club['ref']; ?>]"
+                                           value="<?php echo htmlspecialchars((string)$club['name'], ENT_QUOTES); ?>">
+                                </label>
+                            <?php endforeach; ?>
+                        </div>
+                        <button type="submit" class="profile-search-btn">Importer l’effectif du club sélectionné</button>
+                        <p class="clubs-local-note">Les joueurs existants (même nom) sont conservés. Le n° de licence FFE est enregistré ; le code FIDE reste à compléter via l’éditeur si besoin.</p>
                     </form>
                     <?php endif; ?>
                 </div>

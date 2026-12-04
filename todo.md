@@ -70,9 +70,9 @@ V1.8.3
 
 - ~~r et D : moyen de retrouver sur Internet ts les joueurs d un club !?~~ ✅ *(R&D faite → docs/RD_CLUBS.md : FIDE = pas de champ club ; piste n°1 open data FFE (opendata.ffechecs.fr, api-ffe.chessxp.com) ; ECF clubs ; lichess team users / chess.com club members sans codes FIDE)*
 - ~~sur profile : recherche par club et 4 pays des langues dispo~~ ✅ *(champ country dans config/clubs.json + filtre pastilles Tous/France/England/España/Deutschland en mode club, traduit pf_country_* )* 
-- restant : intégrer automatiquement les joueurs d un club depuis l open data FFE (alimente clubs.json) — ex: La Dame de Bellefontaine, Martinique
+- ~~intégrer automatiquement les joueurs d un club depuis l open data FFE (alimente clubs.json) — ex: La Dame de Bellefontaine, Martinique~~ ✅ *(V1.8.5 : carte « Import FFE — effectif d'un club » dans profile.php, localhost only ; sans clé API via echecs.asso.fr : POST ClubNom sur ListeClubs.aspx?Action=CLUB → FicheClub.aspx?Ref=n, puis ListeJoueurs.aspx?Action=JOUEURCLUBREF&ClubRef=n ; fusion par nom, n° de licence FFE stocké, code FIDE à compléter via l'éditeur ; ChessXP api-ffe.chessxp.com = 403 sans clé, documenté dans docs/RD_CLUBS.md ; validé : 40 licenciés importés dont 37 nouveaux)*
 
-V1.8.3
+V1.8.4
 
 - ~~UI : ajouter le Elo lors des parties en cours~~ ✅ *(label bot « Bot Niveau N ~ xxx Elo », chess-events.js + fallback content/content_mobile)*
 - ~~son des coups, tchok/tchak en partie~~ ✅ *(sound-manager.js, Web Audio ; confirmé en partie réelle)*
@@ -86,22 +86,28 @@ V1.8.3
     L2vL3 = 93,8 ; L3vL4 = 67,9 ; L4vL5 = 70,7 (n=400, noise L5=170) ; L5vL6 = 65,7 (n=400, noise L5=170) ; L6vL7 = 59,2 ; L7vL8 = 60,3
   - candidats écartés : noise L5=200 (cassait L5vL6 → 72,5) ; noise L4=90 (cassait L3vL4 → 53,4) ; anti_gaffe L2 (aucun effet) ; option C cascade (coût 6 h de runs, bots plus aléatoires partout, labels Elo à revoir)
 
-V1.8.5
-
-- ~~sur desktop et Tablette : mettre les pieces prises, sur la colonne de gauche~~ ✅ *(captured-pieces.js + captured-pieces.css ; hook capture dans move-executor.js (piece encore sur le plateau, en-passant géré), reset à chaque nouvelle partie (chess-events.js) ; rangées Blancs/Noirs triées Q R B N P + avantage matériel +n ; traduit captured_pieces / captured_by_white / captured_by_black (fr en es de) ; validé headless : exd5 → 1 bP.png côté Blancs, +1, zéro erreur console)*
-- ~~re check securité~~ ✅ *(audit statique complet ; constats vérifiés puis corrigés)* :
-  - CRIT C1 : log_error.php (stress test) était public et écrivait n'importe quelle extension → RCE. ✅ gated kchess_is_local + whitelist `^[A-Za-z0-9_-]+\.json$` + stats doit être un tableau + .htaccess anti-exécution dans results/ (gitignore : à recopier à la main en prod si unitTests/ y est déployé — recommandé : ne pas déployer unitTests/)
-  - HIGH H1 : répertoire .git servi par le web → ✅ RedirectMatch 404 dans .htaccess racine
-  - MED M1 : project_analyzer.php exécutable et écrivait arbo.txt/report dans le webroot → ✅ gated kchess_is_local ; todo.md / arbo.txt / README.md / *.md / *.py / *.bot deny via .htaccess
-  - MED M2 : tests localhost via HTTP_HOST (falsifiable) → ✅ remplacés par kchess_is_local() (REMOTE_ADDR) dans app.php et engine-scripts.php
-  - LOW corrigés : L2 upload FTP admin (realpath contenu sous la racine) ; L3 curl FFE (CURLOPT_REDIR_PROTOCOLS HTTPS) ; L4 json_encode translations avec flags JSON_HEX_* ; L5 headers X-Content-Type-Options / X-Frame-Options / Referrer-Policy dans .htaccess ; L6 session httponly + samesite Lax
-  - LOW L1 laissé tel quel (Origin vérifié si présent ; tous les navigateurs modernes l'envoient en POST cross-origin)
-  - vérifié curl : log_error.php 200 local / shell.php refusé ; .git → 404 ; todo.md → 403 ; analyzer 200 local ; page de jeu 200 sans erreur console
-
 CONTRAINTE : les modifs de levels ne doivent pas affecter les storages de parties gagnees
 des joueurs en ligne — OK par construction : `kchess.botTrainingProgress.v1` est indexé par
 numéro de level uniquement (`{"3":{"white":true,"black":true,"random":true}}`), aucun hash
 de config ni version de bot ; les réglages (noise, replyLimit...) n'invalident rien.
+
+V1.8.5
+
+- sur desktop et Tablette
+mettre les pieces prises, sur la colonne de gauche
+- re check securité
+
+V1.9.1
+
+- PWA
+- check manifest et icones si partage lien par whatsapp ou autres
+
+V1.9.2
+
+- APK
+
+V1.9.3
+...
 
 V2
 

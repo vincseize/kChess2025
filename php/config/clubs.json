@@ -8,13 +8,164 @@
             "city": "",
             "players": [
                 {
-                    "name": "CEPISUL Desire"
+                    "name": "CEPISUL Desire",
+                    "ffe": "J00004"
                 },
                 {
-                    "name": "CHANCEREL Dominique"
+                    "name": "CHANCEREL Dominique",
+                    "ffe": "L10632"
                 },
                 {
-                    "name": "FEREOL Sy Jing"
+                    "name": "FEREOL Sy Jing",
+                    "ffe": "X85510"
+                },
+                {
+                    "name": "BARVAUT Alicia",
+                    "ffe": "T04540"
+                },
+                {
+                    "name": "BLAMEBLE Sylviane",
+                    "ffe": "T04577"
+                },
+                {
+                    "name": "BOUVRY Isabelle",
+                    "ffe": "Z62523"
+                },
+                {
+                    "name": "CARASCO Martine",
+                    "ffe": "Y72973"
+                },
+                {
+                    "name": "CESTOR William",
+                    "ffe": "T17486"
+                },
+                {
+                    "name": "CIVADIEE Clement",
+                    "ffe": "T04574"
+                },
+                {
+                    "name": "COLLIN Stephan",
+                    "ffe": "X50017"
+                },
+                {
+                    "name": "CONSEIL Solal",
+                    "ffe": "Z76994"
+                },
+                {
+                    "name": "DE REYNAL Renaud",
+                    "ffe": "J10967"
+                },
+                {
+                    "name": "DIAMANT-BERGER Ludovic",
+                    "ffe": "P01144"
+                },
+                {
+                    "name": "DUPRE-THOMAS Christophe",
+                    "ffe": "T04534"
+                },
+                {
+                    "name": "DUPRE-THOMAS Harry",
+                    "ffe": "T04536"
+                },
+                {
+                    "name": "DURAND Alain",
+                    "ffe": "M70283"
+                },
+                {
+                    "name": "DURAND Manon",
+                    "ffe": "P51288"
+                },
+                {
+                    "name": "ETINOF Erika-Carla",
+                    "ffe": "T04537"
+                },
+                {
+                    "name": "FEREOL Falundo",
+                    "ffe": "S69374"
+                },
+                {
+                    "name": "FORDANT Evann",
+                    "ffe": "Y61532"
+                },
+                {
+                    "name": "FORDANT Jessica",
+                    "ffe": "T17559"
+                },
+                {
+                    "name": "FORDANT Juliana",
+                    "ffe": "Y64520"
+                },
+                {
+                    "name": "FORDANT Nathan",
+                    "ffe": "T15739"
+                },
+                {
+                    "name": "GAUTIER Cathy",
+                    "ffe": "T04575"
+                },
+                {
+                    "name": "GOURRIE LE DU Aron",
+                    "ffe": "T08624"
+                },
+                {
+                    "name": "GOURRIE LE DU Luka",
+                    "ffe": "T08623"
+                },
+                {
+                    "name": "JACQUES Steneycia",
+                    "ffe": "X81099"
+                },
+                {
+                    "name": "KIBIDO Damien",
+                    "ffe": "Z59172"
+                },
+                {
+                    "name": "MAGDELEINE Saphyrra",
+                    "ffe": "Y72975"
+                },
+                {
+                    "name": "MESLIEN Betty",
+                    "ffe": "Z59171"
+                },
+                {
+                    "name": "OUACHEE Antji",
+                    "ffe": "T04539"
+                },
+                {
+                    "name": "PORFAL Alberte",
+                    "ffe": "T17485"
+                },
+                {
+                    "name": "POTTIER Charles",
+                    "ffe": "C69820"
+                },
+                {
+                    "name": "QUENETTE Flavio",
+                    "ffe": "Y65637"
+                },
+                {
+                    "name": "ROUGER Jean-Marie",
+                    "ffe": "X61648"
+                },
+                {
+                    "name": "SAINTENOY Vianney",
+                    "ffe": "X52686"
+                },
+                {
+                    "name": "TONDELLIER Emmanuel",
+                    "ffe": "T12210"
+                },
+                {
+                    "name": "TURLAN Thierry",
+                    "ffe": "T04578"
+                },
+                {
+                    "name": "TURLAN LEMAITRE Apolline",
+                    "ffe": "T04580"
+                },
+                {
+                    "name": "TURLAN LEMAITRE Gustave",
+                    "ffe": "T04579"
                 }
             ]
         },

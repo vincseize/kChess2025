@@ -75,7 +75,31 @@ Conclusion : **impossible de passer par la FIDE directement** pour un effectif d
 - Flux de travail validé de bout en bout avec le tournoi 74370 (Martinique) : 6 clubs
   détectés (Arsenal, Echecs Anlè Moun, La Dame de Bellefontaine, La Tour de Pierres,
   Le Roi Saléen, Metz Benko...), création de clubs + fusion joueurs OK.
-- Reste possible : la recherche de membres par « Code du Club » sur Joueurs.aspx
-  (POST ASP.NET WebForms avec __VIEWSTATE/__EVENTVALIDATION) — non implémenté ; la voie
-  page tournoi couvre déjà le besoin (les joueurs d'un club apparaissent dans ses
-  tournois).
+
+## Import FFE — effectif d'un club (V1.8.5, implémenté, sans clé API)
+
+L'API ChessXP (`ffe.chessxp.com`, données FFE hebdo, 60 782 joueurs) expose exactement ce
+qu'il faut (`/api/player/search-by-club`) mais **exige une clé X-API-Key** (gratuite, sur
+demande via le formulaire de api-ffe.chessxp.com) — testé le 04/12 : 403 sans clé. La voie
+retenue est le site fédéral, 100 % sans clé, en 2 requêtes :
+
+1. **Recherche du club par nom** : POST classique (form non-WebForms, pas besoin de
+   __VIEWSTATE) `ClubNom=<texte>` sur `https://www.echecs.asso.fr/ListeClubs.aspx?Action=CLUB`
+   → tableau Dep. / Commune / Club avec lien `FicheClub.aspx?Ref=<n>`.
+   Ex. : « Bellefontaine » → 1 club, La Dame de Bellefontaine (9D — Bellefontaine), Ref=3276.
+   (La recherche par commune de Clubs.aspx est en WebForms — inutile, on passe par là.)
+2. **Effectif du club** : GET `ListeJoueurs.aspx?Action=JOUEURCLUBREF&ClubRef=<n>&JrTri=Nom`
+   → tableau NrFFE / Nom et Prénom / Af. / Elo / Rapide / Blitz / Cat. / Club.
+   Ex. Ref=3276 → 40 licenciés (NrFFE = lettre + 5 chiffres, ex. J00004).
+
+Implémenté dans `php/profile.php` (section locale, localhost only, POST protégés par
+vérification d'origine) : carte « Import FFE — effectif d'un club » → aperçu des clubs
+trouvés (radio) → import : club créé (ou retrouvé par nom normalisé) dans `clubs.json`,
+joueurs fusionnés par nom (les existants gagnent, leur code FIDE est conservé), champ
+`ffe` (n° de licence) stocké sur chaque joueur. Validé : La Dame de Bellefontaine,
+40 licenciés dont 37 nouveaux (3 déjà présents via l'import tournoi).
+
+À noter : `ListeJoueurs.aspx?Action=CLUBCODE&ClubCode=<texte>` existe aussi mais attend le
+**code** du club (ex. Z9D039), pas son nom — la recherche par nom de la carte le rend
+inutile. Les codes FIDE ne figurent pas dans la liste de club : à compléter via l'éditeur
+(ou l'option future clé ChessXP, `?include=fide`).
