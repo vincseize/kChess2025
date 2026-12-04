@@ -98,11 +98,14 @@ V1.8.5 ✅
 - ~~intégrer les joueurs d un club depuis la FFE~~ ✅ *(carte « Import FFE — effectif d'un club » dans profile.php, sans clé API : POST ClubNom → ListeClubs.aspx puis JOUEURCLUBREF&ClubRef ; validé La Dame de Bellefontaine : 40 licenciés, 37 nouveaux ; doc docs/RD_CLUBS.md)*
 - version : game-config.json 1.8.5 (commits aee7710, a17b5df, af9f124)
 
-V1.9
-au niveau du texte pour mobile,
- Parties locales, sans inscription, l icone la transformer en I cf informations, qui pointe sur une page Infos, vide pour le moment
- En version tablette Desktop, en haut a gauche de l icone profile
- lang trad a jour si necessaire
+V1.9 ✅
+
+- ~~au niveau du texte pour mobile : "Parties locales, sans inscription", l icone transformee en I (informations), qui pointe sur une page Infos, vide pour le moment~~ ✅ *(newGame.php : bi-info-circle + lien vers php/infos.php ; page autonome « arrive bientôt » + retour accueil, gated maintenance)*
+- ~~En version tablette Desktop, en haut a gauche de l icone profile~~ ✅ *(home-navbar-info dans newGame.php + profile.php, masquee en mobile >=768px only)*
+- ~~lang trad a jour si necessaire~~ ✅ *(4 cles infos_* en fr/en/es/de ; version game-config.json 1.9)*
+- panel admin upload : fichiers tout coches par defaut + identiques regroupes ligne repliée + boutons tout cocher/decocher + progression AJAX (barre, fichier en cours, journal injecte)
+- re check deploy FTP : connexion OK, diff 172/172 identiques, 0 absent, 0 different ; prod v1.9 verifiee (infos.php, captured-pieces, lang infos_*, racine /charlychess/ 302 -> php/, log_error.php bloque) ; racine 403 corrigee (RedirectMatch 302 vers php/)
+- CONTRAINTE respectee : aucun storage de parties gagnees touche — `kchess.botTrainingProgress.v1` et `kchess_training_progress` restent indexes par numero de level uniquement, aucun hash de config ni version ; le nettoyage localStorage (index.php?new) conserve selectedBotLevel + trainingProgress ; verifie sur les deploys 1.8.5 et 1.9
 
 V1.9.1
 
