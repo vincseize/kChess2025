@@ -276,5 +276,11 @@
     "level_unlocked": "¡Level {level} desbloqueado!",
     "unlock_hint": "Gana con Blancas, con Negras y en Aleatorio para desbloquear el Level {level}.",
     "captured_title": "Piezas capturadas",
-    "game_actions": "Acciones de partida"
+    "game_actions": "Acciones de partida",
+    "online_title": "Jugar en línea",
+    "online_desc": "Chess.com, Lichess… — contra jugadores de todo el mundo",
+    "online_play_on": "Jugar en",
+    "online_platform_label": "Plataforma",
+    "online_infinite": "Sin reloj (infinito)",
+    "online_note": "Chess.com: el ritmo se elige en el sitio (recuerda tu último ajuste). Lichess: el ritmo elegido va prellenado."
 }

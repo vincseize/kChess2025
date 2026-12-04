@@ -276,5 +276,11 @@
     "level_unlocked": "Level {level} débloqué !",
     "unlock_hint": "Gagnez avec les Blancs, les Noirs et en Aléatoire pour débloquer le Level {level}.",
     "captured_title": "Pièces prises",
-    "game_actions": "Actions de partie"
+    "game_actions": "Actions de partie",
+    "online_title": "Jouer en ligne",
+    "online_desc": "Chess.com, Lichess… — contre des joueurs du monde entier",
+    "online_play_on": "Jouer sur",
+    "online_platform_label": "Plateforme",
+    "online_infinite": "Pas de pendule (infini)",
+    "online_note": "Chess.com : la cadence se choisit sur le site (il retient votre dernier réglage). Lichess : la cadence choisie est préremplie."
 }

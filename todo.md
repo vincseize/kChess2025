@@ -131,7 +131,8 @@ V1.9.2
 
 V1.9.3
 
-- new level, Human versus bot et vice et versa, à discuter ensemble
+- ~~new level, Human versus bot et vice et versa, à discuter ensemble~~ → clarifié : pouvoir jouer contre des humains sur chess.com / lichess depuis CharlyChess
+- ~~bloc « Jouer en ligne » dans new game, choix du temps de la partie, infini possible~~ ✅ *(newGame.php : accordéon <details> .online-play après Chess960 — plateforme Chess.com / Lichess + cadences 1+0, 3+0, 3+2, 5+0 (défaut), 10+0, 15+10, ∞ (pas de pendule) ; bouton « Jouer sur X » ouvre un nouvel onglet : lichess.org/setup?time=M&increment=S (prérempli ; ∞ → lichess.org/setup), chess.com/play/online (pas de paramètre public → note affichée, le site retient le dernier réglage) ; JS inline autonome, aucun impact sur le handler des levels ; CSS .online-* dans newGame.css ; 6 clés lang online_* en fr/en/es/de ; validé headless : bloc rendu, label dynamique « Jouer sur Chess.com », php -l OK)*
 
 V1.9.4
 l1 +1s increment

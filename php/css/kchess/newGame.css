@@ -1244,3 +1244,81 @@
     background: var(--success-color);
     border-radius: 8px;
 }
+/* ─────────────────────────────────────────────────────────────
+   V1.9.3 : Jouer en ligne (chess.com / lichess) — accordéon <details>
+   ───────────────────────────────────────────────────────────── */
+.online-play {
+    border: 1px solid var(--site-border);
+    border-radius: 12px;
+    background: var(--site-surface);
+    margin-top: 10px;
+}
+
+.online-play[open] {
+    border-color: var(--primary-color);
+}
+
+.online-play > summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+}
+
+.online-play > summary::-webkit-details-marker {
+    display: none;
+}
+
+.online-play .online-chevron {
+    flex: 0 0 auto;
+    color: var(--site-text-muted);
+    transition: transform 160ms ease;
+}
+
+.online-play[open] .online-chevron {
+    transform: rotate(180deg);
+}
+
+.online-start-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px 12px 12px;
+}
+
+.online-platforms,
+.online-tcs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.online-platform,
+.online-tc {
+    padding: 4px 12px;
+    border: 1px solid var(--site-border);
+    border-radius: 999px;
+    background: var(--site-surface-alt);
+    color: var(--site-text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.online-platform.selected,
+.online-tc.selected {
+    border-color: var(--success-color);
+    color: var(--success-color);
+    background: color-mix(in srgb, var(--success-color) 10%, transparent);
+}
+
+.online-tc-inf {
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+.online-note {
+    margin: 0;
+    color: var(--site-text-muted);
+    font-size: 0.72rem;
+    line-height: 1.35;
+}

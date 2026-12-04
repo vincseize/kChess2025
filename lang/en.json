@@ -276,5 +276,11 @@
     "level_unlocked": "Level {level} unlocked!",
     "unlock_hint": "Win as White, as Black and in Random to unlock Level {level}.",
     "captured_title": "Captured pieces",
-    "game_actions": "Game actions"
+    "game_actions": "Game actions",
+    "online_title": "Play online",
+    "online_desc": "Chess.com, Lichess… — against players from around the world",
+    "online_play_on": "Play on",
+    "online_platform_label": "Platform",
+    "online_infinite": "No clock (unlimited)",
+    "online_note": "Chess.com: pick the time control on the site (it remembers your last setting). Lichess: the chosen time control is prefilled."
 }

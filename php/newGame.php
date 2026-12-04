@@ -346,6 +346,44 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
                         </div>
                     </div>
                 </div>
+
+                <!-- V1.9.3 : Jouer en ligne — chess.com / lichess, choix de la cadence (infini possible) -->
+                <details class="level-accordion online-play">
+                    <summary class="game-mode-btn btn-online">
+                        <div class="mode-description">
+                            <div><i class="bi bi-globe2 mode-icon" aria-hidden="true"></i>
+                                <?php echo htmlspecialchars($translations['online_title'] ?? 'Jouer en ligne'); ?>
+                            </div>
+                            <div class="mode-difficulty">
+                                <?php echo htmlspecialchars($translations['online_desc'] ?? 'Chess.com, Lichess… — contre des joueurs du monde entier'); ?>
+                            </div>
+                        </div>
+                        <i class="bi bi-chevron-down online-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="level-start-container online-start-container">
+                        <div class="online-platforms" role="group"
+                             aria-label="<?php echo htmlspecialchars($translations['online_platform_label'] ?? 'Plateforme'); ?>">
+                            <button type="button" class="online-platform selected" data-platform="chesscom" aria-pressed="true">Chess.com</button>
+                            <button type="button" class="online-platform" data-platform="lichess" aria-pressed="false">Lichess</button>
+                        </div>
+                        <div class="online-tcs" role="group"
+                             aria-label="<?php echo htmlspecialchars($translations['clock']['time_control'] ?? 'Cadence'); ?>">
+                            <button type="button" class="online-tc" data-min="1" data-inc="0">1+0</button>
+                            <button type="button" class="online-tc" data-min="3" data-inc="0">3+0</button>
+                            <button type="button" class="online-tc" data-min="3" data-inc="2">3+2</button>
+                            <button type="button" class="online-tc selected" data-min="5" data-inc="0" aria-pressed="true">5+0</button>
+                            <button type="button" class="online-tc" data-min="10" data-inc="0">10+0</button>
+                            <button type="button" class="online-tc" data-min="15" data-inc="10">15+10</button>
+                            <button type="button" class="online-tc online-tc-inf" data-min="0" data-inc="0" data-infinite="1"
+                                    title="<?php echo htmlspecialchars($translations['online_infinite'] ?? 'Pas de pendule (infini)'); ?>">∞</button>
+                        </div>
+                        <button type="button" class="start-level-btn" id="onlinePlayBtn">
+                            <i class="bi bi-box-arrow-up-right me-2" aria-hidden="true"></i>
+                            <span id="onlinePlayLabel"><?php echo htmlspecialchars($translations['online_play_on'] ?? 'Jouer sur Chess.com'); ?></span>
+                        </button>
+                        <p class="online-note"><?php echo htmlspecialchars($translations['online_note'] ?? 'Chess.com : la cadence se choisit sur le site (il retient votre dernier réglage). Lichess : la cadence choisie est préremplie.'); ?></p>
+                    </div>
+                </details>
             </div>
         </section>
     </main>
@@ -355,6 +393,59 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
 <script src="js/kchess/ui/bot-training-progress.js?v=<?php echo htmlspecialchars((string)$assetVersion); ?>"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    // ★ V1.9.3 : Jouer en ligne — chess.com / lichess, cadence préremplie (infini possible)
+    const onlinePlay = document.querySelector('.online-play');
+    if (onlinePlay) {
+        const platformBtns = onlinePlay.querySelectorAll('.online-platform');
+        const tcBtns = onlinePlay.querySelectorAll('.online-tc');
+        const playBtn = onlinePlay.querySelector('#onlinePlayBtn');
+        const playLabel = onlinePlay.querySelector('#onlinePlayLabel');
+        const onlineT = <?php echo json_encode([
+            'online_play_on' => $translations['online_play_on'] ?? 'Jouer sur',
+        ], JSON_UNESCAPED_UNICODE); ?>;
+        const getT = (key, fallback) => onlineT[key] || fallback;
+        let platform = 'chesscom';
+        let tc = { min: 5, inc: 0, infinite: false };
+
+        const labels = { chesscom: 'Chess.com', lichess: 'Lichess' };
+        const updateLabel = () => {
+            if (playLabel) playLabel.textContent = getT('online_play_on', 'Jouer sur') + ' ' + labels[platform];
+        };
+
+        platformBtns.forEach(btn => btn.addEventListener('click', () => {
+            platformBtns.forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-pressed', 'false'); });
+            btn.classList.add('selected');
+            btn.setAttribute('aria-pressed', 'true');
+            platform = btn.dataset.platform;
+            updateLabel();
+        }));
+
+        tcBtns.forEach(btn => btn.addEventListener('click', () => {
+            tcBtns.forEach(b => { b.classList.remove('selected'); b.removeAttribute('aria-pressed'); });
+            btn.classList.add('selected');
+            btn.setAttribute('aria-pressed', 'true');
+            tc = {
+                min: parseInt(btn.dataset.min, 10) || 0,
+                inc: parseInt(btn.dataset.inc, 10) || 0,
+                infinite: btn.dataset.infinite === '1'
+            };
+        }));
+
+        playBtn?.addEventListener('click', () => {
+            let url;
+            if (platform === 'lichess') {
+                url = tc.infinite
+                    ? 'https://lichess.org/setup'
+                    : 'https://lichess.org/setup?time=' + tc.min + '&increment=' + tc.inc;
+            } else {
+                url = 'https://www.chess.com/play/online';
+            }
+            window.open(url, '_blank', 'noopener');
+        });
+
+        updateLabel();
+    }
+
     const params = new URLSearchParams(window.location.search);
 
     if (params.has('new')) {

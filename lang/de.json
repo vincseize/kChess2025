@@ -276,5 +276,11 @@
     "level_unlocked": "Level {level} freigeschaltet!",
     "unlock_hint": "Gewinne mit Weiß, mit Schwarz und im Zufallsmodus, um Level {level} freizuschalten.",
     "captured_title": "Geschlagene Figuren",
-    "game_actions": "Partie-Aktionen"
+    "game_actions": "Partie-Aktionen",
+    "online_title": "Online spielen",
+    "online_desc": "Chess.com, Lichess… — gegen Spieler aus aller Welt",
+    "online_play_on": "Spielen auf",
+    "online_platform_label": "Plattform",
+    "online_infinite": "Ohne Uhr (unendlich)",
+    "online_note": "Chess.com: Die Bedenkzeit wird auf der Seite gewählt (letzte Einstellung wird gemerkt). Lichess: Die gewählte Bedenkzeit wird vorausgefüllt."
 }
