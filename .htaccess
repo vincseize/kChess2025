@@ -3,7 +3,7 @@ Options -Indexes
 DirectoryIndex index.php index.html
 
 # Fichiers cachés (\.git, \.env…) jamais servis
-<FilesMatch "^\.">
+<FilesMatch "^\.(?!well-known)">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -12,3 +12,34 @@ DirectoryIndex index.php index.html
         Deny from all
     </IfModule>
 </FilesMatch>
+
+# V1.8.5 — le répertoire .git n'est jamais servi (audit sécurité H1)
+RedirectMatch 404 (^|/)\.git(/|$)
+
+# V1.8.5 — documents de développement jamais servis (audit M1)
+# (project_analyzer.php est gated en PHP par kchess_is_local, utilisable en local)
+<FilesMatch "^(todo\.md|arbo\.txt|README\.md|composer\.(json|lock))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+<FilesMatch "\.(md|py|bat)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# V1.8.5 — headers de sécurité (audit L5)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

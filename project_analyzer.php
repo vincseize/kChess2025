@@ -2,7 +2,14 @@
 /**
  * Project Analyzer V7 - Filtrage Strict (Nom exact + Contient)
  * S'applique aux dossiers et aux fichiers.
+ * V1.8.5 : outil de développement, réservé au localhost (audit sécurité M1).
  */
+
+require_once __DIR__ . '/php/local-only.php';
+if (!function_exists('kchess_is_local') || !kchess_is_local()) {
+    http_response_code(403);
+    exit('Acces refuse');
+}
 
 // --- 1. CONFIGURATION ---
 $targetDir = __DIR__;

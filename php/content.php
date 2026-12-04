@@ -180,7 +180,7 @@ $isLocalhost = kchess_is_local();           // ★ V1.7.6
 /**
  * Transfert des données JSON vers le JS
  */
-window.translations = <?php echo json_encode($translations, JSON_UNESCAPED_UNICODE); ?>;
+window.translations = <?php echo json_encode($translations, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>; // ★ V1.8.5 flags XSS (audit L4)
 window.botsConfig = <?php echo json_encode($config['bots_clock'] ?? []); ?>;
 window.botsElo = <?php echo json_encode($config['bots_elo'] ?? []); ?>;
 

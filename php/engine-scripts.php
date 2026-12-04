@@ -48,7 +48,7 @@
 
 <script src="js/kchess/debug/device-logger.js?version=<?= $version; ?>"></script>
 
-<?php if ($_SERVER['HTTP_HOST'] === 'localhost' || $_SERVER['HTTP_HOST'] === '127.0.0.1'): ?>
+<?php require_once __DIR__ . '/local-only.php'; if (kchess_is_local()): // ★ V1.8.5 : REMOTE_ADDR, pas HTTP_HOST (audit M2) ?>
 <script src="js/kchess/bots/bot-test-interface.js?version=<?= $version; ?>"></script>
 <?php endif; ?>
 

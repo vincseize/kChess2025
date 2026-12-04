@@ -69,6 +69,7 @@ function kchess_ffe_fetch(string $url): ?string {
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS, // ★ V1.8.5 : une redirection ne sort pas de HTTPS (audit L3)
         CURLOPT_TIMEOUT => 20,
         CURLOPT_USERAGENT => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36',
     ]);

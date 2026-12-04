@@ -2,7 +2,8 @@
 // /php/app.php
 require_once __DIR__ . '/config-loader.php';
 if (function_exists('kchess_maintenance_gate')) { kchess_maintenance_gate(); }
-session_start();
+require_once __DIR__ . '/local-only.php'; // ★ V1.8.5 : primitive locale unique (audit M2)
+session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']); // ★ V1.8.5 (audit L6)
 
 // 1. PROTECTION CACHE & CHARGEMENT CONFIG
 header("Cache-Control: no-cache, no-store, must-revalidate"); 
@@ -127,7 +128,7 @@ if (isset($_GET['new'])) {
 
         <script src="js/kchess/debug/device-logger.js?v=<?php echo $version; ?>"></script>
 
-        <?php if ($_SERVER['HTTP_HOST'] === 'localhost' || $_SERVER['HTTP_HOST'] === '127.0.0.1'): ?>
+        <?php if (kchess_is_local()): // ★ V1.8.5 : REMOTE_ADDR, pas HTTP_HOST falsifiable (audit M2) ?>
         <script src="js/kchess/bots/bot-test-interface.js?v=<?php echo $version; ?>"></script>
         <?php endif; ?>
 

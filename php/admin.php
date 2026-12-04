@@ -278,6 +278,15 @@ if ($action === 'save_credentials') {
                 $entry = $syncEntries[(int)$idx] ?? null;
                 if ($entry === null) continue;
                 $localFile = $projectRoot . '/' . $rel;
+                // ★ V1.8.5 (audit L2) : le fichier local doit rester sous la racine du projet
+                $realLocal = realpath($localFile);
+                $realRoot = realpath($projectRoot);
+                if ($realLocal === false || $realRoot === false || strpos($realLocal, $realRoot) !== 0) {
+                    $log[] = ['err', "$rel : chemin local invalide."];
+                    $ko++;
+                    continue;
+                }
+                $localFile = $realLocal;
                 $remoteFile = remote_path_for($entry, $relInEntry, $ftpConfig);
                 if (!is_file($localFile)) {
                     $log[] = ['err', "$rel : introuvable en local."];

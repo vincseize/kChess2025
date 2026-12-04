@@ -15,6 +15,15 @@
         "ChessScanner": {
             "file": "\\php\\js\\kchess\\bots\\ChessScanner.js"
         },
+        "Evaluator": {
+            "file": "\\php\\js\\kchess\\bots\\Evaluator.js"
+        },
+        "GameFonctions": {
+            "file": "\\php\\js\\kchess\\bots\\game_fonctions.js"
+        },
+        "LadderBot": {
+            "file": "\\php\\js\\kchess\\bots\\LadderBot.js"
+        },
         "Level_1": {
             "file": "\\php\\js\\kchess\\bots\\Level_1.js"
         },
@@ -33,23 +42,29 @@
         "Level_5": {
             "file": "\\php\\js\\kchess\\bots\\Level_5.js"
         },
+        "Level_6": {
+            "file": "\\php\\js\\kchess\\bots\\Level_6.js"
+        },
+        "Level_7": {
+            "file": "\\php\\js\\kchess\\bots\\Level_7.js"
+        },
+        "Level_8": {
+            "file": "\\php\\js\\kchess\\bots\\Level_8.js"
+        },
+        "SearchEngine": {
+            "file": "\\php\\js\\kchess\\bots\\SearchEngine.js"
+        },
         "ChessEngine": {
             "file": "\\php\\js\\kchess\\check\\checkChess.js"
-        },
-        "ChessMateEngine": {
-            "file": "\\php\\js\\kchess\\check\\checkChessMat.js"
         },
         "ChessNulleEngine": {
             "file": "\\php\\js\\kchess\\check\\checkChessNulle.js"
         },
-        "ChessPatEngine": {
-            "file": "\\php\\js\\kchess\\check\\checkChessPat.js"
-        },
         "ChessFenPosition": {
             "file": "\\php\\js\\kchess\\check\\checkFenPostion.js"
         },
-        "ChessStatusController": {
-            "file": "\\php\\js\\kchess\\check\\chess-status-unified.js"
+        "BoardPosition": {
+            "file": "\\php\\js\\kchess\\core\\board-position.js"
         },
         "BotStressTest": {
             "file": "\\php\\js\\kchess\\core\\bot-manager.js"
@@ -69,20 +84,17 @@
         "GameState": {
             "file": "\\php\\js\\kchess\\core\\game-state.js"
         },
-        "GameStatusFix": {
-            "file": "\\php\\js\\kchess\\core\\game-status-fix.js"
-        },
         "GameStatusManager": {
             "file": "\\php\\js\\kchess\\core\\game-status-manager.js"
-        },
-        "MoveLogic": {
-            "file": "\\php\\js\\kchess\\core\\move-logic.js"
         },
         "PieceManager": {
             "file": "\\php\\js\\kchess\\core\\pieces.js"
         },
         "DeviceLogger": {
             "file": "\\php\\js\\kchess\\debug\\device-logger.js"
+        },
+        "CapturedPieces": {
+            "file": "\\php\\js\\kchess\\ui\\captured-pieces.js"
         },
         "ChessEventsManager": {
             "file": "\\php\\js\\kchess\\ui\\chess-events.js"
@@ -146,29 +158,48 @@
         },
         "ValidatorInterface": {
             "file": "\\php\\js\\kchess\\validators\\validator-interface.js"
-        },
-        "ChessInterface": {
-            "file": "\\php\\tests\\chess-interface.js"
         }
     },
     "usages": {
-        "BoardAnalyzer": [],
+        "BoardAnalyzer": [
+            "\\php\\app.php"
+        ],
         "BotTestInterface": [],
         "BotBase": [
             "\\php\\app.php",
             "\\php\\engine-scripts.php",
-            "\\php\\index.php",
             "\\php\\js\\kchess\\bots\\BotCore.js",
             "\\php\\js\\kchess\\bots\\Level_1.js"
         ],
         "BotCore": [
+            "\\php\\app.php",
             "\\php\\engine-scripts.php"
         ],
         "ChessScanner": [],
+        "Evaluator": [
+            "\\php\\app.php",
+            "\\php\\js\\kchess\\bots\\SearchEngine.js"
+        ],
+        "GameFonctions": [
+            "\\php\\js\\kchess\\bots\\BotBase.js",
+            "\\php\\js\\kchess\\bots\\BotCore.js",
+            "\\php\\js\\kchess\\bots\\Evaluator.js",
+            "\\php\\js\\kchess\\bots\\LadderBot.js",
+            "\\php\\js\\kchess\\bots\\Level_16.js",
+            "\\php\\js\\kchess\\bots\\Level_2.js"
+        ],
+        "LadderBot": [
+            "\\php\\app.php",
+            "\\php\\js\\kchess\\bots\\Level_3.js",
+            "\\php\\js\\kchess\\bots\\Level_4.js",
+            "\\php\\js\\kchess\\bots\\Level_5.js",
+            "\\php\\js\\kchess\\bots\\Level_6.js",
+            "\\php\\js\\kchess\\bots\\Level_7.js",
+            "\\php\\js\\kchess\\bots\\Level_8.js"
+        ],
         "Level_1": [
             "\\php\\js\\kchess\\core\\bot-manager.js",
-            "\\php\\js\\kchess\\ui\\chess-events.js",
-            "\\php\\js\\kchess\\ui\\new-game-handler.js"
+            "\\php\\js\\kchess\\ui\\chess-events.js"
         ],
         "Level_16": [],
         "Level_2": [
@@ -180,13 +211,17 @@
         ],
         "Level_4": [],
         "Level_5": [],
+        "Level_6": [],
+        "Level_7": [],
+        "Level_8": [],
+        "SearchEngine": [
+            "\\php\\app.php",
+            "\\php\\js\\kchess\\bots\\Evaluator.js"
+        ],
         "ChessEngine": [
             "\\php\\js\\kchess\\bots\\BoardAnalyzer.js",
-            "\\php\\js\\kchess\\check\\checkChess copy.js",
-            "\\php\\js\\kchess\\check\\checkChessMat.js",
+            "\\php\\js\\kchess\\bots\\game_fonctions.js",
             "\\php\\js\\kchess\\check\\checkChessNulle.js",
-            "\\php\\js\\kchess\\check\\checkChessPat.js",
-            "\\php\\js\\kchess\\check\\chess-status-unified.js",
             "\\php\\js\\kchess\\validators\\move-pieces\\move-validator-bishop.js",
             "\\php\\js\\kchess\\validators\\move-pieces\\move-validator-king.js",
             "\\php\\js\\kchess\\validators\\move-pieces\\move-validator-knight.js",
@@ -194,17 +229,14 @@
             "\\php\\js\\kchess\\validators\\move-pieces\\move-validator-rook.js",
             "\\php\\js\\kchess\\validators\\move-pieces\\move-validator.js"
         ],
-        "ChessMateEngine": [
-            "\\php\\js\\kchess\\core\\game-status-fix.js",
+        "ChessNulleEngine": [
             "\\php\\js\\kchess\\core\\game-status-manager.js"
         ],
-        "ChessNulleEngine": [
-            "\\php\\js\\kchess\\check\\chess-status-unified.js"
-        ],
-        "ChessPatEngine": [],
         "ChessFenPosition": [],
-        "ChessStatusController": [
-            "\\php\\js\\kchess\\ui\\chess-game-ui-core.js"
+        "BoardPosition": [
+            "\\php\\js\\kchess\\bots\\game_fonctions.js",
+            "\\php\\js\\kchess\\core\\chess-board.js",
+            "\\php\\js\\kchess\\core\\chess-game.js"
         ],
         "BotStressTest": [],
         "ChessBoard": [
@@ -212,14 +244,11 @@
             "\\php\\js\\kchess\\core\\chess-game.js"
         ],
         "ChessGameCore": [
-            "\\php\\js\\kchess\\core\\chess-game.js",
-            "\\php\\js\\kchess\\core\\game-state.js"
+            "\\php\\js\\kchess\\core\\chess-game.js"
         ],
         "ChessGame": [
-            "\\php\\content.php",
             "\\php\\js\\kchess\\core\\bot-manager.js",
             "\\php\\js\\kchess\\core\\fen-generator.js",
-            "\\php\\js\\kchess\\core\\move-logic.js",
             "\\php\\js\\kchess\\ui\\chess-events.js"
         ],
         "FENGenerator": [
@@ -227,24 +256,24 @@
             "\\php\\js\\kchess\\core\\bot-manager.js",
             "\\php\\js\\kchess\\core\\chess-game-core.js",
             "\\php\\js\\kchess\\core\\chess-game.js",
-            "\\php\\js\\kchess\\core\\game-status-fix.js",
             "\\php\\js\\kchess\\core\\game-status-manager.js",
-            "\\php\\js\\kchess\\core\\move-logic.js",
-            "\\php\\js\\kchess\\ui\\chess-game-ui-clipboard.js",
-            "\\php\\js\\kchess\\ui\\chess-game-ui-core.js"
+            "\\php\\js\\kchess\\ui\\chess-game-ui-clipboard.js"
         ],
         "GameState": [
             "\\php\\js\\kchess\\core\\chess-game.js"
         ],
-        "GameStatusFix": [],
         "GameStatusManager": [
-            "\\php\\js\\kchess\\core\\chess-game-core.js"
+            "\\php\\js\\kchess\\core\\chess-game-core.js",
+            "\\php\\js\\kchess\\ui\\chess-game-ui-core.js"
         ],
-        "MoveLogic": [],
         "PieceManager": [
             "\\php\\js\\kchess\\core\\chess-game.js"
         ],
         "DeviceLogger": [],
+        "CapturedPieces": [
+            "\\php\\js\\kchess\\ui\\chess-events.js",
+            "\\php\\js\\kchess\\validators\\move-executor.js"
+        ],
         "ChessEventsManager": [],
         "ChessClipboardManager": [
             "\\php\\js\\kchess\\ui\\chess-game-ui-core.js"
@@ -253,7 +282,9 @@
             "\\php\\js\\kchess\\core\\chess-game-core.js"
         ],
         "ChessModalManager": [
-            "\\php\\js\\kchess\\ui\\chess-game-ui-core.js"
+            "\\php\\js\\kchess\\ui\\chess-events.js",
+            "\\php\\js\\kchess\\ui\\chess-game-ui-core.js",
+            "\\php\\js\\kchess\\ui\\chess-game-ui-timer.js"
         ],
         "ChessMoveHistoryManager": [
             "\\php\\js\\kchess\\ui\\chess-game-ui-core.js"
@@ -262,11 +293,11 @@
             "\\php\\js\\kchess\\ui\\chess-game-ui-core.js"
         ],
         "ChessTimerManager": [
-            "\\php\\js\\kchess\\ui\\chess-game-ui-core.js"
+            "\\php\\js\\kchess\\ui\\chess-game-ui-core.js",
+            "\\php\\js\\kchess\\ui\\chess-game-ui-modals.js"
         ],
         "MoveExecutor": [
             "\\php\\js\\kchess\\core\\chess-game-core.js",
-            "\\php\\js\\kchess\\core\\game-state.js",
             "\\php\\js\\kchess\\validators\\move-handler-core.js"
         ],
         "ChessGameMoveHandler": [
@@ -294,8 +325,9 @@
         ],
         "SlidingMoveValidator": [],
         "MoveValidator": [
+            "\\php\\js\\kchess\\bots\\game_fonctions.js",
             "\\php\\js\\kchess\\core\\chess-game.js",
-            "\\php\\js\\kchess\\core\\game-state.js",
+            "\\php\\js\\kchess\\core\\game-status-manager.js",
             "\\php\\js\\kchess\\validators\\validator-interface.js"
         ],
         "MoveStateManager": [
@@ -306,7 +338,6 @@
             "\\php\\js\\kchess\\validators\\move-handler-core.js"
         ],
         "SpecialMovesHandler": [],
-        "ValidatorInterface": [],
-        "ChessInterface": []
+        "ValidatorInterface": []
     }
 }

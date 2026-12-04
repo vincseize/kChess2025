@@ -89,7 +89,14 @@ V1.8.3
 V1.8.5
 
 - ~~sur desktop et Tablette : mettre les pieces prises, sur la colonne de gauche~~ ✅ *(captured-pieces.js + captured-pieces.css ; hook capture dans move-executor.js (piece encore sur le plateau, en-passant géré), reset à chaque nouvelle partie (chess-events.js) ; rangées Blancs/Noirs triées Q R B N P + avantage matériel +n ; traduit captured_pieces / captured_by_white / captured_by_black (fr en es de) ; validé headless : exd5 → 1 bP.png côté Blancs, +1, zéro erreur console)*
-- re check securité — EN COURS
+- ~~re check securité~~ ✅ *(audit statique complet ; constats vérifiés puis corrigés)* :
+  - CRIT C1 : log_error.php (stress test) était public et écrivait n'importe quelle extension → RCE. ✅ gated kchess_is_local + whitelist `^[A-Za-z0-9_-]+\.json$` + stats doit être un tableau + .htaccess anti-exécution dans results/ (gitignore : à recopier à la main en prod si unitTests/ y est déployé — recommandé : ne pas déployer unitTests/)
+  - HIGH H1 : répertoire .git servi par le web → ✅ RedirectMatch 404 dans .htaccess racine
+  - MED M1 : project_analyzer.php exécutable et écrivait arbo.txt/report dans le webroot → ✅ gated kchess_is_local ; todo.md / arbo.txt / README.md / *.md / *.py / *.bot deny via .htaccess
+  - MED M2 : tests localhost via HTTP_HOST (falsifiable) → ✅ remplacés par kchess_is_local() (REMOTE_ADDR) dans app.php et engine-scripts.php
+  - LOW corrigés : L2 upload FTP admin (realpath contenu sous la racine) ; L3 curl FFE (CURLOPT_REDIR_PROTOCOLS HTTPS) ; L4 json_encode translations avec flags JSON_HEX_* ; L5 headers X-Content-Type-Options / X-Frame-Options / Referrer-Policy dans .htaccess ; L6 session httponly + samesite Lax
+  - LOW L1 laissé tel quel (Origin vérifié si présent ; tous les navigateurs modernes l'envoient en POST cross-origin)
+  - vérifié curl : log_error.php 200 local / shell.php refusé ; .git → 404 ; todo.md → 403 ; analyzer 200 local ; page de jeu 200 sans erreur console
 
 CONTRAINTE : les modifs de levels ne doivent pas affecter les storages de parties gagnees
 des joueurs en ligne — OK par construction : `kchess.botTrainingProgress.v1` est indexé par

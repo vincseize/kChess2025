@@ -2,7 +2,7 @@
 require_once __DIR__ . '/config-loader.php';
 if (function_exists('kchess_maintenance_gate')) { kchess_maintenance_gate(); }
 require_once __DIR__ . '/local-only.php';
-session_start();
+session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']); // ★ V1.8.5 (audit L6)
 
 // Désactiver le cache pour garantir la fraîcheur des données
 header("Cache-Control: no-cache, no-store, must-revalidate"); 
