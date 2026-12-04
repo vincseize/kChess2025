@@ -275,5 +275,6 @@
     "search_depth_hint": "Suchtiefe des Bots: {n}",
     "level_unlocked": "Level {level} freigeschaltet!",
     "unlock_hint": "Gewinne mit Weiß, mit Schwarz und im Zufallsmodus, um Level {level} freizuschalten.",
-    "captured_title": "Geschlagene Figuren"
+    "captured_title": "Geschlagene Figuren",
+    "game_actions": "Partie-Aktionen"
 }

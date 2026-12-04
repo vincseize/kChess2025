@@ -275,5 +275,6 @@
     "search_depth_hint": "Profondeur de recherche du bot : {n}",
     "level_unlocked": "Level {level} débloqué !",
     "unlock_hint": "Gagnez avec les Blancs, les Noirs et en Aléatoire pour débloquer le Level {level}.",
-    "captured_title": "Pièces prises"
+    "captured_title": "Pièces prises",
+    "game_actions": "Actions de partie"
 }

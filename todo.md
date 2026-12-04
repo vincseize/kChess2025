@@ -124,15 +124,14 @@ V1.9.1 suite (UI)
 - vérifié : php -l OK (newGame.php, content_mobile.php) ; Edge headless : 9× bot-meta-badges + bot-elo + bot-search-depth sur la home, JS bot-training-progress.js + chess-events.js chargent sans erreur (BTP-OK PICKER-OK) ; mobile UA curl : strip présent avec les bons IDs
 
 V1.9.1.1
-- UI, version mobile
-coller les btn en haut, accueil rejouer etc ds une navbar, btns moins epais en y, height
+- ~~UI, version mobile : coller les btn en haut, accueil rejouer etc ds une navbar, btns moins epais en y, height~~ ✅ *(content_mobile.php : la carte de boutons de la colonne de gauche remplacée par une navbar .game-topbar collée en haut (sticky top, z-index 1020, fond site-background, bordure basse) — Accueil / Rejouer / Tourner / Son sur une ligne ; boutons plus fins (padding .25rem, font .8rem) ; la colonne col-md-4 supprimée, échiquier col-12 à partir de md ; <576px le bouton Tourner reste en icône seule ; clés lang game_actions fr/en/es/de ; mêmes IDs donc JS inchangé ; vérifié headless UA mobile : topbar + échiquier + strip pièces prises, IDs uniques)*
 
 V1.9.2
 - APK
 
 V1.9.3
 
-- new level, Human versus bot et vice et versa, a discuter ensemble
+- new level, Human versus bot et vice et versa, à discuter ensemble
 
 V1.9.4
 l1 +1s increment
@@ -143,7 +142,10 @@ a partir de l16 +30s
 V1.9.5
 Tout refactorer en Rest Api !? est ce utile !?
 
-V2
+V1.9.6
+Penses tu que tt refactorer en terme de fichiers a la racine, des sous dossiers !?
+
+V2.0
 
 Nom de domaine
 maj meta pour recherche google etc, si nom de domaine , ce sera 

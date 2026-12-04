@@ -250,28 +250,38 @@ footer.bg-dark {
 #soundToggle.is-on i { color: var(--success-color); }
 #soundToggle.is-off { opacity: 0.65; }
 
-@media (max-width: 767.98px) {
-    .game-actions {
-        display: flex !important;
-        flex-flow: row nowrap;
-        gap: 8px;
-    }
+/* ★ V1.9.1.1 : navbar d'actions collée en haut (mobile) — boutons moins épais */
+.game-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    margin: -12px -12px 8px -12px;
+    padding: 6px 12px;
+    background: var(--site-background);
+    border-bottom: 1px solid var(--site-border);
+}
 
-    .game-actions > .btn {
-        display: flex;
-        flex: 1 1 0;
-        align-items: center;
-        justify-content: center;
-        gap: 3px;
-        min-width: 0;
-        padding-right: 6px;
-        padding-left: 6px;
-        white-space: nowrap;
-    }
+.game-topbar .game-actions {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 6px;
+}
 
-    .game-actions .btn i {
-        margin: 0 !important;
-    }
+.game-topbar .game-actions > .btn {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.game-topbar .game-actions .btn i {
+    margin: 0 !important;
 }
 
 @media (max-width: 575.98px) {

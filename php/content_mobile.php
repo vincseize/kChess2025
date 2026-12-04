@@ -9,36 +9,33 @@ $translations = $config['lang'][$lang];
 ?>
 
 <main class="container-fluid py-2 py-md-3 game-page">
-    <div class="row g-2 g-md-3">
-        <div class="col-md-4 col-lg-3 col-xxl-2">
-            <div class="card shadow-sm mb-2 mb-md-0 border-0">
-                <div class="card-body p-2">
-                    <div class="d-grid gap-2 game-actions">
-                        <a href="index.php" class="btn btn-primary btn-sm">
-                            <i class="bi bi-house-door me-1" aria-hidden="true"></i> <span><?php echo htmlspecialchars($translations['accueil']); ?></span>
-                        </a>
+    <!-- V1.9.1.1 : navbar collée en haut — accueil / rejouer / tourner / son -->
+    <nav class="game-topbar" aria-label="<?php echo htmlspecialchars($translations['game_actions'] ?? 'Actions de partie'); ?>">
+        <div class="game-actions">
+            <a href="index.php" class="btn btn-primary btn-sm">
+                <i class="bi bi-house-door me-1" aria-hidden="true"></i> <span><?php echo htmlspecialchars($translations['accueil']); ?></span>
+            </a>
 
-                        <button type="button" class="btn btn-success btn-sm new-game-btn" id="newGame" 
-                                title="<?php echo htmlspecialchars($translations['play_again'] ?? 'Rejouer'); ?>">
-                            <i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> <span><?php echo htmlspecialchars($translations['play_again'] ?? 'Rejouer'); ?></span>
-                        </button>
+            <button type="button" class="btn btn-success btn-sm new-game-btn" id="newGame"
+                    title="<?php echo htmlspecialchars($translations['play_again'] ?? 'Rejouer'); ?>">
+                <i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> <span><?php echo htmlspecialchars($translations['play_again'] ?? 'Rejouer'); ?></span>
+            </button>
 
-                        <button type="button" class="btn btn-outline-dark btn-sm flip-board-btn" id="flipBoardMobile"
-                                title="<?php echo htmlspecialchars($translations['flip_board']); ?>"
-                                aria-label="<?php echo htmlspecialchars($translations['flip_board']); ?>">
-                            <i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> <span class="flip-board-label"><?php echo htmlspecialchars($translations['flip_board']); ?></span>
-                        </button>
+            <button type="button" class="btn btn-outline-dark btn-sm flip-board-btn" id="flipBoardMobile"
+                    title="<?php echo htmlspecialchars($translations['flip_board']); ?>"
+                    aria-label="<?php echo htmlspecialchars($translations['flip_board']); ?>">
+                <i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> <span class="flip-board-label"><?php echo htmlspecialchars($translations['flip_board']); ?></span>
+            </button>
 
-                        <button type="button" class="btn btn-outline-dark btn-sm" id="soundToggle"
-                                title="<?php echo htmlspecialchars($translations['sound'] ?? 'Son'); ?>">
-                            <i class="bi bi-volume-up-fill me-1" aria-hidden="true"></i> <span><?php echo htmlspecialchars($translations['sound'] ?? 'Son'); ?></span>
-                        </button>
-                    </div>
-                </div>
-            </div>
+            <button type="button" class="btn btn-outline-dark btn-sm" id="soundToggle"
+                    title="<?php echo htmlspecialchars($translations['sound'] ?? 'Son'); ?>">
+                <i class="bi bi-volume-up-fill me-1" aria-hidden="true"></i> <span><?php echo htmlspecialchars($translations['sound'] ?? 'Son'); ?></span>
+            </button>
         </div>
+    </nav>
 
-        <div class="col-md-8 col-lg-6 col-xxl-8">
+    <div class="row g-2 g-md-3">
+        <div class="col-12 col-lg-6 col-xxl-8">
             <div class="chess-container bg-light rounded-3 p-1 p-md-2 position-relative shadow-sm border">
                 <div class="chess-player-labels" aria-label="<?php echo htmlspecialchars($translations['players'] ?? 'Players'); ?>">
                     <span id="topPlayerLabel" class="badge player-label"></span>

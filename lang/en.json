@@ -275,5 +275,6 @@
     "search_depth_hint": "Bot search depth: {n}",
     "level_unlocked": "Level {level} unlocked!",
     "unlock_hint": "Win as White, as Black and in Random to unlock Level {level}.",
-    "captured_title": "Captured pieces"
+    "captured_title": "Captured pieces",
+    "game_actions": "Game actions"
 }

@@ -275,5 +275,6 @@
     "search_depth_hint": "Profundidad de búsqueda del bot: {n}",
     "level_unlocked": "¡Level {level} desbloqueado!",
     "unlock_hint": "Gana con Blancas, con Negras y en Aleatorio para desbloquear el Level {level}.",
-    "captured_title": "Piezas capturadas"
+    "captured_title": "Piezas capturadas",
+    "game_actions": "Acciones de partida"
 }
