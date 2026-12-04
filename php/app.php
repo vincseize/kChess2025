@@ -119,6 +119,7 @@ if (isset($_GET['new'])) {
         <script src="js/kchess/core/chess-game-core.js?v=<?php echo $version; ?>"></script>
         <script src="js/kchess/core/chess-game.js?v=<?php echo $version; ?>"></script>
         <script src="js/kchess/ui/bot-training-progress.js?v=<?php echo $version; ?>"></script>
+        <script src="js/kchess/ui/captured-pieces.js?v=<?php echo $version; ?>"></script>
         <script src="js/kchess/ui/chess-events.js?v=<?php echo $version; ?>"></script>
 
         <script src="js/kchess/bots/BotCore.js?v=<?php echo $version; ?>"></script>

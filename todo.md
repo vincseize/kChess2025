@@ -86,6 +86,11 @@ V1.8.3
     L2vL3 = 93,8 ; L3vL4 = 67,9 ; L4vL5 = 70,7 (n=400, noise L5=170) ; L5vL6 = 65,7 (n=400, noise L5=170) ; L6vL7 = 59,2 ; L7vL8 = 60,3
   - candidats écartés : noise L5=200 (cassait L5vL6 → 72,5) ; noise L4=90 (cassait L3vL4 → 53,4) ; anti_gaffe L2 (aucun effet) ; option C cascade (coût 6 h de runs, bots plus aléatoires partout, labels Elo à revoir)
 
+V1.8.5
+
+- ~~sur desktop et Tablette : mettre les pieces prises, sur la colonne de gauche~~ ✅ *(captured-pieces.js + captured-pieces.css ; hook capture dans move-executor.js (piece encore sur le plateau, en-passant géré), reset à chaque nouvelle partie (chess-events.js) ; rangées Blancs/Noirs triées Q R B N P + avantage matériel +n ; traduit captured_pieces / captured_by_white / captured_by_black (fr en es de) ; validé headless : exd5 → 1 bP.png côté Blancs, +1, zéro erreur console)*
+- re check securité — EN COURS
+
 CONTRAINTE : les modifs de levels ne doivent pas affecter les storages de parties gagnees
 des joueurs en ligne — OK par construction : `kchess.botTrainingProgress.v1` est indexé par
 numéro de level uniquement (`{"3":{"white":true,"black":true,"random":true}}`), aucun hash

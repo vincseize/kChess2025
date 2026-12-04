@@ -47,6 +47,14 @@ class MoveExecutor {
         if (!piece) return;
         const isCapture = this.game.board.getPiece(toRow, toCol) !== null || move?.type === 'en-passant';
 
+        // ★ V1.8.5 : pièce prise → panneau colonne de gauche (avant que la pièce ne quitte le plateau)
+        if (isCapture) {
+            const capturedPiece = (move?.type === 'en-passant' && move.capturedPawn)
+                ? this.game.board.getPiece(move.capturedPawn.row, move.capturedPawn.col)
+                : this.game.board.getPiece(toRow, toCol);
+            if (capturedPiece) window.CapturedPieces?.add(capturedPiece);
+        }
+
         if (this.constructor.consoleLog) console.group(`🎯 Action : ${selectedPiece.piece?.type} -> [${toRow},${toCol}]`);
 
         if (move?.type === 'castling' || move?.type === 'castle') this.executeCastlingRookMove(move);

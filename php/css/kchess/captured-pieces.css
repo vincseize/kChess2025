@@ -1,0 +1,70 @@
+/**
+ * captured-pieces.css — V1.8.5 : pièces prises (colonne de gauche, desktop / tablette)
+ */
+
+.captured-pieces-panel {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--site-border, rgba(0, 0, 0, 0.125));
+}
+
+.captured-pieces-panel h4 {
+    color: var(--site-text, inherit);
+}
+
+.captured-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.captured-row:last-child {
+    margin-bottom: 0;
+}
+
+.captured-row-label {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    opacity: 0.85;
+    min-width: 58px;
+    padding-top: 1px;
+}
+
+.captured-adv {
+    color: var(--bs-success, #198754);
+    font-weight: 700;
+    font-size: 0.7rem;
+}
+
+.captured-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px;
+    min-height: 18px;
+    align-items: center;
+}
+
+.captured-piece-img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+    margin: -2px;
+}
+
+/* Tablette paysage : reste compact sous les boutons du menu */
+@media (max-width: 1199.98px) {
+    .captured-piece-img {
+        width: 16px;
+        height: 16px;
+    }
+
+    .captured-row-label {
+        min-width: 52px;
+    }
+}

@@ -191,6 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof ChessGame !== 'undefined' && !window.chessGame) {
         window.chessGame = new ChessGame();
     }
+    window.CapturedPieces?.reset(); // ★ V1.8.5 : panneau pièces prises remis à zéro à chaque partie
 
     // ★ V1.7.5 : en mode bot, la partie ne démarre qu'au clic sur "Commencer"
     const bootParams = new URLSearchParams(window.location.search);

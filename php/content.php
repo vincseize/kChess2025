@@ -52,6 +52,28 @@ $isLocalhost = kchess_is_local();           // ★ V1.7.6
                                     <i class="bi bi-volume-up-fill me-1" aria-hidden="true"></i> <span><?php echo htmlspecialchars($translations['sound'] ?? 'Son'); ?></span>
                                 </button>
                             </div>
+
+                            <?php // ★ V1.8.5 : pièces prises (desktop / tablette, colonne de gauche) ?>
+                            <div id="capturedPiecesPanel" class="captured-pieces-panel">
+                                <h4 class="h6 mb-2">
+                                    <i class="bi bi-archive me-1" aria-hidden="true"></i>
+                                    <?php echo htmlspecialchars($translations['captured_pieces'] ?? 'Pièces prises'); ?>
+                                </h4>
+                                <div class="captured-row">
+                                    <span class="captured-row-label">
+                                        <?php echo htmlspecialchars($translations['white_player'] ?? 'Blancs'); ?>
+                                        <span id="capturedAdvWhite" class="captured-adv" aria-hidden="true"></span>
+                                    </span>
+                                    <div id="capturedByWhite" class="captured-list" aria-label="<?php echo htmlspecialchars($translations['captured_by_white'] ?? 'Pièces noires prises par les Blancs'); ?>"></div>
+                                </div>
+                                <div class="captured-row">
+                                    <span class="captured-row-label">
+                                        <?php echo htmlspecialchars($translations['black_player'] ?? 'Noirs'); ?>
+                                        <span id="capturedAdvBlack" class="captured-adv" aria-hidden="true"></span>
+                                    </span>
+                                    <div id="capturedByBlack" class="captured-list" aria-label="<?php echo htmlspecialchars($translations['captured_by_black'] ?? 'Pièces blanches prises par les Noirs'); ?>"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

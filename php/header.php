@@ -55,6 +55,7 @@ logConfigInfo($config);
     <link href="css/kchess/chess-board-animations.css?version=<?php echo $version; ?>" rel="stylesheet">
     <link href="css/kchess/chess-board-special.css?version=<?php echo $version; ?>" rel="stylesheet">
     <link href="css/kchess/chess-pieces.css?version=<?php echo $version; ?>" rel="stylesheet">
+    <link href="css/kchess/captured-pieces.css?version=<?php echo $version; ?>" rel="stylesheet">
     <link href="css/kchess/responsive.css?version=<?php echo $version; ?>" rel="stylesheet">
     <link href="css/kchess/promotion-modal.css?version=<?php echo $version; ?>" rel="stylesheet">
 
