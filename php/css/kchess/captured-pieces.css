@@ -68,3 +68,67 @@
         min-width: 52px;
     }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   V1.9.1 : bandeau pièces prises (mobile) — entre la carte
+   timer/trait et la carte Coups. Blancs à gauche, Noirs à droite.
+   ───────────────────────────────────────────────────────────── */
+.captured-strip-card {
+    margin-bottom: 8px;
+}
+
+.captured-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 24px;
+}
+
+.captured-strip-side {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1 1 50%;
+    min-width: 0;
+}
+
+.captured-strip-side:first-child .captured-list {
+    justify-content: flex-start;
+}
+
+.captured-strip-side:last-child {
+    justify-content: flex-end;
+}
+
+.captured-strip-side:last-child .captured-list {
+    justify-content: flex-end;
+}
+
+.captured-strip-label {
+    flex: 0 0 auto;
+    font-size: 0.85rem;
+    line-height: 1;
+    opacity: 0.75;
+}
+
+.captured-strip-sep {
+    flex: 0 0 1px;
+    align-self: stretch;
+    background: var(--site-border, rgba(0, 0, 0, 0.125));
+}
+
+.captured-strip .captured-piece-img {
+    width: 16px;
+    height: 16px;
+}
+
+.captured-strip .captured-list {
+    flex-wrap: wrap;
+    min-height: 16px;
+}
+
+.captured-strip .captured-adv {
+    flex: 0 0 auto;
+    font-size: 0.68rem;
+}

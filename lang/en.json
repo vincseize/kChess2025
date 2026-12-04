@@ -104,7 +104,7 @@
     "pf_club_hint": "Type a club name (or leave empty for all clubs), then press Enter.",
     "pf_club_none": "No club found.",
     "pf_club_pick": "Several clubs found, pick one:",
-    "pf_club_empty": "No player in this club yet (config/clubs.json).",
+    "pf_club_empty": "No player in this club yet (config\/clubs.json).",
     "pf_club_players": "players",
     "pf_add_game": "Add a game",
     "pf_add_saved": "Game added.",
@@ -119,7 +119,7 @@
     "pf_add_year": "Year",
     "pf_add_result": "Result",
     "pf_add_save": "Save",
-    "pf_add_local_note": "Only visible on localhost. The game is saved in config/parties.json.",
+    "pf_add_local_note": "Only visible on localhost. The game is saved in config\/parties.json.",
     "fide_loading": "Searching…",
     "fide_not_found": "No player found.",
     "fide_error": "FIDE service unavailable. Please try again later.",
@@ -248,7 +248,7 @@
         },
         "bot_4": {
             "title": "Level 4: Little Strategist (Aggressive)",
-            "description": "Aggressive bot focusing on king-side/queen-side attacks.",
+            "description": "Aggressive bot focusing on king-side\/queen-side attacks.",
             "clock": "00:05:00",
             "increment": "00:00:03"
         },
@@ -272,5 +272,8 @@
         }
     },
     "search_depth": "Depth",
-    "search_depth_hint": "Bot search depth: {n}"
+    "search_depth_hint": "Bot search depth: {n}",
+    "level_unlocked": "Level {level} unlocked!",
+    "unlock_hint": "Win as White, as Black and in Random to unlock Level {level}.",
+    "captured_title": "Captured pieces"
 }

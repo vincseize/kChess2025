@@ -576,11 +576,19 @@
     transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease, filter 140ms ease;
 }
 
-.bot-search-depth {
+/* ★ V1.9.1 : rangée de badges en haut à droite du level (Elo à gauche, profondeur à droite) */
+.bot-meta-badges {
     position: absolute;
     top: 5px;
     right: 9px;
     z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    pointer-events: none;
+}
+
+.bot-search-depth {
     display: grid;
     place-items: center;
     min-width: 16px;
@@ -600,7 +608,7 @@
 /* ★ V1.8.1 : badge d'estimation Elo à côté de la description du level */
 .bot-elo {
     display: inline-block;
-    margin-left: 8px;
+    margin-left: 0;
     padding: 1px 7px;
     border: 1px solid color-mix(in srgb, var(--success-color) 45%, transparent);
     border-radius: 9px;
@@ -611,6 +619,20 @@
     line-height: 1.4;
     white-space: nowrap;
     vertical-align: middle;
+}
+
+/* ★ V1.9.1 : rappel de la règle de déblocage sur un level verrouillé */
+.level-unlock-hint {
+    display: none;
+    margin: 4px 12px 6px 12px;
+    color: var(--site-text-muted);
+    font-size: 0.72rem;
+    line-height: 1.35;
+    text-align: left;
+}
+
+.level-accordion.is-locked .level-unlock-hint {
+    display: block;
 }
 
 .game-mode-btn:hover {
@@ -1209,29 +1231,6 @@
         animation: none;
     }
 }
-#levelToast {
-    position: fixed;
-    left: 50%;
-    bottom: 24px;
-    transform: translate(-50%, 20px);
-    max-width: calc(100vw - 32px);
-    padding: 10px 16px;
-    border: 1px solid var(--site-border);
-    border-radius: 8px;
-    background: var(--site-surface);
-    color: var(--site-text);
-    font-size: 0.9rem;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 180ms ease, transform 180ms ease;
-    z-index: 2000;
-}
-
-#levelToast.show {
-    opacity: 1;
-    transform: translate(-50%, 0);
-}
-
 .new-game-content::-webkit-scrollbar {
     width: 10px;
 }

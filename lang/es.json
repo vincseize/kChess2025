@@ -104,7 +104,7 @@
     "pf_club_hint": "Escribe el nombre de un club (o déjalo vacío para ver todos) y pulsa Intro.",
     "pf_club_none": "No se encontró ningún club.",
     "pf_club_pick": "Varios clubes encontrados, elige uno:",
-    "pf_club_empty": "Todavía no hay jugadores en este club (config/clubs.json).",
+    "pf_club_empty": "Todavía no hay jugadores en este club (config\/clubs.json).",
     "pf_club_players": "jugadores",
     "pf_add_game": "Añadir una partida",
     "pf_add_saved": "Partida añadida.",
@@ -119,7 +119,7 @@
     "pf_add_year": "Año",
     "pf_add_result": "Resultado",
     "pf_add_save": "Guardar",
-    "pf_add_local_note": "Visible solo en localhost. La partida se guarda en config/parties.json.",
+    "pf_add_local_note": "Visible solo en localhost. La partida se guarda en config\/parties.json.",
     "fide_loading": "Buscando…",
     "fide_not_found": "No se encontró ningún jugador.",
     "fide_error": "Servicio FIDE no disponible. Inténtalo más tarde.",
@@ -272,5 +272,8 @@
         }
     },
     "search_depth": "Profundidad",
-    "search_depth_hint": "Profundidad de búsqueda del bot: {n}"
+    "search_depth_hint": "Profundidad de búsqueda del bot: {n}",
+    "level_unlocked": "¡Level {level} desbloqueado!",
+    "unlock_hint": "Gana con Blancas, con Negras y en Aleatorio para desbloquear el Level {level}.",
+    "captured_title": "Piezas capturadas"
 }

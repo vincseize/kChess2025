@@ -171,6 +171,7 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
 
                     $btnClass = "btn-level-" . $levelNum;
                     $levelNumInt = (int)$levelNum;
+                    $botElo = $config['bots_elo'][$levelNumInt] ?? null;
 
                     $prevLevel = 0;
                     $idx = array_search($levelNumInt, $levelList);
@@ -190,11 +191,21 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
                                 <?php endif; ?>
                                 aria-pressed="false"
                                 aria-expanded="false">
-                            <?php if ($searchDepth !== null): ?>
-                            <span class="bot-search-depth"
-                                  title="<?php echo htmlspecialchars(str_replace('{n}', (string)$searchDepth, $translations['search_depth_hint'] ?? 'Profondeur de recherche du bot : {n}')); ?>"
-                                  aria-label="<?php echo htmlspecialchars(str_replace('{n}', (string)$searchDepth, $translations['search_depth_hint'] ?? 'Profondeur de recherche du bot : {n}')); ?>">
-                                <?php echo htmlspecialchars($translations['search_depth'] ?? 'Profondeur'); ?> <?php echo htmlspecialchars((string)$searchDepth); ?>
+                            <?php if ($botElo !== null || $searchDepth !== null): ?>
+                            <span class="bot-meta-badges">
+                                <?php if ($botElo !== null): ?>
+                                <span class="bot-elo"
+                                      title="<?php echo htmlspecialchars($translations['elo_estimate'] ?? 'Estimation Elo du bot'); ?>">
+                                    ~ <?php echo (int)$botElo; ?> Elo
+                                </span>
+                                <?php endif; ?>
+                                <?php if ($searchDepth !== null): ?>
+                                <span class="bot-search-depth"
+                                      title="<?php echo htmlspecialchars(str_replace('{n}', (string)$searchDepth, $translations['search_depth_hint'] ?? 'Profondeur de recherche du bot : {n}')); ?>"
+                                      aria-label="<?php echo htmlspecialchars(str_replace('{n}', (string)$searchDepth, $translations['search_depth_hint'] ?? 'Profondeur de recherche du bot : {n}')); ?>">
+                                    <?php echo htmlspecialchars($translations['search_depth'] ?? 'Profondeur'); ?> <?php echo htmlspecialchars((string)$searchDepth); ?>
+                                </span>
+                                <?php endif; ?>
                             </span>
                             <?php endif; ?>
                             <div class="mode-description">
@@ -205,14 +216,7 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
                                 <div class="mode-difficulty">
                                     <?php
                                         echo htmlspecialchars($botData['description'] ?? ($translations['computer_player'] ?? 'Ordinateur') . " " . $levelNum);
-                                        $botElo = $config['bots_elo'][$levelNum] ?? null;
                                     ?>
-                                    <?php if ($botElo !== null): ?>
-                                    <span class="bot-elo"
-                                          title="<?php echo htmlspecialchars($translations['elo_estimate'] ?? 'Estimation Elo du bot'); ?>">
-                                        ~ <?php echo (int)$botElo; ?> Elo
-                                    </span>
-                                    <?php endif; ?>
                                 </div>
                             </div>
                             <div class="level-lock" aria-hidden="true" hidden>
@@ -263,6 +267,7 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
                                 </span>
                             </div>
                         </button>
+                        <p class="level-unlock-hint"><?php echo htmlspecialchars(str_replace('{level}', (string)$levelNum, $translations['unlock_hint'] ?? 'Gagnez avec les Blancs, les Noirs et en Aléatoire pour débloquer le Level {level}.')); ?></p>
                         <div class="level-start-container">
                             <button type="button"
                                     class="start-level-btn"

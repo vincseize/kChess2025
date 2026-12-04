@@ -153,7 +153,37 @@ const BotTrainingProgress = {
         if (!this.writeProgress(progress)) return false;
 
         console.log(`✅ Victoire enregistrée : Level ${level}, type=${trainingType}`, progress[level]);
+
+        // ★ V1.9.1 : quand les 3 victoires (blanc + noir + aléatoire) sont réunies,
+        // petite info « level suivant débloqué »
+        const allDone = this.types.every(type => levelProgress[type] === true);
+        if (allDone) {
+            const nextLevel = String(parseInt(level, 10) + 1);
+            const hasNext = document.querySelector(`.level-accordion[data-level="${nextLevel}"]`)
+                || (window.botsElo && window.botsElo[nextLevel] !== undefined);
+            if (hasNext) {
+                const msg = (window.getTranslation
+                    ? window.getTranslation('level_unlocked', '')
+                    : '').replace('{level}', nextLevel)
+                    || `Level ${nextLevel} débloqué !`;
+                this.showUnlockedToast(msg);
+            }
+        }
+
         return true;
+    },
+
+    showUnlockedToast(message) {
+        let toast = document.getElementById('levelToast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'levelToast';
+            toast.setAttribute('role', 'status');
+            document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3200);
     },
 
     recordGameResult(result) {

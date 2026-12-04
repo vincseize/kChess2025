@@ -293,7 +293,7 @@ window.showReplayColorPicker = function() {
         <div role="dialog" aria-modal="true" aria-labelledby="replayColorTitle" style="width:min(100%,420px);padding:24px;border-radius:16px;background:#fff;text-align:center;box-shadow:0 16px 50px rgba(0,0,0,.35)">
             <h2 id="replayColorTitle" style="margin:0 0 20px;font-size:1.35rem">${t('select_color', 'Choisir votre couleur')}</h2>
             <div style="display:flex;gap:12px">${buttons[normalizedType]}</div>
-            <button type="button" data-replay-cancel class="btn btn-link mt-3">${t('cancel', 'Annuler')}</button>
+            <button type="button" data-replay-cancel class="btn btn-outline-secondary mt-3" style="width:100%;padding:10px;font-weight:600"><i class="bi bi-x-lg me-1" aria-hidden="true"></i>${t('cancel', 'Annuler')}</button>
         </div>`;
 
     overlay.addEventListener('click', (event) => {

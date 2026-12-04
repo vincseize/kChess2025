@@ -289,3 +289,27 @@ footer.bg-dark {
         margin: 0 !important;
     }
 }
+/* ★ V1.9.1 : toast d'information (déplacé de newGame.css — aussi utilisé
+   sur app.php pour l'info « level débloqué » après la 3e victoire) */
+#levelToast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 20px);
+    max-width: calc(100vw - 32px);
+    padding: 10px 16px;
+    border: 1px solid var(--site-border);
+    border-radius: 8px;
+    background: var(--site-surface);
+    color: var(--site-text);
+    font-size: 0.9rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+    z-index: 2000;
+}
+
+#levelToast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}

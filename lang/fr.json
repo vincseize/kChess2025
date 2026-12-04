@@ -104,7 +104,7 @@
     "pf_club_hint": "Tapez le nom d'un club (ou laissez vide pour tous les clubs), puis Entrée.",
     "pf_club_none": "Aucun club trouvé.",
     "pf_club_pick": "Plusieurs clubs trouvés, choisissez :",
-    "pf_club_empty": "Aucun joueur dans ce club pour le moment (config/clubs.json).",
+    "pf_club_empty": "Aucun joueur dans ce club pour le moment (config\/clubs.json).",
     "pf_club_players": "joueurs",
     "pf_add_game": "Ajouter une partie",
     "pf_add_saved": "Partie ajoutée.",
@@ -119,7 +119,7 @@
     "pf_add_year": "Année",
     "pf_add_result": "Résultat",
     "pf_add_save": "Enregistrer",
-    "pf_add_local_note": "Visible uniquement en localhost. La partie est enregistrée dans config/parties.json.",
+    "pf_add_local_note": "Visible uniquement en localhost. La partie est enregistrée dans config\/parties.json.",
     "fide_loading": "Recherche en cours…",
     "fide_not_found": "Aucun joueur trouvé.",
     "fide_error": "Service FIDE indisponible. Réessayez plus tard.",
@@ -248,7 +248,7 @@
         },
         "bot_4": {
             "title": "Niveau 4 : Petit Stratège (Agressif)",
-            "description": "Bot agressif privilégiant l'attaque sur le petit/grand roque.",
+            "description": "Bot agressif privilégiant l'attaque sur le petit\/grand roque.",
             "clock": "00:05:00",
             "increment": "00:00:03"
         },
@@ -272,5 +272,8 @@
         }
     },
     "search_depth": "Profondeur",
-    "search_depth_hint": "Profondeur de recherche du bot : {n}"
+    "search_depth_hint": "Profondeur de recherche du bot : {n}",
+    "level_unlocked": "Level {level} débloqué !",
+    "unlock_hint": "Gagnez avec les Blancs, les Noirs et en Aléatoire pour débloquer le Level {level}.",
+    "captured_title": "Pièces prises"
 }

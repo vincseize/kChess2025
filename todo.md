@@ -112,16 +112,36 @@ V1.9.1
 - ~~PWA~~ ✅ *(manifest.json : version 1.9, id, lang fr ; icons 192 + 512 purpose any + 512 maskable ; sw.js déjà en place (fetch pass-through, aucun cache → aucun risque de déploy collé), enregistré depuis index.php et app.php)*
 - ~~check manifest et icones si partage lien par whatsapp ou autres~~ ✅ *(icônes reconstruites depuis icon.svg : les anciens icon-192/512/favicon faisaient 100x100 réels → généré 512x512 via Edge headless puis GD bicubic → icon-512x512, icon-192x192 (purpose any), icon-180x180 + icon-152x152 NOUVEAUX (référencés par header.php mais 404 avant) ; index.php : meta OG (og:title/description/url/image 512 + dimensions) + twitter:card summary + theme-color, URLs absolues construites depuis l'hôte ; infos.php en noindex → pas d'OG ; validé headless local : 8 meta og/twitter rendues, manifest + 4 icônes en 200, JSON manifest valide ; version game-config.json 1.9.1 ; deploy prod à faire via panel, puis test partage WhatsApp sur https://vinc.kinneri.com/charlychess/)*
 - deploy prod V1.9.1 effectué via panel (curl admin.php) : maintenance on → 6 fichiers (manifest.json, index.php, icon-512/192/180/152) → 0 échec → maintenance off ; prod vérifiée : manifest version=1.9 avec 3 icons, les 4 PNG aux vraies tailles (512/192/180/152 réels), 12 meta og/twitter sur la home ; branche V1.9 créée depuis V1.8.5 et publiée sur GitHub (V1.9.1 embarquée) ; RESTE : test réel partage WhatsApp + install PWA sur mobile
+- test mobile WhatsApp/PWA : parfait (retour user)
+
+V1.9.1 suite (UI)
+
+- ~~UI : elo estimé sur la même ligne que profondeur, à sa gauche~~ ✅ *(newGame.php : wrapper .bot-meta-badges en haut à droite du bouton level — Elo puis Profondeur ; CSS .bot-search-depth dégagé de sa position absolue au profit du wrapper ; calcul $botElo remonté dans la boucle ; is-locked : profondeur toujours grisée, Elo toujours vert)*
+- ~~info « level débloqué » quand les 3 victoires (blanc + noir + aléatoire) sont réunies~~ ✅ *(bot-training-progress.js : à la 3e victoire → toast #levelToast « Level N+1 débloqué ! » (trad level_unlocked) ; #levelToast CSS déplacé de newGame.css vers components.css pour être stylé aussi sur app.php ; + rappel permanent de la règle sur les levels verrouillés (.level-unlock-hint, trad unlock_hint, visible uniquement .is-locked))*
+- ~~pièces prises sur mobile, entre la div timer et Coups~~ ✅ *(content_mobile.php : nouvelle carte .captured-strip-card entre la carte timer/trait et la carte Coups ; mêmes IDs que le desktop (capturedByWhite/Black + capturedAdvWhite/Black) donc captured-pieces.js fonctionne sans modification ; blancs à gauche, noirs à droite, séparateur central ; CSS dans captured-pieces.css)*
+- ~~rejouer : le « Annuler » moche remplacé par un vrai bouton~~ ✅ *(chess-events.js showReplayColorPicker : btn-link nu → btn btn-outline-secondary pleine largeur avec icône bi-x-lg)*
+- ~~traductions~~ ✅ *(3 nouvelles clés level_unlocked / unlock_hint / captured_title en fr/en/es/de dans lang/*.json ; JSON re-vérifiés valides)*
+- vérifié : php -l OK (newGame.php, content_mobile.php) ; Edge headless : 9× bot-meta-badges + bot-elo + bot-search-depth sur la home, JS bot-training-progress.js + chess-events.js chargent sans erreur (BTP-OK PICKER-OK) ; mobile UA curl : strip présent avec les bons IDs
+
+V1.9.1.1
+- UI, version mobile
+coller les btn en haut, accueil rejouer etc ds une navbar, btns moins epais en y, height
 
 V1.9.2
-
 - APK
 
 V1.9.3
+
+- new level, Human versus bot et vice et versa, a discuter ensemble
+
+V1.9.4
 l1 +1s increment
 l2 +2s etc
 l15 + 15s
 a partir de l16 +30s
+
+V1.9.5
+Tout refactorer en Rest Api !? est ce utile !?
 
 V2
 

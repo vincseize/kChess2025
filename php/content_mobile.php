@@ -107,6 +107,30 @@ $translations = $config['lang'][$lang];
                 </div>
             </div>
 
+            <!-- V1.9.1 : pièces prises (mobile) — mêmes IDs que le panneau desktop, alimenté par captured-pieces.js -->
+            <div class="card shadow-sm captured-strip-card">
+                <div class="card-body p-2">
+                    <div class="captured-strip" role="group"
+                         aria-label="<?php echo htmlspecialchars($translations['captured_title'] ?? 'Pièces prises'); ?>">
+                        <div class="captured-strip-side">
+                            <span class="captured-strip-label"
+                                  title="<?php echo htmlspecialchars($translations['captured_by_white'] ?? 'Pièces noires prises par les Blancs'); ?>">♔</span>
+                            <div id="capturedByWhite" class="captured-list"
+                                 aria-label="<?php echo htmlspecialchars($translations['captured_by_white'] ?? 'Pièces noires prises par les Blancs'); ?>"></div>
+                            <span id="capturedAdvWhite" class="captured-adv" aria-hidden="true"></span>
+                        </div>
+                        <div class="captured-strip-sep" aria-hidden="true"></div>
+                        <div class="captured-strip-side">
+                            <span id="capturedAdvBlack" class="captured-adv" aria-hidden="true"></span>
+                            <div id="capturedByBlack" class="captured-list"
+                                 aria-label="<?php echo htmlspecialchars($translations['captured_by_black'] ?? 'Pièces blanches prises par les Noirs'); ?>"></div>
+                            <span class="captured-strip-label"
+                                  title="<?php echo htmlspecialchars($translations['captured_by_black'] ?? 'Pièces blanches prises par les Noirs'); ?>">♚</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="card shadow-sm">
                 <div class="card-header bg-warning text-dark py-1 px-2 d-flex justify-content-between align-items-center">
                     <span class="small fw-bold"><i class="bi bi-clock-history"></i> <?php echo htmlspecialchars($translations['moves_title']); ?></span>
