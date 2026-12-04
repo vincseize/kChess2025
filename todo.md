@@ -80,22 +80,11 @@ V1.8.3
 - ~~fix critique : bot niveaux 3 a 8 ne jouaient pas (LadderBot.js jamais chargé par app.php)~~ ✅ *(cba41d1)*
 - ~~bug « le bot doit rejouer / ne joue pas » (L1-L3)~~ ✅ *(verrou promotion orphelin : validateGameState lève maintenant tout isPromoting sans modale en attente ; promotion bot résolue immédiatement (fin du délai 500 ms) ; handleBotTurn vérifie le changement de tour et retente 2x — validé diag headless L1 : 78 demi-coups sans blocage, promotion incluse)*
 - ~~tablette : espace blanc entre la zone de jeu et le footer~~ ✅ *(app.php : html/body #f8f9fa → var(--site-background) ; responsive.css : échiquier toujours carré via container queries min(100cqw,100cqh) en >=992px, fallback conservé — vérifié headless 800x1280, 912x1368, 1024x768, 1280x800)*
-- re equilibrer les levels entre eux — MESURES TERMINÉES, décision à prendre
+- ~~re equilibrer les levels entre eux~~ ✅ *(option B retenue : noise L5 = 170 dans Level_5.js ; validé n=400 : L4vL5 → 70,7 % (base 80,8), L5vL6 → 65,7 % (base 60,0) ; rien de cassé, L6 domine toujours L5 ; L2vL3 = 93,8 fossé structurel depth 0 vs depth 2 assumé ; L16 intouchable, storages kchess.botTrainingProgress.v1 inchangés)*
   - l1 contre lev supp pas necessaire car il joue en random
-  - cible ~60/40 sur 200 parties (harnais headless php/_tmp_arena_headless.php, a supprimer en fin de chantier)
-  - on touche pas au level 16 pour le moment
-  - MATRICE (en % de parties décisives gagnées par le level supérieur) :
-    L2vL3 = 93,8 (base) ; L3vL4 = 67,9 (base) ; L4vL5 = 80,8 (base) ; L5vL6 = 60,0 (base) ; L6vL7 = 59,2 (base) ; L7vL8 = 60,3 (base)
-  - candidats testés :
-    - noise L3 : 160 → 93,5 ; 300 → 85 ; 450 → 75,5 ; 600 → 66,7 (mais L3vL4 casserait, et 110 games/200 en limite de coups)
-    - L2 renforcé (anti_gaffe Level_2.js, flag off par defaut) : 91,6 → aucun effet, fossé structurel depth 0 vs depth 2
-    - noise L5=200 : L4vL5 → 67,2 (OK) MAIS L5vL6 → 72,5 (cassé) : conflit prouvé
-    - noise L4=90 : L3vL4 → 53,4 (cassé) ET L4vL5 → 77,3 (toujours trop) : L5 domine par sa profondeur, L4 seul ne peut rien
-  - OPTIONS :
-    A) ne rien changer : échelle 60/40 partout sauf 2 sauts (L2→L3, L4→L5) = sauts de difficulté assumés, zéro risque
-    B) compromis L5=170 : L4vL5 ≈ 73 et L5vL6 ≈ 67 (à valider, ±5 pts de variance mesurée entre 2 runs identiques)
-    C) cascade complète vers 60/40 (n5=200 puis n6, n7, n8 croissants) : ~6h de runs, tous les bots deviennent plus aléatoires, labels Elo (250-1400) à revoir
-  - variance mesurée entre 2 runs du même config : ±7 pts (62,6 vs 69,7 sur L3vL4) → toute validation finale sur n=400
+  - MATRICE finale (en % de parties décisives gagnées par le level supérieur) :
+    L2vL3 = 93,8 ; L3vL4 = 67,9 ; L4vL5 = 70,7 (n=400, noise L5=170) ; L5vL6 = 65,7 (n=400, noise L5=170) ; L6vL7 = 59,2 ; L7vL8 = 60,3
+  - candidats écartés : noise L5=200 (cassait L5vL6 → 72,5) ; noise L4=90 (cassait L3vL4 → 53,4) ; anti_gaffe L2 (aucun effet) ; option C cascade (coût 6 h de runs, bots plus aléatoires partout, labels Elo à revoir)
 
 CONTRAINTE : les modifs de levels ne doivent pas affecter les storages de parties gagnees
 des joueurs en ligne — OK par construction : `kchess.botTrainingProgress.v1` est indexé par

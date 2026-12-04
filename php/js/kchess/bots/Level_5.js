@@ -8,7 +8,7 @@ class Level_5 extends LadderBot {
 
     constructor() {
         super({
-            name: "Bot Level 5 (Pro)", level: 5, depth: 1, noise: 130,
+            name: "Bot Level 5 (Pro)", level: 5, depth: 1, noise: 170,
             mateIn1: true, openingFilter: true, stalemateGuard: true, stalePieces: 12,
             conversion: true, repetition: true,
             replyLimit: 8, replyW: 1, kingAttackers: 60, mateThreat: true,
