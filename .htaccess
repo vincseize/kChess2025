@@ -2,6 +2,9 @@
 Options -Indexes
 DirectoryIndex index.php index.html
 
+# V1.9 — la racine du dossier renvoie vers l'app (php/) — portable local/prod
+RedirectMatch 302 ^/([^/]+)/?$ /$1/php/
+
 # Fichiers cachés (\.git, \.env…) jamais servis
 <FilesMatch "^\.(?!well-known)">
     <IfModule mod_authz_core.c>
