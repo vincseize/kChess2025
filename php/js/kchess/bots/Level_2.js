@@ -72,8 +72,13 @@ class Level_2 {
             }
 
             // --- 2. CENTRE SAFE & DÉVELOPPEMENT ---
-            const safeMoves = allMoves.filter(m => !this._isSquareAttacked(game, m.toRow, m.toCol, oppColor)).filter(noPat);
+            let safeMoves = allMoves.filter(m => !this._isSquareAttacked(game, m.toRow, m.toCol, oppColor)).filter(noPat);
             if (safeMoves.length > 0) {
+                // anti-gaffe (optionnel) : on écarte les coups qui offrent une capture rentable à l'adversaire
+                if (this.anti_gaffe === true && safeMoves.length > 1) {
+                    const kept = safeMoves.filter(m => !this._isMoveHanging(game, m, my, oppColor, gf));
+                    if (kept.length > 0) safeMoves = kept;
+                }
                 const central = safeMoves.filter(m => m.toRow >= 2 && m.toRow <= 5 && m.toCol >= 2 && m.toCol <= 5);
                 const pool = central.length > 0 ? central : safeMoves;
                 return this._finalize(pool[Math.floor(Math.random() * pool.length)]);
@@ -86,6 +91,24 @@ class Level_2 {
         } catch (e) {
             return null;
         }
+    }
+
+    /**
+     * anti-gaffe : true si, après le coup m, l'adversaire dispose d'une capture
+     * rentable (gain net >= 3 points de matériau). Coût : 1 simulation + parcours
+     * des captures adverses, appliqué uniquement au pool de coups sûrs.
+     */
+    _isMoveHanging(game, m, my, oppColor, gf) {
+        const after = this._simulateMove(game, m);
+        if (!after) return false;
+        let best = 0;
+        for (const om of this._getAllLegalMoves(after, oppColor)) {
+            if (!om.isCapture) continue;
+            const gain = this.pieceValues[om.targetPiece.type]
+                - (gf.isSquareAttacked(after, om.toRow, om.toCol, my) ? this.pieceValues[om.piece.type] : 0);
+            if (gain > best) best = gain;
+        }
+        return best >= 3;
     }
 }
 window.Level_2 = Level_2;
