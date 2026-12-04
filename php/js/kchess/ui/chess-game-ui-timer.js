@@ -19,7 +19,10 @@ class ChessTimerManager {
         if (params.get('mode') === 'bot') {
             const levelMinutes = Number(params.get('level'));
             if (Number.isInteger(levelMinutes) && levelMinutes > 0) {
-                this.setTimerConfig({ clock: `${levelMinutes}:00`, increment: '0' });
+                // ★ v1.9.4 : incrément Fischer par level — L1 +1s ... L15 +15s, L16 et au-delà +30s
+                const levelIncrement = levelMinutes >= 16 ? 30 : levelMinutes;
+                this.setTimerConfig({ clock: `${levelMinutes}:00`, increment: String(levelIncrement) });
+                this.showIncrementBadge(levelIncrement);
             }
         }
 
@@ -28,6 +31,17 @@ class ChessTimerManager {
             const [minutes, increment] = gameTimeControl.value.split(':').map(Number);
             this.setTimerConfig({ clock: `${minutes}:00`, increment: String(increment) });
         }
+    }
+
+    showIncrementBadge(seconds) {
+        if (!seconds || seconds <= 0) return;
+        const anchor = document.getElementById('gameClockActions');
+        if (!anchor || document.getElementById('botIncrementBadge')) return;
+        const badge = document.createElement('div');
+        badge.id = 'botIncrementBadge';
+        badge.className = 'bot-increment-badge text-center small text-muted mb-1';
+        badge.textContent = `+${seconds} s`;
+        anchor.after(badge);
     }
 
     setTimerConfig(config) {
