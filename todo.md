@@ -127,7 +127,8 @@ V1.9.1.1
 - ~~UI, version mobile : coller les btn en haut, accueil rejouer etc ds une navbar, btns moins epais en y, height~~ ✅ *(content_mobile.php : la carte de boutons de la colonne de gauche remplacée par une navbar .game-topbar collée en haut (sticky top, z-index 1020, fond site-background, bordure basse) — Accueil / Rejouer / Tourner / Son sur une ligne ; boutons plus fins (padding .25rem, font .8rem) ; la colonne col-md-4 supprimée, échiquier col-12 à partir de md ; <576px le bouton Tourner reste en icône seule ; clés lang game_actions fr/en/es/de ; mêmes IDs donc JS inchangé ; vérifié headless UA mobile : topbar + échiquier + strip pièces prises, IDs uniques)*
 
 V1.9.2
-- APK
+
+- ~~APK~~ ✅ *(apk/ : WebView natif compilé sans Gradle avec les outils déjà présents (Android Studio = JDK 25 + SDK build-tools 36, plateformes 35) — pas besoin d'installer Node/bubblewrap ; package com.lrds.charlychess v1.9.2 (versionCode 2), minSdk 24 / target 35, INTERNET ; MainActivity : WebView plein écran sur la prod, pas de barre d'adresse, liens externes (chess.com/lichess) ouverts dans le navigateur, back = history WebView, état sauvegardé en rotation ; icône = icon-512x512 ; signé avec keystore dédié apk/keystore/charlychess.keystore (gitignored, mots de passe dans apk/keystore/README.txt local, validité 30 ans) ; sortie apk/dist/charlychess-v1.9.2.apk (gitignored) ; build reproductible via bash apk/build.sh ; doc docs/RD_APK.md (méthode, rebuild, install, piste TWA/Play Store avec SHA-256 cert 15662290...70290) ; TWA écartée pour l'instant : assetlinks.json doit être à la racine du domaine (/.well-known/) inaccessible via notre FTP qui ne couvre que /charlychess/ ; install à tester : copier l'APK sur le téléphone, autoriser source inconnue)*
 
 V1.9.3
 

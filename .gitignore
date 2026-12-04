@@ -12,3 +12,8 @@ Thumbs.db
 
 # Progression du deploy (panel admin, local uniquement)
 php/cache/deploy-progress.json
+
+# APK : keystore, builds et sortie (local uniquement)
+apk/keystore/
+apk/build/
+apk/dist/
