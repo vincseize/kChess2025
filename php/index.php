@@ -9,7 +9,9 @@ header("Cache-Control: no-cache, no-store, must-revalidate");
 header("Pragma: no-cache"); 
 header("Expires: 0"); 
 
-require_once __DIR__ . '/config-loader.php'; 
+require_once __DIR__ . '/config-loader.php';
+
+require_once __DIR__ . '/seo.php';
 
 $config = loadGameConfig();
 $version = getVersion();
@@ -46,7 +48,10 @@ $share_base = $share_scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(str_replace(
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title><?php echo htmlspecialchars($config['app_name']); ?> v<?php echo htmlspecialchars($config['version']); ?></title>
+    <title><?php echo htmlspecialchars(kchess_seo_title()); ?></title>
+    <meta name="description" content="<?php echo htmlspecialchars(kchess_seo_description()); ?>">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="<?php echo htmlspecialchars($share_base . 'index.php'); ?>">
     
     <link rel="icon" type="image/svg+xml" href="img/icon.svg">
     <link rel="manifest" href="manifest.json">
