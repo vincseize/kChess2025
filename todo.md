@@ -109,8 +109,8 @@ V1.9 ✅
 
 V1.9.1
 
-- PWA
-- check manifest et icones si partage lien par whatsapp ou autres
+- ~~PWA~~ ✅ *(manifest.json : version 1.9, id, lang fr ; icons 192 + 512 purpose any + 512 maskable ; sw.js déjà en place (fetch pass-through, aucun cache → aucun risque de déploy collé), enregistré depuis index.php et app.php)*
+- ~~check manifest et icones si partage lien par whatsapp ou autres~~ ✅ *(icônes reconstruites depuis icon.svg : les anciens icon-192/512/favicon faisaient 100x100 réels → généré 512x512 via Edge headless puis GD bicubic → icon-512x512, icon-192x192 (purpose any), icon-180x180 + icon-152x152 NOUVEAUX (référencés par header.php mais 404 avant) ; index.php : meta OG (og:title/description/url/image 512 + dimensions) + twitter:card summary + theme-color, URLs absolues construites depuis l'hôte ; infos.php en noindex → pas d'OG ; validé headless local : 8 meta og/twitter rendues, manifest + 4 icônes en 200, JSON manifest valide ; version game-config.json 1.9.1 ; deploy prod à faire via panel, puis test partage WhatsApp sur https://vinc.kinneri.com/charlychess/)*
 
 V1.9.2
 
