@@ -107,6 +107,11 @@ function remote_path_for(array $entry, string $relInEntry, array $cfg): string {
         . $relInEntry;
 }
 
+/** État de progression de l'upload courant (fichier local, lu par ?ajax=progress). */
+function write_deploy_progress(array $data): void {
+    @file_put_contents(__DIR__ . '/cache/deploy-progress.json', json_encode($data, JSON_UNESCAPED_UNICODE));
+}
+
 /** Connexion FTP ; retourne [stream|null, message]. */
 function ftp_connect_cfg(array $cfg): array {
     if (!function_exists('ftp_connect')) {
@@ -271,6 +276,8 @@ if ($action === 'save_credentials') {
             $done = 0;
             $ko = 0;
             $bytes = 0;
+            $prog = ['running' => true, 'total' => count($selected), 'done' => 0, 'ko' => 0, 'current' => '', 'started_at' => date('c')];
+            write_deploy_progress($prog);
             foreach ($selected as $token) {
                 $parts = explode('|', (string)$token, 3);
                 if (count($parts) !== 3) continue;
@@ -284,6 +291,7 @@ if ($action === 'save_credentials') {
                 if ($realLocal === false || $realRoot === false || strpos($realLocal, $realRoot) !== 0) {
                     $log[] = ['err', "$rel : chemin local invalide."];
                     $ko++;
+                    $prog['done']++; $prog['ko'] = $ko; $prog['current'] = $rel; write_deploy_progress($prog);
                     continue;
                 }
                 $localFile = $realLocal;
@@ -291,6 +299,7 @@ if ($action === 'save_credentials') {
                 if (!is_file($localFile)) {
                     $log[] = ['err', "$rel : introuvable en local."];
                     $ko++;
+                    $prog['done']++; $prog['ko'] = $ko; $prog['current'] = $rel; write_deploy_progress($prog);
                     continue;
                 }
                 ftp_mkdir_recursive($stream, $remoteFile);
@@ -302,7 +311,9 @@ if ($action === 'save_credentials') {
                     $log[] = ['err', "$rel → $remoteFile : ÉCHEC de l'upload."];
                     $ko++;
                 }
+                $prog['done']++; $prog['ko'] = $ko; $prog['current'] = $rel; write_deploy_progress($prog);
             }
+            $prog['running'] = false; $prog['finished_at'] = date('c'); write_deploy_progress($prog);
             $log[] = [$ko > 0 ? 'err' : 'ok', "Terminé : $done fichier(s) envoyé(s), $ko échec(s), " . number_format($bytes / 1024, 1) . ' Ko transférés.'];
         }
         ftp_close($stream);
@@ -339,6 +350,16 @@ if (($_GET['ajax'] ?? '') === 'diff') {
     exit;
 }
 
+// ★ V1.8.5 : progression de l'upload courant (polling AJAX pendant le transfert)
+if (($_GET['ajax'] ?? '') === 'progress') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    $raw = @file_get_contents(__DIR__ . '/cache/deploy-progress.json');
+    $data = $raw !== false ? json_decode((string)$raw, true) : null;
+    echo json_encode(is_array($data) ? $data : ['running' => false], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 function e(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 }
@@ -371,6 +392,10 @@ function e(string $s): string {
         #diffStatus { position: fixed; bottom: 18px; right: 18px; z-index: 10000; display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px; background: #232733; color: #e8e6e3; font-size: .88rem; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
         #diffStatus .spin, #uploadStatus .spin { width: 18px; height: 18px; flex: 0 0 auto; border-radius: 50%; border: 3px solid rgba(255,255,255,.2); border-top-color: #10B981; animation: spinspin 1s linear infinite; }
         @keyframes spinspin { to { transform: rotate(360deg); } }
+        #uploadStatus .up-txt { display: flex; flex-direction: column; gap: 4px; min-width: 320px; }
+        #uploadStatus .up-line2 { font-size: .78rem; opacity: .85; word-break: break-all; }
+        #uploadStatus .bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,.15); overflow: hidden; }
+        #uploadStatus .bar-fill { height: 100%; width: 0%; background: #10B981; transition: width .4s ease; }
         button, .btn { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid #d3d7de; background: #fff; cursor: pointer; }
         button.primary { background: #10B981; border-color: #10B981; color: #fff; font-weight: 700; }
         button.danger { background: #fff; border-color: #e07b74; color: #c0392b; }
@@ -548,9 +573,64 @@ function e(string $s): string {
         const box = document.createElement('div');
         box.id = 'uploadStatus';
         box.style.cssText = 'position:fixed;bottom:18px;right:18px;z-index:10000;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;background:#232733;color:#e8e6e3;font-size:.88rem;box-shadow:0 10px 30px rgba(0,0,0,.35);';
-        box.innerHTML = '<div class="spin"></div><span>Upload en cours&hellip; ne fermez pas cette page.</span>';
+        box.innerHTML = '<div class="spin"></div><div class="up-txt">' +
+            '<div class="up-line1">Upload en cours&hellip; vous pouvez laisser cette page ouverte.</div>' +
+            '<div class="up-line2">&nbsp;</div>' +
+            '<div class="bar"><div class="bar-fill"></div></div></div>';
         document.body.appendChild(box);
-        return true;
+        const line2 = box.querySelector('.up-line2');
+        const fill = box.querySelector('.bar-fill');
+
+        // Progression : le serveur écrit cache/deploy-progress.json à chaque fichier
+        const poll = setInterval(() => {
+            fetch('admin.php?ajax=progress', { cache: 'no-store' })
+                .then(r => r.json())
+                .then(p => {
+                    if (!p || p.running !== true) return;
+                    const pct = p.total > 0 ? Math.round(100 * p.done / p.total) : 0;
+                    line2.textContent = p.done + ' / ' + p.total + (p.current ? ' — ' + p.current : '');
+                    fill.style.width = pct + '%';
+                })
+                .catch(() => {});
+        }, 1200);
+
+        // Upload en arrière-plan AJAX : la page ne se recharge plus, le journal est injecté à la fin
+        fetch(location.href, { method: 'POST', body: new FormData(form) })
+            .then(r => r.text())
+            .then(html => {
+                clearInterval(poll);
+                fill.style.width = '100%';
+                const doc = new DOMParser().parseFromString(html, 'text/html');
+                const h2 = Array.from(doc.querySelectorAll('h2')).find(x => x.textContent.trim() === 'Journal');
+                const pre = doc.querySelector('pre.log');
+                if (h2 && pre) {
+                    document.body.appendChild(h2.cloneNode(true));
+                    document.body.appendChild(pre.cloneNode(true));
+                }
+                fetch('admin.php?ajax=progress', { cache: 'no-store' })
+                    .then(r => r.json())
+                    .then(p => {
+                        const ok = !p || p.ko === 0;
+                        box.style.background = ok ? '#0f5132' : '#7f1d1d';
+                        box.innerHTML = '<div class="up-txt"><div class="up-line1">' +
+                            (ok ? 'Upload terminé' : 'Upload terminé avec échecs') +
+                            (p && p.total ? ' — ' + p.done + ' / ' + p.total + ' fichier(s)' : '') +
+                            '. Le journal est en bas de page.</div></div>';
+                        setTimeout(() => box.remove(), 8000);
+                    })
+                    .catch(() => box.remove());
+                const up = document.getElementById('btnUpload');
+                if (up) up.disabled = false;
+            })
+            .catch(() => {
+                clearInterval(poll);
+                box.style.background = '#7f1d1d';
+                box.innerHTML = '<div class="up-txt"><div class="up-line1">Erreur réseau pendant l\'upload — vérifiez la prod avant de relancer.</div></div>';
+                setTimeout(() => box.remove(), 10000);
+                const up = document.getElementById('btnUpload');
+                if (up) up.disabled = false;
+            });
+        return false;
     }
     })();
     </script>

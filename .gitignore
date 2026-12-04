@@ -9,3 +9,6 @@ php/js/kchess/bots/unitTests/results/
 Thumbs.db
 *.bak
 *.log
+
+# Progression du deploy (panel admin, local uniquement)
+php/cache/deploy-progress.json
