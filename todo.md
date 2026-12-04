@@ -91,11 +91,12 @@ des joueurs en ligne — OK par construction : `kchess.botTrainingProgress.v1` e
 numéro de level uniquement (`{"3":{"white":true,"black":true,"random":true}}`), aucun hash
 de config ni version de bot ; les réglages (noise, replyLimit...) n'invalident rien.
 
-V1.8.5
+V1.8.5 ✅
 
-- sur desktop et Tablette
-mettre les pieces prises, sur la colonne de gauche
-- re check securité
+- ~~sur desktop et Tablette : mettre les pieces prises, sur la colonne de gauche~~ ✅ *(captured-pieces.js + captured-pieces.css ; hook capture dans move-executor.js (en-passant géré), reset à chaque nouvelle partie ; rangées Blancs/Noirs triées Q R B N P + avantage matériel +n ; traduit fr/en/es/de ; validé headless : exd5 → 1 bP.png côté Blancs, +1, zéro erreur console)*
+- ~~re check securité~~ ✅ *(audit complet ; CRIT log_error.php = RCE publique corrigée (gated localhost + whitelist .json + htaccess anti-exec results/) ; .git en 404 ; project_analyzer.php gated local ; HTTP_HOST falsifiable remplacé par kchess_is_local() ; realpath upload FTP ; CURLPROTO_HTTPS ; JSON_HEX_* ; headers nosniff/frame/referrer ; session httponly+samesite ; vérifié curl)*
+- ~~intégrer les joueurs d un club depuis la FFE~~ ✅ *(carte « Import FFE — effectif d'un club » dans profile.php, sans clé API : POST ClubNom → ListeClubs.aspx puis JOUEURCLUBREF&ClubRef ; validé La Dame de Bellefontaine : 40 licenciés, 37 nouveaux ; doc docs/RD_CLUBS.md)*
+- version : game-config.json 1.8.5 (commits aee7710, a17b5df, af9f124)
 
 V1.9.1
 
