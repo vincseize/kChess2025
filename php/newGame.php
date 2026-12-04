@@ -39,6 +39,13 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
     </a>
 
     <div class="home-navbar-right">
+        <a href="infos.php"
+           class="home-navbar-info"
+           aria-label="<?php echo htmlspecialchars($translations['infos_link_aria'] ?? 'Informations'); ?>"
+           title="<?php echo htmlspecialchars($translations['infos_link_aria'] ?? 'Informations'); ?>">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+        </a>
+
         <a href="profile.php"
            class="home-navbar-profile"
            id="profileTrigger"
@@ -123,10 +130,11 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
                 </div>
             </div>
 
-            <p class="local-game-note">
-                <i class="bi bi-shield-check" aria-hidden="true"></i>
-                <?php echo htmlspecialchars($translations['local_game_note'] ?? 'Une partie locale, sans inscription.'); ?>
-            </p>
+            <a class="local-game-note" href="infos.php"
+               title="<?php echo htmlspecialchars($translations['infos_link_aria'] ?? 'Informations'); ?>">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span><?php echo htmlspecialchars($translations['local_game_note'] ?? 'Une partie locale, sans inscription.'); ?></span>
+            </a>
         </section>
 
         <section class="new-game-content">

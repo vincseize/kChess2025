@@ -395,6 +395,13 @@ if ($profileStandalone):
     </a>
 
     <div class="home-navbar-right">
+        <a href="infos.php"
+           class="home-navbar-info"
+           aria-label="<?php echo htmlspecialchars($translations['infos_link_aria'] ?? 'Informations'); ?>"
+           title="<?php echo htmlspecialchars($translations['infos_link_aria'] ?? 'Informations'); ?>">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+        </a>
+
         <a href="profile.php"
            class="home-navbar-profile is-active"
            id="profileTrigger"

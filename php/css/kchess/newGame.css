@@ -70,6 +70,34 @@
     gap: 0;
 }
 
+.home-navbar-info {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    color: var(--site-text-muted);
+    font-size: 1.25rem;
+    line-height: 1;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+.home-navbar-info:hover,
+.home-navbar-info:focus-visible {
+    background: var(--site-surface-alt);
+    color: var(--site-text);
+    outline: none;
+}
+
+/* V1.9 : icône « i » Informations en desktop/tablette uniquement */
+@media (min-width: 768px) {
+    .home-navbar-info {
+        display: inline-flex;
+    }
+}
+
 .home-navbar-profile {
     display: inline-flex;
     align-items: center;
@@ -408,10 +436,19 @@
     margin: 24px 0 0;
     color: var(--site-text-muted);
     font-size: 0.84rem;
+    text-decoration: none;
+    transition: color 140ms ease;
+}
+
+.local-game-note:hover,
+.local-game-note:focus-visible {
+    color: var(--site-text);
+    outline: none;
 }
 
 .local-game-note i {
     color: var(--success-color);
+    font-size: 1em;
 }
 
 /* ═══════════════════════════════════════════════════════════════
