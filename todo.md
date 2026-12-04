@@ -97,7 +97,12 @@ V1.8.5 ✅
 - ~~re check securité~~ ✅ *(audit complet ; CRIT log_error.php = RCE publique corrigée (gated localhost + whitelist .json + htaccess anti-exec results/) ; .git en 404 ; project_analyzer.php gated local ; HTTP_HOST falsifiable remplacé par kchess_is_local() ; realpath upload FTP ; CURLPROTO_HTTPS ; JSON_HEX_* ; headers nosniff/frame/referrer ; session httponly+samesite ; vérifié curl)*
 - ~~intégrer les joueurs d un club depuis la FFE~~ ✅ *(carte « Import FFE — effectif d'un club » dans profile.php, sans clé API : POST ClubNom → ListeClubs.aspx puis JOUEURCLUBREF&ClubRef ; validé La Dame de Bellefontaine : 40 licenciés, 37 nouveaux ; doc docs/RD_CLUBS.md)*
 - version : game-config.json 1.8.5 (commits aee7710, a17b5df, af9f124)
-- déploiement prod effectué + vérifié (171 fichiers sync, index.php = v1.8.5, log_error.php 403 externe, noise L5=170) ; nettoyage racine /charlychess/ : .htaccess protecteur posé, todo.md/README.md/project_report.json supprimés (404/403)
+
+V1.9
+au niveau du texte pour mobile,
+ Parties locales, sans inscription, l icone la transformer en I cf informations, qui pointe sur une page Infos, vide pour le moment
+ En version tablette Desktop, en haut a gauche de l icone profile
+ lang trad a jour si necessaire
 
 V1.9.1
 
@@ -109,7 +114,10 @@ V1.9.2
 - APK
 
 V1.9.3
-...
+l1 +1s increment
+l2 +2s etc
+l15 + 15s
+a partir de l16 +30s
 
 V2
 
