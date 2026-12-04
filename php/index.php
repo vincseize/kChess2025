@@ -37,6 +37,9 @@ if ($isComingFromApp) {
 if (isset($_GET['lang'])) {
     $_SESSION['lang'] = $_GET['lang'];
 }
+// V1.9.1 : URL absolue de base pour les meta de partage (OG / Twitter)
+$share_scheme = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$share_base = $share_scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(str_replace('\\', '/', dirname($_SERVER['PHP_SELF'])), '/') . '/';
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo htmlspecialchars($config['current_lang']); ?>">
@@ -47,6 +50,21 @@ if (isset($_GET['lang'])) {
     
     <link rel="icon" type="image/svg+xml" href="img/icon.svg">
     <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="<?php echo htmlspecialchars($config['colors']['background'] ?? '#0B2024'); ?>">
+
+    <!-- V1.9.1 : meta de partage (WhatsApp / réseaux) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?php echo htmlspecialchars($config['app_name']); ?>">
+    <meta property="og:title" content="<?php echo htmlspecialchars($config['app_name']); ?>">
+    <meta property="og:description" content="Les échecs, progressivement. Jouez contre des bots de niveaux croissants, sans inscription.">
+    <meta property="og:url" content="<?php echo htmlspecialchars($share_base . 'index.php'); ?>">
+    <meta property="og:image" content="<?php echo htmlspecialchars($share_base . 'img/icon-512x512.png'); ?>">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="<?php echo htmlspecialchars($config['app_name']); ?>">
+    <meta name="twitter:description" content="Les échecs, progressivement. Jouez contre des bots de niveaux croissants, sans inscription.">
+    <meta name="twitter:image" content="<?php echo htmlspecialchars($share_base . 'img/icon-512x512.png'); ?>">
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/bootstrap-icons.css">
     
