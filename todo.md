@@ -135,10 +135,12 @@ V1.9.3
 - ~~bloc « Jouer en ligne » dans new game, choix du temps de la partie, infini possible~~ ✅ *(newGame.php : accordéon <details> .online-play après Chess960 — plateforme Chess.com / Lichess + cadences 1+0, 3+0, 3+2, 5+0 (défaut), 10+0, 15+10, ∞ (pas de pendule) ; bouton « Jouer sur X » ouvre un nouvel onglet : lichess.org/setup?time=M&increment=S (prérempli ; ∞ → lichess.org/setup), chess.com/play/online (pas de paramètre public → note affichée, le site retient le dernier réglage) ; JS inline autonome, aucun impact sur le handler des levels ; CSS .online-* dans newGame.css ; 6 clés lang online_* en fr/en/es/de ; validé headless : bloc rendu, label dynamique « Jouer sur Chess.com », php -l OK)*
 
 V1.9.4
-l1 +1s increment
-l2 +2s etc
-l15 + 15s
-a partir de l16 +30s
+
+- ~~l1 +1s increment~~ ✅
+- ~~l2 +2s etc~~ ✅
+- ~~l15 + 15s~~ ✅
+- ~~a partir de l16 +30s~~ ✅ *(chess-game-ui-timer.js : en mode bot, incrément = level (1→15), 30 dès le level 16, appliqué par switchTurn (code Fischer existant du mode humain) ; badge discret « +N s » injecté au-dessus des pendules dans la carte timer (desktop + mobile, même carte), absent en mode humain ; version game-config.json 1.9.4 ; vérifié headless : L1 → +1 s, L5 → +5 s, L16 → +30 s, mode human → 0 badge ; deploy prod 2 fichiers 0 échec, JS v1.9.4 servi en prod, home 200 — config 403 attendu, htaccess)*
+- CONTRAINTE respectée : aucun storage touché — l'incrément ne change ni la durée de base (level = minutes, inchangée) ni kchess.botTrainingProgress.v1 / kchess_training_progress
 
 V1.9.5
 Tout refactorer en Rest Api !? est ce utile !?
