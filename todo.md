@@ -122,3 +122,5 @@ a partir de l16 +30s
 V2
 
 Nom de domaine
+maj meta pour recherche google etc, si nom de domaine , ce sera 
+charlychess.com
