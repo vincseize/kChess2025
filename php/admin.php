@@ -469,6 +469,11 @@ function e(string $s): string {
 
         <form id="uploadForm" method="post" onsubmit="return uploadSubmit(this);">
             <h2 id="filesTitle">Fichiers à uploader (<<?= count($allFiles) ?>)</h2>
+            <div class="toolbar" style="margin:8px 0;">
+                <button type="button" id="btnCheckAll">Tout cocher</button>
+                <button type="button" id="btnCheckNone">Tout décocher</button>
+                <span class="hint" style="align-self:center;">Tout est coché par défaut ; après la comparaison, les fichiers identiques au serveur sont décochés et regroupés en bas.</span>
+            </div>
             <?php foreach ($syncEntries as $idx => $entry): ?>
                 <?php if (!is_array($entry)) continue; $files = sync_files($entry, $projectRoot); ?>
                 <fieldset class="sync">
@@ -480,7 +485,7 @@ function e(string $s): string {
                         <?php foreach ($files as $f): ?>
                         <tr data-rel="<?= e($f['rel']) ?>">
                             <td style="width:26px;">
-                                <input type="checkbox" id="f<?= $idx.'_'.md5($f['rel']) ?>" name="files[]"
+                                <input type="checkbox" id="f<?= $idx.'_'.md5($f['rel']) ?>" name="files[]" checked
                                        value="<?= $idx.'|'.e($f['rel']).'|'.e($f['rel_in_entry']) ?>">
                             </td>
                             <td><label for="f<?= $idx.'_'.md5($f['rel']) ?>"><?= e($f['rel']) ?></label></td>
@@ -493,7 +498,7 @@ function e(string $s): string {
                     <?php endif; ?>
                 </fieldset>
             <?php endforeach; ?>
-            <p class="hint">Cases pré-cochées : uniquement les fichiers absents ou différents du serveur. Le bouton « Uploader la sélection » se trouve dans la barre du haut.</p>
+            <p class="hint">Les fichiers identiques au serveur sont décochés automatiquement après la comparaison (ligne repliée en bas de liste). Le bouton « Uploader la sélection » se trouve dans la barre du haut.</p>
         </form>
     <?php endif; ?>
 
@@ -525,6 +530,13 @@ function e(string $s): string {
                         mb.outerHTML = '<span id="maintenanceBadge" class="badge badge-unknown">serveur injoignable</span>';
                     }
                 }
+
+                // Boutons de coche global
+                const btnAll = document.getElementById('btnCheckAll');
+                const btnNone = document.getElementById('btnCheckNone');
+                const allBoxes = () => Array.from(document.querySelectorAll('#uploadForm input[type=checkbox][name="files[]"]'));
+                if (btnAll) btnAll.addEventListener('click', () => allBoxes().forEach(cb => { cb.checked = true; }));
+                if (btnNone) btnNone.addEventListener('click', () => allBoxes().forEach(cb => { cb.checked = false; }));
 
                 // Pré-cochage + onglet unique replié pour les identiques
                 let sameCount = 0, diffCount = 0;
