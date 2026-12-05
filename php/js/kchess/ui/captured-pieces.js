@@ -36,16 +36,26 @@
             return sum(this.captured.white) - sum(this.captured.black);
         }
 
+        // V1.9.5 : une pile par type de pièce — icônes superposées (3 max) + chiffre si plusieurs
+        stackHtml(type, count, colorLetter) {
+            const src = `${PIECE_PATH}${colorLetter}${LETTER[type] || ''}.png`;
+            const shown = Math.min(count, 3);
+            const imgs = Array.from({ length: shown }, () =>
+                `<img src="${src}" alt="" class="captured-piece-img" draggable="false">`).join('');
+            const num = count > 1 ? `<span class="captured-count">${count}</span>` : '';
+            return `<span class="captured-stack${count > 1 ? ' is-multi' : ''}" data-type="${type}" data-count="${count}">${imgs}${num}</span>`;
+        }
+
         render() {
-            const panel = document.getElementById('capturedPiecesPanel');
-            if (!panel) return;
+            if (!document.getElementById('capturedPiecesPanel') && !document.getElementById('capturedByWhite')) return;
             ['white', 'black'].forEach(side => {
-                const list = this.captured[side].slice().sort((a, b) => (ORDER[a] ?? 9) - (ORDER[b] ?? 9));
                 const colorLetter = side === 'white' ? 'b' : 'w'; // pièces prises = couleur adverse
-                const html = list.map(t =>
-                    `<img src="${PIECE_PATH}${colorLetter}${LETTER[t] || ''}.png"` +
-                    ` alt="" class="captured-piece-img" draggable="false">`
-                ).join('');
+                const counts = {};
+                this.captured[side].forEach(t => { counts[t] = (counts[t] || 0) + 1; });
+                const html = Object.keys(counts)
+                    .sort((a, b) => (ORDER[a] ?? 9) - (ORDER[b] ?? 9))
+                    .map(t => this.stackHtml(t, counts[t], colorLetter))
+                    .join('');
                 const host = document.getElementById(side === 'white' ? 'capturedByWhite' : 'capturedByBlack');
                 if (host && this.rendered[side] !== html) {
                     host.innerHTML = html;

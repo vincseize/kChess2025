@@ -11,9 +11,21 @@ $botsClock = $config['bots_clock'] ?? [];
 $isLocalhost = kchess_is_local();           // ★ V1.7.6
 ?>
 
+<style>
+/* ★ V1.9.5 : desktop / tablette — colonnes plus basses (vers le footer) + échiquier centré avec le même espace en haut et en bas */
+@media (min-width: 768px) {
+    main.game-page { flex: 1 0 auto; display: flex; flex-direction: column; padding-top: .5rem !important; padding-bottom: .75rem !important; }
+    .game-page .chess-container { padding: 40px 4px !important; }
+    .game-page .chess-container .chess-player-labels { position: absolute !important; top: 6px; left: 0; right: 0; }
+}
+@media (min-width: 992px) {
+    main.game-page > .row { flex: 1 1 auto; }
+}
+</style>
+
 <main class="container-fluid py-3 game-page">
     <div class="row g-3">
-        <div class="col-xxl-2 col-xl-3 col-lg-3 col-md-4 col-12">
+        <div class="col-xxl-2 col-xl-3 col-lg-3 col-md-3 col-12">
             <div class="menu-container h-100">
                 <div class="card h-100 shadow-sm">
                     <div class="card-body p-2">
@@ -80,7 +92,7 @@ $isLocalhost = kchess_is_local();           // ★ V1.7.6
             </div>
         </div>
 
-        <div class="col-xxl-8 col-xl-6 col-lg-6 col-md-8 col-12">
+        <div class="col-xxl-8 col-xl-6 col-lg-6 col-md-9 col-12">
             <div class="chess-container bg-light rounded-3 p-2 h-100 position-relative">
                 <div class="chess-player-labels" aria-label="<?php echo htmlspecialchars($translations['players'] ?? 'Players'); ?>">
                     <span id="topPlayerLabel" class="badge player-label">--</span>
@@ -170,9 +182,9 @@ $isLocalhost = kchess_is_local();           // ★ V1.7.6
     </div>
 </main>
 
-<footer class="bg-dark py-3 mt-auto">
+<footer class="bg-dark py-2 mt-auto">
     <div class="container text-center text-white-50">
-        <small><?php echo htmlspecialchars($config['app_name'] ?? 'CharlyChess'); ?> v<?php echo htmlspecialchars($config['version'] ?? ''); ?> | 2025 - <?php echo date('Y'); ?></small>
+        <small><?php echo htmlspecialchars($config['app_name'] ?? 'CharlyChess'); ?> v<?php echo htmlspecialchars($config['version'] ?? ''); ?> | &copy; LRDS - 2025 - <?php echo date('Y'); ?></small>
     </div>
 </footer>
 

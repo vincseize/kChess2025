@@ -172,6 +172,8 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
                     $btnClass = "btn-level-" . $levelNum;
                     $levelNumInt = (int)$levelNum;
                     $botElo = $config['bots_elo'][$levelNumInt] ?? null;
+                    // ★ V1.9.5 : incrément Fischer par level (même règle que chess-game-ui-timer.js : L1..L15 = +level s, L16+ = +30 s)
+                    $botInc = $levelNumInt > 0 ? ($levelNumInt >= 16 ? 30 : $levelNumInt) : null;
 
                     $prevLevel = 0;
                     $idx = array_search($levelNumInt, $levelList);
@@ -191,7 +193,7 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
                                 <?php endif; ?>
                                 aria-pressed="false"
                                 aria-expanded="false">
-                            <?php if ($botElo !== null || $searchDepth !== null): ?>
+                            <?php if ($botElo !== null || $searchDepth !== null || $botInc !== null): ?>
                             <span class="bot-meta-badges">
                                 <?php if ($botElo !== null): ?>
                                 <span class="bot-elo"
@@ -204,6 +206,13 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
                                       title="<?php echo htmlspecialchars(str_replace('{n}', (string)$searchDepth, $translations['search_depth_hint'] ?? 'Profondeur de recherche du bot : {n}')); ?>"
                                       aria-label="<?php echo htmlspecialchars(str_replace('{n}', (string)$searchDepth, $translations['search_depth_hint'] ?? 'Profondeur de recherche du bot : {n}')); ?>">
                                     <?php echo htmlspecialchars($translations['search_depth'] ?? 'Profondeur'); ?> <?php echo htmlspecialchars((string)$searchDepth); ?>
+                                </span>
+                                <?php endif; ?>
+                                <?php if ($botInc !== null): ?>
+                                <span class="bot-search-depth bot-increment"
+                                      title="<?php echo htmlspecialchars(str_replace('{n}', (string)$botInc, $translations['increment_hint'] ?? 'Incrément par coup : +{n} s')); ?>"
+                                      aria-label="<?php echo htmlspecialchars(str_replace('{n}', (string)$botInc, $translations['increment_hint'] ?? 'Incrément par coup : +{n} s')); ?>">
+                                    +<?php echo (int)$botInc; ?> s
                                 </span>
                                 <?php endif; ?>
                             </span>

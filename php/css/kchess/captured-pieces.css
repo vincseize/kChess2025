@@ -3,6 +3,7 @@
  */
 
 .captured-pieces-panel {
+    --cap-size: 30px;   /* taille des icônes desktop */
     margin-top: 12px;
     padding-top: 10px;
     border-top: 1px solid var(--site-border, rgba(0, 0, 0, 0.125));
@@ -10,13 +11,14 @@
 
 .captured-pieces-panel h4 {
     color: var(--site-text, inherit);
+    margin-bottom: 1.1rem !important;   /* V1.9.5 : plus d'air sous « Pièces prises » */
 }
 
 .captured-row {
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 12px;
 }
 
 .captured-row:last-child {
@@ -45,13 +47,13 @@
     display: flex;
     flex-wrap: wrap;
     gap: 1px;
-    min-height: 18px;
+    min-height: 30px;
     align-items: center;
 }
 
 .captured-piece-img {
-    width: 18px;
-    height: 18px;
+    width: var(--cap-size, 30px);
+    height: var(--cap-size, 30px);
     object-fit: contain;
     filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
     margin: -2px;
@@ -60,8 +62,8 @@
 /* Tablette paysage : reste compact sous les boutons du menu */
 @media (max-width: 1199.98px) {
     .captured-piece-img {
-        width: 16px;
-        height: 16px;
+        width: var(--cap-size, 28px);
+        height: var(--cap-size, 28px);
     }
 
     .captured-row-label {
@@ -131,4 +133,44 @@
 .captured-strip .captured-adv {
     flex: 0 0 auto;
     font-size: 0.68rem;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   V1.9.5 : pièces prises groupées par type — icônes superposées
+   (3 max) + chiffre quand il y en a plusieurs (ex. 2 pions → ♟♟ 2)
+   ───────────────────────────────────────────────────────────── */
+.captured-list {
+    gap: 6px;
+}
+
+.captured-stack {
+    display: inline-flex;
+    align-items: center;
+}
+
+.captured-stack .captured-piece-img {
+    margin: 0;
+    flex: 0 0 auto;
+}
+
+.captured-stack .captured-piece-img + .captured-piece-img {
+    margin-left: calc(var(--cap-size, 30px) * -0.5);
+}
+
+.captured-count {
+    margin-left: 4px;
+    min-width: 18px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: var(--bs-success, #198754);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+}
+
+/* Tablette portrait : colonne plus étroite, icônes un peu plus petites mais lisibles */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .captured-pieces-panel { --cap-size: 28px; }
 }

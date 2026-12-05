@@ -153,7 +153,7 @@ $translations = $config['lang'][$lang];
                 <?php echo htmlspecialchars($config['app_name'] ?? 'CharlyChess'); ?> v<?php echo htmlspecialchars($config['version'] ?? ''); ?>
             </div>
             <div class="col-md-6 text-md-end text-white-50 small">
-                <?php echo $translations['footer_copyright']; ?><?php echo date('Y'); ?>
+                &copy; LRDS - 2025 - <?php echo date('Y'); ?>
             </div>
         </div>
     </div>
