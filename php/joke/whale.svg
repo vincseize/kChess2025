@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 170" role="img" aria-label="Baleine bleue">
+  <g class="jw-tail" style="transform-origin:58px 98px">
+    <path d="M60,91 C42,84 30,68 10,52 C26,72 28,86 42,96 C28,108 26,122 10,144 C28,128 42,112 60,105 Z" fill="#2b6288"/>
+  </g>
+  <path d="M400,96 C380,60 300,40 230,50 C160,58 100,80 58,91 L58,105 C110,120 170,144 250,144 C330,144 392,122 400,106 Z" fill="#3d7ea6"/>
+  <path d="M400,106 C392,122 330,144 250,144 C170,144 110,120 58,105 L58,100 C120,110 190,120 260,116 C330,112 385,106 400,101 Z" fill="#bcd9e8"/>
+  <g stroke="#8fb7cf" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9">
+    <path d="M300,122 C330,124 360,118 388,108"/>
+    <path d="M280,128 C318,131 356,124 384,113"/>
+    <path d="M262,133 C306,136 348,129 378,118"/>
+  </g>
+  <g fill="#fff" opacity=".18">
+    <circle cx="150" cy="78" r="6"/><circle cx="190" cy="66" r="4"/><circle cx="120" cy="88" r="3"/><circle cx="230" cy="62" r="5"/>
+  </g>
+  <path d="M168,62 C176,46 190,48 196,54 C188,56 182,62 180,70 Z" fill="#2b6288"/>
+  <path d="M296,118 C284,142 262,160 238,164 C260,150 272,134 280,114 Z" fill="#2b6288"/>
+  <path d="M399,100 C370,108 338,110 308,107" stroke="#1f4a68" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="366" cy="98" r="5" fill="#fff"/><circle cx="367" cy="98" r="3" fill="#10222e"/><circle cx="368" cy="97" r="1" fill="#fff"/>
+</svg>

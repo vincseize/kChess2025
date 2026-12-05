@@ -1,0 +1,23 @@
+/* joke/joke.css — baleine bleue qui traverse l'échiquier. Renommer le dossier joke/ pour la désactiver. */
+.jw-stage {
+    position: fixed;
+    z-index: 5;
+    overflow: hidden;
+    pointer-events: none;      /* on peut continuer à jouer à travers la baleine */
+}
+.jw-whale {
+    position: absolute;
+    left: 0; top: 0;
+    will-change: transform;
+}
+.jw-whale svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 6px rgba(0,0,0,.25)); }
+.jw-whale .jw-tail { animation: jw-flap .9s ease-in-out infinite alternate; }
+@keyframes jw-flap { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+.jw-bubble {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid rgba(40,110,160,.65);
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.7), rgba(160,210,240,.25));
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { .jw-stage { display: none; } }

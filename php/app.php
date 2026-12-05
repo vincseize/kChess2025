@@ -123,6 +123,12 @@ if (isset($_GET['new'])) {
         <script src="js/kchess/ui/captured-pieces.js?v=<?php echo $version; ?>"></script>
         <script src="js/kchess/ui/chess-events.js?v=<?php echo $version; ?>"></script>
 
+        <?php // ★ V1.9.5 : blague — le dossier php/joke/ existe → baleine bleue. Le renommer (ex. _joke) la désactive. ?>
+        <?php if (kchess_is_local() && is_dir(__DIR__ . '/joke') && is_file(__DIR__ . '/joke/joke.js')): // localhost uniquement : jamais en prod ni dans l'APK ?>
+        <link rel="stylesheet" href="joke/joke.css?v=<?php echo $version; ?>">
+        <script src="joke/joke.js?v=<?php echo $version; ?>"></script>
+        <?php endif; ?>
+
         <script src="js/kchess/bots/BotCore.js?v=<?php echo $version; ?>"></script>
         <script src="js/kchess/core/bot-manager.js?v=<?php echo $version; ?>"></script>
 
