@@ -104,7 +104,7 @@
     "pf_club_hint": "Type a club name (or leave empty for all clubs), then press Enter.",
     "pf_club_none": "No club found.",
     "pf_club_pick": "Several clubs found, pick one:",
-    "pf_club_empty": "No player in this club yet (config\/clubs.json).",
+    "pf_club_empty": "No player in this club yet (config/clubs.json).",
     "pf_club_players": "players",
     "pf_add_game": "Add a game",
     "pf_add_saved": "Game added.",
@@ -119,7 +119,7 @@
     "pf_add_year": "Year",
     "pf_add_result": "Result",
     "pf_add_save": "Save",
-    "pf_add_local_note": "Only visible on localhost. The game is saved in config\/parties.json.",
+    "pf_add_local_note": "Only visible on localhost. The game is saved in config/parties.json.",
     "fide_loading": "Searching…",
     "fide_not_found": "No player found.",
     "fide_error": "FIDE service unavailable. Please try again later.",
@@ -214,6 +214,7 @@
     "bot_strategy_random": "Random strategy",
     "debug_mode": "Debug mode",
     "silent_mode": "Silent mode",
+    "sound": "Sound",
     "config_loaded": "Config loaded",
     "config_error": "Config error",
     "plays": "Plays",
@@ -248,7 +249,7 @@
         },
         "bot_4": {
             "title": "Level 4: Little Strategist (Aggressive)",
-            "description": "Aggressive bot focusing on king-side\/queen-side attacks.",
+            "description": "Aggressive bot focusing on king-side/queen-side attacks.",
             "clock": "00:05:00",
             "increment": "00:00:03"
         },
@@ -282,5 +283,84 @@
     "online_play_on": "Play on",
     "online_platform_label": "Platform",
     "online_infinite": "No clock (unlimited)",
-    "online_note": "Chess.com: pick the time control on the site (it remembers your last setting). Lichess: the chosen time control is prefilled."
+    "online_note": "Chess.com: pick the time control on the site (it remembers your last setting). Lichess: the chosen time control is prefilled.",
+    "infos_page": {
+        "title": "About CharlyChess",
+        "kicker": "La Dame de Bellefontaine · App Chess Club training",
+        "intro": "CharlyChess is a chess learning and training app built for the club’s students: start from scratch, play against stronger and stronger bots, and move up level after level.",
+        "home": "Back to home",
+        "profile": "My profile",
+        "lang": "Language",
+        "by": "Made for the students of the club La Dame de Bellefontaine (Martinique).",
+        "sections": [
+            {
+                "icon": "bi-bullseye",
+                "title": "What is it for?",
+                "items": [
+                    "Practise alone, whenever you like, with no sign-up or account.",
+                    "Learn by playing: each level is a slightly stronger opponent than the one before.",
+                    "Track your progress and aim for a goal: beat level 16, which targets a strength of about 1200 Elo or more."
+                ]
+            },
+            {
+                "icon": "bi-ladder",
+                "title": "The 16 levels",
+                "items": [
+                    "Levels 1 to 8: simple bots that think one move ahead (depth 1), from ~250 to ~1400 Elo (estimates).",
+                    "Higher levels: bots that calculate deeper (depth 2 or more). Level 16 is the final challenge.",
+                    "The level number is also the game length in minutes (level 5 = 5 minutes), with an increment per move: +1 s at level 1, +5 s at level 5… and +30 s from level 16."
+                ]
+            },
+            {
+                "icon": "bi-trophy",
+                "title": "Unlocking the next level",
+                "items": [
+                    "Win once as White, once as Black and once with “Random”: the three icons light up and the next level unlocks.",
+                    "Your progress is saved on your device. The red R button resets a level."
+                ]
+            },
+            {
+                "icon": "bi-controller",
+                "title": "Game modes",
+                "items": [
+                    "Against a bot (levels 1 to 16).",
+                    "Human vs human on the same screen, and Chess960 (random starting position).",
+                    "Play online: opens Chess.com or Lichess with the time control you choose.",
+                    "A standalone clock for games on a real board."
+                ]
+            },
+            {
+                "icon": "bi-tools",
+                "title": "During the game",
+                "items": [
+                    "Captured pieces are grouped by type, with the material advantage.",
+                    "Copy the move list as PGN or FEN to analyse it elsewhere.",
+                    "You can flip the board, mute the sound and replay with the same colour."
+                ]
+            },
+            {
+                "icon": "bi-person-circle",
+                "title": "Profile and club",
+                "items": [
+                    "Look up a player by name or FIDE ID, find a club’s players and follow your completed levels.",
+                    "On the club computer you can also import your tournament games (FFE)."
+                ]
+            },
+            {
+                "icon": "bi-shield-check",
+                "title": "Your data",
+                "items": [
+                    "No account: progress and preferences stay in your browser. Clearing the browser data erases them."
+                ]
+            },
+            {
+                "icon": "bi-phone",
+                "title": "Install the app",
+                "items": [
+                    "On a phone or tablet, use “Add to home screen” (PWA). An Android app is also available.",
+                    "Available in French, English, Spanish, German, Italian and Dutch."
+                ]
+            }
+        ]
+    }
 }

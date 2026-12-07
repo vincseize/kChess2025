@@ -104,7 +104,7 @@
     "pf_club_hint": "Tapez le nom d'un club (ou laissez vide pour tous les clubs), puis Entrée.",
     "pf_club_none": "Aucun club trouvé.",
     "pf_club_pick": "Plusieurs clubs trouvés, choisissez :",
-    "pf_club_empty": "Aucun joueur dans ce club pour le moment (config\/clubs.json).",
+    "pf_club_empty": "Aucun joueur dans ce club pour le moment (config/clubs.json).",
     "pf_club_players": "joueurs",
     "pf_add_game": "Ajouter une partie",
     "pf_add_saved": "Partie ajoutée.",
@@ -119,7 +119,7 @@
     "pf_add_year": "Année",
     "pf_add_result": "Résultat",
     "pf_add_save": "Enregistrer",
-    "pf_add_local_note": "Visible uniquement en localhost. La partie est enregistrée dans config\/parties.json.",
+    "pf_add_local_note": "Visible uniquement en localhost. La partie est enregistrée dans config/parties.json.",
     "fide_loading": "Recherche en cours…",
     "fide_not_found": "Aucun joueur trouvé.",
     "fide_error": "Service FIDE indisponible. Réessayez plus tard.",
@@ -214,6 +214,7 @@
     "bot_strategy_random": "Stratégie aléatoire",
     "debug_mode": "Mode debug",
     "silent_mode": "Mode silencieux",
+    "sound": "Son",
     "config_loaded": "Configuration chargée",
     "config_error": "Erreur configuration",
     "plays": "Joue les",
@@ -248,7 +249,7 @@
         },
         "bot_4": {
             "title": "Niveau 4 : Petit Stratège (Agressif)",
-            "description": "Bot agressif privilégiant l'attaque sur le petit\/grand roque.",
+            "description": "Bot agressif privilégiant l'attaque sur le petit/grand roque.",
             "clock": "00:05:00",
             "increment": "00:00:03"
         },
@@ -282,5 +283,84 @@
     "online_play_on": "Jouer sur",
     "online_platform_label": "Plateforme",
     "online_infinite": "Pas de pendule (infini)",
-    "online_note": "Chess.com : la cadence se choisit sur le site (il retient votre dernier réglage). Lichess : la cadence choisie est préremplie."
+    "online_note": "Chess.com : la cadence se choisit sur le site (il retient votre dernier réglage). Lichess : la cadence choisie est préremplie.",
+    "infos_page": {
+        "title": "À propos de CharlyChess",
+        "kicker": "La Dame de Bellefontaine · App Chess Club training",
+        "intro": "CharlyChess est une application d’apprentissage et d’entraînement aux échecs, pensée pour les élèves du club : on part de zéro, on joue contre des robots de plus en plus forts et on progresse niveau après niveau.",
+        "home": "Retour à l’accueil",
+        "profile": "Mon profil",
+        "lang": "Langue",
+        "by": "Conçu pour les élèves du club La Dame de Bellefontaine (Martinique).",
+        "sections": [
+            {
+                "icon": "bi-bullseye",
+                "title": "À quoi ça sert ?",
+                "items": [
+                    "S’entraîner seul, quand on veut, sans inscription ni compte.",
+                    "Apprendre en jouant : chaque niveau est un adversaire un peu plus fort que le précédent.",
+                    "Suivre sa progression et se fixer un objectif : battre le niveau 16, qui vise un niveau d’environ 1200 Elo minimum."
+                ]
+            },
+            {
+                "icon": "bi-ladder",
+                "title": "Les 16 niveaux",
+                "items": [
+                    "Niveaux 1 à 8 : robots simples qui réfléchissent un coup à l’avance (profondeur 1), de ~250 à ~1400 Elo (estimations).",
+                    "Niveaux supérieurs : robots qui calculent plus loin (profondeur 2 ou plus). Le niveau 16 est le défi final.",
+                    "Le numéro du niveau est aussi la durée de la partie en minutes (niveau 5 = 5 minutes), avec un incrément par coup : +1 s au niveau 1, +5 s au niveau 5… et +30 s dès le niveau 16."
+                ]
+            },
+            {
+                "icon": "bi-trophy",
+                "title": "Débloquer le niveau suivant",
+                "items": [
+                    "Gagnez une fois avec les Blancs, une fois avec les Noirs et une fois en choisissant « Aléatoire » : les trois icônes s’allument et le niveau suivant se débloque.",
+                    "Votre progression est enregistrée sur votre appareil. Le bouton rouge R remet un niveau à zéro."
+                ]
+            },
+            {
+                "icon": "bi-controller",
+                "title": "Les modes de jeu",
+                "items": [
+                    "Contre un robot (niveaux 1 à 16).",
+                    "Humain contre humain sur le même écran, et Chess960 (position de départ aléatoire).",
+                    "Jouer en ligne : ouvre Chess.com ou Lichess avec la cadence de votre choix.",
+                    "Pendule autonome pour vos parties sur un vrai échiquier."
+                ]
+            },
+            {
+                "icon": "bi-tools",
+                "title": "Pendant la partie",
+                "items": [
+                    "Les pièces prises sont regroupées par type, avec l’avantage de matériel.",
+                    "L’historique des coups se copie en PGN ou en FEN pour l’analyser ailleurs.",
+                    "Vous pouvez tourner l’échiquier, couper le son et rejouer avec la même couleur."
+                ]
+            },
+            {
+                "icon": "bi-person-circle",
+                "title": "Profil et club",
+                "items": [
+                    "Cherchez un joueur par nom ou code FIDE, retrouvez les joueurs d’un club et suivez vos niveaux terminés.",
+                    "Sur l’ordinateur du club, on peut aussi importer ses parties de tournoi (FFE)."
+                ]
+            },
+            {
+                "icon": "bi-shield-check",
+                "title": "Vos données",
+                "items": [
+                    "Pas de compte : la progression et les préférences restent dans votre navigateur. Vider les données du navigateur les efface."
+                ]
+            },
+            {
+                "icon": "bi-phone",
+                "title": "Installer l’application",
+                "items": [
+                    "Sur téléphone ou tablette, utilisez « Ajouter à l’écran d’accueil » (PWA). Une application Android est aussi disponible.",
+                    "Disponible en français, anglais, espagnol, allemand, italien et néerlandais."
+                ]
+            }
+        ]
+    }
 }

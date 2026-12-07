@@ -104,7 +104,7 @@
     "pf_club_hint": "Vereinsnamen eingeben (leer = alle Vereine), dann Enter.",
     "pf_club_none": "Kein Verein gefunden.",
     "pf_club_pick": "Mehrere Vereine gefunden, bitte wählen:",
-    "pf_club_empty": "Noch keine Spieler in diesem Verein (config\/clubs.json).",
+    "pf_club_empty": "Noch keine Spieler in diesem Verein (config/clubs.json).",
     "pf_club_players": "Spieler",
     "pf_add_game": "Partie hinzufügen",
     "pf_add_saved": "Partie hinzugefügt.",
@@ -119,7 +119,7 @@
     "pf_add_year": "Jahr",
     "pf_add_result": "Ergebnis",
     "pf_add_save": "Speichern",
-    "pf_add_local_note": "Nur auf localhost sichtbar. Die Partie wird in config\/parties.json gespeichert.",
+    "pf_add_local_note": "Nur auf localhost sichtbar. Die Partie wird in config/parties.json gespeichert.",
     "fide_loading": "Suche läuft…",
     "fide_not_found": "Kein Spieler gefunden.",
     "fide_error": "FIDE-Dienst nicht verfügbar. Bitte später erneut versuchen.",
@@ -214,6 +214,7 @@
     "bot_strategy_random": "Zufallsstrategie",
     "debug_mode": "Debug-Modus",
     "silent_mode": "Stiller Modus",
+    "sound": "Ton",
     "config_loaded": "Konfiguration geladen",
     "config_error": "Konfigurationsfehler",
     "plays": "spielt",
@@ -282,5 +283,84 @@
     "online_play_on": "Spielen auf",
     "online_platform_label": "Plattform",
     "online_infinite": "Ohne Uhr (unendlich)",
-    "online_note": "Chess.com: Die Bedenkzeit wird auf der Seite gewählt (letzte Einstellung wird gemerkt). Lichess: Die gewählte Bedenkzeit wird vorausgefüllt."
+    "online_note": "Chess.com: Die Bedenkzeit wird auf der Seite gewählt (letzte Einstellung wird gemerkt). Lichess: Die gewählte Bedenkzeit wird vorausgefüllt.",
+    "infos_page": {
+        "title": "Über CharlyChess",
+        "kicker": "La Dame de Bellefontaine · App Chess Club training",
+        "intro": "CharlyChess ist eine Lern- und Trainings-App für Schach, entwickelt für die Schülerinnen und Schüler des Clubs: Man beginnt bei null, spielt gegen immer stärkere Roboter und steigt Stufe für Stufe auf.",
+        "home": "Zurück zur Startseite",
+        "profile": "Mein Profil",
+        "lang": "Sprache",
+        "by": "Entwickelt für die Schülerinnen und Schüler des Clubs La Dame de Bellefontaine (Martinique).",
+        "sections": [
+            {
+                "icon": "bi-bullseye",
+                "title": "Wozu dient sie?",
+                "items": [
+                    "Allein trainieren, wann man möchte, ohne Anmeldung und ohne Konto.",
+                    "Spielend lernen: Jede Stufe ist ein etwas stärkerer Gegner als die vorherige.",
+                    "Den Fortschritt verfolgen und ein Ziel setzen: Stufe 16 besiegen, die mindestens etwa 1200 Elo anstrebt."
+                ]
+            },
+            {
+                "icon": "bi-ladder",
+                "title": "Die 16 Stufen",
+                "items": [
+                    "Stufen 1 bis 8: einfache Roboter, die einen Zug vorausdenken (Tiefe 1), von ~250 bis ~1400 Elo (Schätzwerte).",
+                    "Höhere Stufen: Roboter, die weiter rechnen (Tiefe 2 oder mehr). Stufe 16 ist die letzte Herausforderung.",
+                    "Die Stufennummer ist zugleich die Partiedauer in Minuten (Stufe 5 = 5 Minuten), mit Inkrement pro Zug: +1 s bei Stufe 1, +5 s bei Stufe 5 … und +30 s ab Stufe 16."
+                ]
+            },
+            {
+                "icon": "bi-trophy",
+                "title": "Die nächste Stufe freischalten",
+                "items": [
+                    "Gewinne einmal mit Weiß, einmal mit Schwarz und einmal mit „Zufall“: Die drei Symbole leuchten auf und die nächste Stufe wird freigeschaltet.",
+                    "Dein Fortschritt wird auf deinem Gerät gespeichert. Die rote Taste R setzt eine Stufe zurück."
+                ]
+            },
+            {
+                "icon": "bi-controller",
+                "title": "Spielmodi",
+                "items": [
+                    "Gegen einen Roboter (Stufen 1 bis 16).",
+                    "Mensch gegen Mensch auf demselben Bildschirm und Chess960 (zufällige Grundstellung).",
+                    "Online spielen: öffnet Chess.com oder Lichess mit der gewählten Bedenkzeit.",
+                    "Eine eigenständige Schachuhr für Partien am echten Brett."
+                ]
+            },
+            {
+                "icon": "bi-tools",
+                "title": "Während der Partie",
+                "items": [
+                    "Geschlagene Figuren werden nach Art gruppiert, mit dem Materialvorteil.",
+                    "Die Züge lassen sich als PGN oder FEN kopieren, um sie anderswo zu analysieren.",
+                    "Du kannst das Brett drehen, den Ton ausschalten und mit derselben Farbe neu spielen."
+                ]
+            },
+            {
+                "icon": "bi-person-circle",
+                "title": "Profil und Verein",
+                "items": [
+                    "Spieler nach Name oder FIDE-ID suchen, die Spieler eines Vereins finden und die abgeschlossenen Stufen verfolgen.",
+                    "Auf dem Vereinsrechner lassen sich auch die eigenen Turnierpartien importieren (FFE)."
+                ]
+            },
+            {
+                "icon": "bi-shield-check",
+                "title": "Deine Daten",
+                "items": [
+                    "Kein Konto: Fortschritt und Einstellungen bleiben in deinem Browser. Das Löschen der Browserdaten entfernt sie."
+                ]
+            },
+            {
+                "icon": "bi-phone",
+                "title": "App installieren",
+                "items": [
+                    "Auf Smartphone oder Tablet „Zum Startbildschirm hinzufügen“ (PWA) nutzen. Es gibt auch eine Android-App.",
+                    "Verfügbar auf Französisch, Englisch, Spanisch, Deutsch, Italienisch und Niederländisch."
+                ]
+            }
+        ]
+    }
 }

@@ -8,6 +8,7 @@ $isMobile = isMobile();
 $targetPage = 'app.php';
 
 require_once __DIR__ . '/config-loader.php';
+require_once __DIR__ . '/lang-flags.php';
 if (function_exists('kchess_maintenance_gate')) { kchess_maintenance_gate(); }
 $config = loadGameConfig();
 $currentLang = $config['current_lang'] ?? 'fr';
@@ -27,6 +28,8 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
 <link rel="stylesheet" href="css/kchess/newGame.css?v=<?php echo htmlspecialchars((string)$assetVersion); ?>">
 <link rel="stylesheet" href="css/kchess/variables.css?v=<?php echo htmlspecialchars((string)$assetVersion); ?>">
 <style>
+    <?php echo kchess_flag_css(); ?>
+
     :root { <?php echo getThemeCssVariables($config); ?> }
 </style>
 
@@ -62,7 +65,7 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
                     aria-expanded="false"
                     aria-controls="langDropdown"
                     title="<?php echo htmlspecialchars($langNames[$currentLang] ?? 'Langue'); ?>">
-                <span class="lang-flag"><?php echo $langFlags[$currentLang] ?? '🌐'; ?></span>
+                <span class="lang-flag"><?php echo kchess_flag_html($currentLang, $config['lang_meta'][$currentLang] ?? []); ?></span>
                 <i class="bi bi-chevron-down" aria-hidden="true"></i>
             </button>
 
@@ -83,7 +86,7 @@ foreach ($config['lang_meta'] ?? [] as $code => $meta) {
                            data-lang="<?php echo htmlspecialchars($langCode); ?>"
                            title="<?php echo htmlspecialchars($langNames[$langCode] ?? strtoupper($langCode)); ?>"
                            aria-label="<?php echo htmlspecialchars($langNames[$langCode] ?? strtoupper($langCode)); ?>">
-                            <span class="lang-flag"><?php echo $langFlags[$langCode] ?? ''; ?></span>
+                            <span class="lang-flag"><?php echo kchess_flag_html($langCode, $config['lang_meta'][$langCode] ?? []); ?></span>
                         </a>
                     </li>
                 <?php endforeach; ?>

@@ -170,13 +170,20 @@ V1.9.5 ✅
 
 V1.9.6 ✅
 
-- ~~page Infos finalisée, traduite fr / en / es / de~~ ✅ *(infos.php autonome : à quoi sert l'appli, les 16 niveaux, déblocage, modes, outils de partie, profil/club, données locales, installation ; textes dans le fichier, pas dans lang/*.json ; noindex conservé)*
+- ~~page Infos finalisée, traduite fr / en / es / de~~ ✅ *(infos.php autonome : à quoi sert l'appli, les 16 niveaux, déblocage, modes, outils de partie, profil/club, données locales, installation ; noindex conservé ; V1.9.7 : textes déplacés dans lang/*.json, clé `infos_page`)*
 - règle APK : l'APK charge la prod (WebView) → rien à recompiler pour les évolutions du site ; ne JAMAIS déployer php/joke/ (hors liste sync de ftp-config.json)
+
+V1.9.7 ✅ (langues)
+
+- ~~italien + néerlandais~~ ✅ *(lang/it.json, lang/nl.json ; clés identiques aux 4 autres langues ; game-config.json : available_langs + lang_meta it/nl)*
+- ~~icônes drapeaux (les emoji s'affichent « FR/EN » sous Windows)~~ ✅ *(php/img/flags/{fr,gb,es,de,it,nl}.svg + php/lang-flags.php : kchess_flag_html() ; sélecteur newGame.php, profile.php et nav infos.php ; EN = gb.svg)*
+- ~~textes de la page Infos dans lang/*.json (clé infos_page) ; clé `sound` ajoutée dans les 6 langues~~ ✅
 
 RESTE À FAIRE
 
 Déploiement / vérifs
 - deploy prod V1.9.6 via le panel admin (app.php, newGame.php, content.php, content_mobile.php, infos.php, config/game-config.json, captured-pieces.js/.css) puis vérifier prod + APK ; exclure php/joke/ du panel (liste des exclusions : comme cache/ et _SANDBOX/)
+- nouvelle langue 100 % automatique : faire lire lang/*.json par config-loader.php (aujourd'hui : available_langs de game-config.json + lang/xx.json + img/flags/xx.svg) ; relecture IT/NL par un locuteur natif
 - manifest.json : champ version à aligner (cosmétique)
 - vérifier sur tablette réelle (portrait + paysage) : colonnes, échiquier, pièces prises, noms des joueurs en haut de l'échiquier (si mal placés : regarder chess-board-base.css / layout.css)
 - profil : installer profile-games.js, tester l'import du tournoi 74138 ; lancer cleanup.php (supprime ffe_raw, fide_raw, fix_ffe_cert, fide_games, get_opponents.py, cacert.pem.bak) ; retirer l'appel mort à fide_games.php dans profile-me.js (bindSyncGames, remplacé par profile-games.js)

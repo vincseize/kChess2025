@@ -1,6 +1,6 @@
 Arborescence du dossier : C:\xampp\htdocs\kChess2025
-Généré le : 05/12/2026 18:22
-Version : 1.9.4 | Copy; LRDS 2025-2026
+Généré le : 06/12/2026 15:04
+Version : 1.9.7 | Copy; LRDS 2025-2026
 
 📄 .gitignore (0.4 Ko)
 📄 .htaccess (1.5 Ko)
@@ -36,6 +36,7 @@ Version : 1.9.4 | Copy; LRDS 2025-2026
     📁 mipmap-xxxhdpi
       📄 ic_launcher.png (15.1 Ko)
 📄 arbo.txt (4.1 Ko)
+📄 content_mobile.php (13.6 Ko)
 📁 docs
   📄 ARCHITECTURE_BOTS.md (12.4 Ko)
   📄 AUDIT_BOTS.md (9.4 Ko)
@@ -50,23 +51,25 @@ Version : 1.9.4 | Copy; LRDS 2025-2026
   📄 AGENTS.md (1.9 Ko)
   📄 README.md (1.9 Ko)
 📁 lang
-  📄 de.json (12.0 Ko)
-  📄 en.json (11.2 Ko)
-  📄 es.json (12.2 Ko)
-  📄 fr.json (12.2 Ko)
+  📄 de.json (16.1 Ko)
+  📄 en.json (15.0 Ko)
+  📄 es.json (16.2 Ko)
+  📄 fr.json (16.4 Ko)
+  📄 it.json (16.2 Ko)
+  📄 nl.json (16.0 Ko)
 📁 php
   📁 _SANDBOX
     📄 .htaccess (0.2 Ko)
     📄 arbo.bat (0.3 Ko)
     📄 arbo.php (1.5 Ko)
-    📄 arbo.txt (1.6 Ko)
+    📄 arbo.txt (1.7 Ko)
     📄 gen_icons.py (1.6 Ko)
     📄 gen_icons_chrome.py (3.5 Ko)
   📄 admin.php (33.8 Ko)
-  📄 app.php (8.6 Ko)
+  📄 app.php (9.1 Ko)
   📁 cache
     📄 .htaccess (0.2 Ko)
-    📄 deploy-progress.json (0.1 Ko)
+    📄 deploy-progress.json (0.2 Ko)
     📁 fide
       📄 0e917c7374809c33523a3ba335887c86.json (3.7 Ko)
       📄 9d7268c0754db2b28edfd0885c570cb0.json (0.1 Ko)
@@ -77,10 +80,10 @@ Version : 1.9.4 | Copy; LRDS 2025-2026
     📄 clubs.json (10.4 Ko)
     📄 ftp-config.example.json (0.7 Ko)
     📄 ftp-config.json (0.7 Ko)
-    📄 game-config.json (52.7 Ko)
+    📄 game-config.json (52.9 Ko)
     📄 parties.json (9.6 Ko)
   📄 config-loader.php (10.6 Ko)
-  📄 content.php (14.9 Ko)
+  📄 content.php (15.5 Ko)
   📄 content_mobile.php (13.6 Ko)
   📁 css
     📄 all.min.css (99.8 Ko)
@@ -89,7 +92,7 @@ Version : 1.9.4 | Copy; LRDS 2025-2026
     📄 bootstrap.min.css (227.3 Ko)
     📄 font-awesome.min.css (23.2 Ko)
     📁 kchess
-      📄 captured-pieces.css (2.8 Ko)
+      📄 captured-pieces.css (4.2 Ko)
       📄 chess-board-animations.css (0.6 Ko)
       📄 chess-board-base.css (1.8 Ko)
       📄 chess-board-coordinates.css (2.6 Ko)
@@ -136,6 +139,13 @@ Version : 1.9.4 | Copy; LRDS 2025-2026
         📄 wQ.png (3.7 Ko)
         📄 wR.png (1.1 Ko)
     📄 favicon.png (2.9 Ko)
+    📁 flags
+      📄 de.svg (0.2 Ko)
+      📄 es.svg (0.2 Ko)
+      📄 fr.svg (0.2 Ko)
+      📄 gb.svg (0.6 Ko)
+      📄 it.svg (0.2 Ko)
+      📄 nl.svg (0.2 Ko)
     📄 icon-152x152.png (6.4 Ko)
     📄 icon-180x180.png (10.0 Ko)
     📄 icon-192x192.png (7.9 Ko)
@@ -144,7 +154,11 @@ Version : 1.9.4 | Copy; LRDS 2025-2026
     📄 opera-game-poster.png (28.3 Ko)
     📄 opera-game.gif (515.8 Ko)
   📄 index.php (6.8 Ko)
-  📄 infos.php (7.6 Ko)
+  📄 infos.php (5.5 Ko)
+  📁 joke
+    📄 joke.css (0.9 Ko)
+    📄 joke.js (6.7 Ko)
+    📄 whale.svg (1.4 Ko)
   📁 js
     📄 bootstrap.bundle.min.js (78.8 Ko)
     📄 bootstrap.min.js (35.1 Ko)
@@ -255,7 +269,7 @@ Version : 1.9.4 | Copy; LRDS 2025-2026
         📄 device-logger.js (5.1 Ko)
       📁 ui
         📄 bot-training-progress.js (8.9 Ko)
-        📄 captured-pieces.js (2.9 Ko)
+        📄 captured-pieces.js (3.6 Ko)
         📄 chess-clock.js (18.7 Ko)
         📄 chess-events.js (14.7 Ko)
         📄 chess-game-ui-clipboard.js (10.7 Ko)
@@ -289,10 +303,11 @@ Version : 1.9.4 | Copy; LRDS 2025-2026
     📄 smoothscroll.js (6.4 Ko)
     📄 wow.min.js (4.7 Ko)
     📄 zone_navbar.js (2.0 Ko)
+  📄 lang-flags.php (1.8 Ko)
   📄 layoutMobile.php (3.1 Ko)
   📄 local-only.php (0.6 Ko)
   📄 manifest.json (0.7 Ko)
-  📄 newGame.php (31.6 Ko)
+  📄 newGame.php (32.7 Ko)
   📄 parties_save.php (3.2 Ko)
   📄 profile.php (46.1 Ko)
   📄 project_flow_mapper.php (3.0 Ko)
@@ -304,6 +319,7 @@ Version : 1.9.4 | Copy; LRDS 2025-2026
     📄 splashscreen0.php (3.7 Ko)
     📄 splashscreen1.php (3.6 Ko)
   📄 sw.js (0.2 Ko)
+  📄 todo.md (22.8 Ko)
 📄 project_analyzer.php (5.5 Ko)
 📄 project_report.json (12.3 Ko)
 📁 python
