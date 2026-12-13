@@ -149,8 +149,25 @@ body {
     line-height: 1;
 }
 
+/* Incrément affiché sous la pendule (ex. « +2 s »), masqué si incrément nul */
+.clock-increment {
+    margin-top: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: clamp(0.85rem, 4vmin, 1.3rem);   /* repli sans container queries */
+    font-size: min(9cqw, 11cqh);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    opacity: 0.85;
+}
+
+.clock-increment[hidden] {
+    display: none;
+}
+
 /* Joueur en face : chiffres tête en bas */
-.black-player .clock-time {
+.black-player .clock-time,
+.black-player .clock-increment {
     transform: rotate(180deg);
 }
 
@@ -650,6 +667,11 @@ body {
 
 /* paysage : Noirs à gauche, Blancs à droite */
 @media (orientation: landscape) {
+    /* voile gris allégé avant le départ : l'interface reste lisible en paysage */
+    .clock-page.not-started .clock-veil {
+        opacity: 0.35;
+    }
+
     .clock-page[data-turn="white"] .clock-divider::after {
         top: 50%;
         bottom: auto;

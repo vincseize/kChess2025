@@ -206,3 +206,4 @@ V2.0 — nom de domaine (charlychess.com)
 - redirections 301 vinc.kinneri.com → charlychess.com ; Google Search Console
 - maj manifest / PWA (start_url, scope), URL en dur dans l'APK → recompiler l'APK (bash apk/build.sh) ; TWA/Play Store possible une fois assetlinks.json en place (cf. docs/RD_APK.md)
 - refactor des fichiers racine (php/inc/, php/tools/ + 301) seulement à cette occasion (décision V1.9.6)
+- prévoir au changement de domaine : ^wa (carte de partage WhatsApp og/twitter à re-tester sur charlychess.com), manifest (start_url, scope, version) et APK (URL en dur → recompiler via bash apk/build.sh)

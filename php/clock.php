@@ -63,11 +63,13 @@ $version = htmlspecialchars((string) getVersion(), ENT_QUOTES, 'UTF-8');
             <div class="clock-player black-player" data-player-panel="black">
                 <button type="button" class="clock-face" id="blackClock" data-player="black" disabled aria-label="<?php echo $translate('black'); ?>">
                     <span class="clock-time" id="blackTime">10:00</span>
+                    <span class="clock-increment" id="blackIncrement" hidden></span>
                 </button>
             </div>
             <div class="clock-player white-player" data-player-panel="white">
                 <button type="button" class="clock-face" id="whiteClock" data-player="white" disabled aria-label="<?php echo $translate('white'); ?>">
                     <span class="clock-time" id="whiteTime">10:00</span>
+                    <span class="clock-increment" id="whiteIncrement" hidden></span>
                 </button>
             </div>
         </section>

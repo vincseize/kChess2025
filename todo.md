@@ -159,3 +159,4 @@ V2.0
 Nom de domaine
 maj meta pour recherche google etc, si nom de domaine , ce sera 
 charlychess.com
+- prévoir : ^wa (partage WhatsApp à re-tester), manifest (start_url/scope) et APK (URL en dur → recompiler)

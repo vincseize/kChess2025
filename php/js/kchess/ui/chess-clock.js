@@ -134,6 +134,10 @@
         white: document.getElementById('whiteTime'),
         black: document.getElementById('blackTime')
     };
+    const incrementElements = {
+        white: document.getElementById('whiteIncrement'),
+        black: document.getElementById('blackIncrement')
+    };
 
     function formatTime(totalSeconds) {
         const seconds = Math.max(0, Math.ceil(totalSeconds));
@@ -143,6 +147,8 @@
     function updateDisplay() {
         for (const player of ['white', 'black']) {
             timeElements[player].textContent = formatTime(times[player]);
+            incrementElements[player].hidden = increment <= 0;
+            incrementElements[player].textContent = `+${increment} s`;
             const panel = document.querySelector(`[data-player-panel="${player}"]`);
             const face = document.querySelector(`[data-player="${player}"].clock-face`);
             // couleurs « actif » dès le départ (avant le 1er coup et en pause) : c'est le camp dont c'est le tour

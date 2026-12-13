@@ -1,8 +1,8 @@
 # CharlyChess
 
-CharlyChess V1.8.2 is a responsive, local chess application built with PHP, JavaScript, and CSS.
+CharlyChess V1.9.7 is a responsive, local chess application built with PHP, JavaScript, and CSS.
 It supports human-vs-human games, chess bots, Chess960, and a standalone chess clock.
-The web app is available in French, English, Spanish, and German.
+The web app is available in French, English, Spanish, German, Italian, and Dutch.
 
 ## Run locally with XAMPP
 
@@ -54,11 +54,11 @@ Coordinates `a-h` / `1-8` are rendered inside the edge squares on every support 
 
 ## Languages and documentation
 
-The interface supports French (`fr`), English (`en`), Spanish (`es`), and German (`de`).
+The interface supports French (`fr`), English (`en`), Spanish (`es`), German (`de`), Italian (`it`), and Dutch (`nl`).
 The home-page language selector changes the language and saves it in the PHP session and a cookie.
 The `<html lang>` attribute follows the selected locale.
 
-Translations live in the JSON files of `/lang/` (`fr.json`, `en.json`, `es.json`, `de.json`), loaded by `php/config-loader.php`.
+Translations live in the JSON files of `/lang/` (`fr.json`, `en.json`, `es.json`, `de.json`, `it.json`, `nl.json`), loaded by `php/config-loader.php`.
 Each locale has the same keys, including a nested `clock` group and nested bot titles/descriptions.
 When adding or editing a locale:
 
