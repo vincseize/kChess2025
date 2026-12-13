@@ -134,10 +134,7 @@
         white: document.getElementById('whiteTime'),
         black: document.getElementById('blackTime')
     };
-    const incrementElements = {
-        white: document.getElementById('whiteIncrement'),
-        black: document.getElementById('blackIncrement')
-    };
+    const dividerIncrement = document.getElementById('dividerIncrement');
 
     function formatTime(totalSeconds) {
         const seconds = Math.max(0, Math.ceil(totalSeconds));
@@ -145,10 +142,10 @@
     }
 
     function updateDisplay() {
+        dividerIncrement.hidden = increment <= 0;
+        dividerIncrement.textContent = `+${increment}s`;
         for (const player of ['white', 'black']) {
             timeElements[player].textContent = formatTime(times[player]);
-            incrementElements[player].hidden = increment <= 0;
-            incrementElements[player].textContent = `+${increment} s`;
             const panel = document.querySelector(`[data-player-panel="${player}"]`);
             const face = document.querySelector(`[data-player="${player}"].clock-face`);
             // couleurs « actif » dès le départ (avant le 1er coup et en pause) : c'est le camp dont c'est le tour
@@ -167,6 +164,7 @@
             : 'bi bi-play-fill';
         const page = document.querySelector('.clock-page');
         page.classList.toggle('not-started', !hasStarted);
+        page.classList.toggle('paused', hasStarted && !running);
         if (times[activePlayer] > 0) page.dataset.turn = activePlayer;
         else page.removeAttribute('data-turn');
         dividerTempo.title = `${text.choose_format} (${Math.floor(initialTime / 60)} +${increment})`;
