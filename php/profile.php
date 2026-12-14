@@ -744,6 +744,27 @@ if ($profileStandalone):
                     <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
                     <span><?php echo htmlspecialchars($translations['profile_reset_all'] ?? 'Réinitialiser tous les levels'); ?></span>
                 </button>
+                <!-- Double confirmation dans la page (pas de window.confirm : bloqué en WebView / app iPhone) -->
+                <div class="profile-reset-confirm" id="profileResetConfirm" hidden>
+                    <p class="profile-reset-confirm-msg" data-step="1">
+                        <?php echo htmlspecialchars($translations['profile_reset_confirm1'] ?? 'Réinitialiser TOUS les levels ?'); ?>
+                    </p>
+                    <p class="profile-reset-confirm-msg" data-step="2" hidden>
+                        <?php echo htmlspecialchars($translations['profile_reset_confirm2'] ?? 'Vraiment sûr ? Toute votre progression sera définitivement effacée.'); ?>
+                    </p>
+                    <div class="profile-reset-confirm-actions">
+                        <button type="button" class="profile-reset-cancel" data-reset="cancel">
+                            <?php echo htmlspecialchars($translations['cancel'] ?? 'Annuler'); ?>
+                        </button>
+                        <button type="button" class="profile-reset-yes" data-reset="yes">
+                            <span data-step="1"><?php echo htmlspecialchars($translations['profile_reset_yes1'] ?? 'Oui, continuer'); ?></span>
+                            <span data-step="2" hidden><?php echo htmlspecialchars($translations['profile_reset_yes2'] ?? 'Oui, tout effacer'); ?></span>
+                        </button>
+                    </div>
+                </div>
+                <p class="profile-reset-all-done" id="profileResetDone" role="status" aria-live="polite" hidden>
+                    <?php echo htmlspecialchars($translations['profile_reset_done'] ?? 'Progression réinitialisée.'); ?>
+                </p>
                 <p class="profile-reset-all-note">
                     <?php echo htmlspecialchars($translations['profile_reset_all_note'] ?? 'Cette action efface toute votre progression (levels, victoires, préférences).'); ?>
                 </p>

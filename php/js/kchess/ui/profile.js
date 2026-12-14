@@ -935,25 +935,53 @@ const ProfilePage = {
         const btn = document.getElementById('profileResetAllBtn');
         if (!btn) return;
 
+        // Double confirmation dans la page : window.confirm() renvoie false sans rien
+        // afficher dans une WebView (app) ou si Safari iOS a bloqué les dialogues.
+        const panel = document.getElementById('profileResetConfirm');
+        const done = document.getElementById('profileResetDone');
+        let step = 0;
+
+        const showStep = (n) => {
+            step = n;
+            if (!panel) return;
+            panel.hidden = n === 0;
+            btn.hidden = n !== 0;
+            panel.querySelectorAll('[data-step]').forEach(el => {
+                el.hidden = el.dataset.step !== String(n);
+            });
+            if (n > 0) panel.querySelector('[data-reset="cancel"]')?.focus();
+        };
+
         btn.addEventListener('click', () => {
-            const ok = window.confirm(
-                'Réinitialiser TOUS les levels ?\n\n' +
-                'Toute votre progression sera définitivement effacée.'
-            );
-            if (!ok) return;
-
-            try {
-                localStorage.removeItem(this.STORAGE_KEY);
-                localStorage.removeItem('kchess.selectedBotLevel');
-            } catch (e) {
-                console.warn('Impossible de réinitialiser la progression.', e);
-            }
-
-            if (typeof BotTrainingProgress !== 'undefined' && typeof BotTrainingProgress.render === 'function') {
-                BotTrainingProgress.render();
-            }
-            this.renderLevels();
+            if (done) done.hidden = true;
+            if (panel) showStep(1);
+            else if (window.confirm('Réinitialiser TOUS les levels ?')
+                && window.confirm('Vraiment sûr ? Toute votre progression sera définitivement effacée.')) this.resetAll();
         });
+
+        panel?.addEventListener('click', (e) => {
+            const action = e.target.closest('[data-reset]')?.dataset.reset;
+            if (action === 'cancel') { showStep(0); btn.focus(); return; }
+            if (action !== 'yes') return;
+            if (step === 1) { showStep(2); return; }
+            showStep(0);
+            this.resetAll();
+            if (done) done.hidden = false;
+        });
+    },
+
+    resetAll() {
+        try {
+            localStorage.removeItem(this.STORAGE_KEY);
+            localStorage.removeItem('kchess.selectedBotLevel');
+        } catch (e) {
+            console.warn('Impossible de réinitialiser la progression.', e);
+        }
+
+        if (typeof BotTrainingProgress !== 'undefined' && typeof BotTrainingProgress.render === 'function') {
+            BotTrainingProgress.render();
+        }
+        this.renderLevels();
     }
 };
 
