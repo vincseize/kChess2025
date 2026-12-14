@@ -366,5 +366,11 @@
     "pf_app_title": "Install the app",
     "pf_app_android_btn": "Download the APK",
     "pf_app_android_note": "Open the downloaded file, then allow installs from this source.",
-    "pf_app_ios_note": "In Safari: tap Share, then “Add to Home Screen”."
+    "pf_app_ios_note": "In Safari: tap Share, then “Add to Home Screen”.",
+    "pf_app_ios_btn": "Install on iPhone",
+    "pf_app_ios_step1": "Open this link in Safari:",
+    "pf_app_ios_step2": "Tap the Share button (square with an arrow).",
+    "pf_app_ios_step3": "Choose “Add to Home Screen”, then “Add”.",
+    "pf_app_ios_copy": "Copy link",
+    "pf_app_ios_copied": "Link copied!"
 }

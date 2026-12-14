@@ -715,7 +715,55 @@ if ($profileStandalone):
                     </div>
                     <div class="profile-app-card" data-os="ios">
                         <h3><i class="bi bi-apple" aria-hidden="true"></i> iPhone / iPad</h3>
+                        <button type="button" class="profile-search-btn profile-app-btn" id="profileIosBtn" aria-expanded="false" aria-controls="profileIosSteps">
+                            <i class="bi bi-box-arrow-down" aria-hidden="true"></i>
+                            <span><?php echo htmlspecialchars($translations['pf_app_ios_btn'] ?? 'Installer sur iPhone'); ?></span>
+                        </button>
+                        <div class="profile-app-link">
+                            <a href="index.php" id="profileIosLink">index.php</a>
+                            <button type="button" class="profile-app-copy" id="profileIosCopy"
+                                    data-done="<?php echo htmlspecialchars($translations['pf_app_ios_copied'] ?? 'Lien copié !'); ?>">
+                                <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                <span><?php echo htmlspecialchars($translations['pf_app_ios_copy'] ?? 'Copier le lien'); ?></span>
+                            </button>
+                        </div>
+                        <ol class="profile-app-steps" id="profileIosSteps" hidden>
+                            <li><?php echo htmlspecialchars($translations['pf_app_ios_step1'] ?? 'Ouvrez ce lien dans Safari :'); ?> <strong class="profile-app-steps-url"></strong></li>
+                            <li><?php echo htmlspecialchars($translations['pf_app_ios_step2'] ?? 'Touchez le bouton Partager (carré avec une flèche).'); ?></li>
+                            <li><?php echo htmlspecialchars($translations['pf_app_ios_step3'] ?? "Choisissez « Sur l'écran d'accueil », puis « Ajouter »."); ?></li>
+                        </ol>
                         <p><?php echo htmlspecialchars($translations['pf_app_ios_note'] ?? "Dans Safari : bouton Partager, puis « Sur l'écran d'accueil »."); ?></p>
+                        <script>
+                            // Bouton « Installer sur iPhone » : affiche les étapes Safari ; lien de l'app (absolu) + copie
+                            (function () {
+                                var btn = document.getElementById("profileIosBtn");
+                                var steps = document.getElementById("profileIosSteps");
+                                var link = document.getElementById("profileIosLink");
+                                var copy = document.getElementById("profileIosCopy");
+                                if (!btn || !steps || !link || !copy) return;
+                                var url = new URL("index.php", location.href).href;
+                                link.href = url;
+                                link.textContent = url;
+                                steps.querySelector(".profile-app-steps-url").textContent = url;
+                                btn.addEventListener("click", function () {
+                                    steps.hidden = !steps.hidden;
+                                    btn.setAttribute("aria-expanded", steps.hidden ? "false" : "true");
+                                });
+                                var label = copy.querySelector("span");
+                                var initial = label.textContent;
+                                var done = function () {
+                                    label.textContent = copy.dataset.done;
+                                    setTimeout(function () { label.textContent = initial; }, 2000);
+                                };
+                                copy.addEventListener("click", function () {
+                                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                                        navigator.clipboard.writeText(url).then(done, function () { window.prompt("", url); });
+                                    } else {
+                                        window.prompt("", url);
+                                    }
+                                });
+                            })();
+                        </script>
                     </div>
                 </div>
                 <script>

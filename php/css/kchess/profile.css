@@ -877,5 +877,39 @@ button.profile-club-player:focus-visible { border-color: var(--success-color); o
 
 .profile-app-btn:hover,
 .profile-app-btn:focus-visible { color: #04201a; }
+.profile-app-btn { touch-action: manipulation; font: inherit; cursor: pointer; }
+
+.profile-app-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 0.78rem;
+}
+.profile-app-link a { color: var(--success-color); word-break: break-all; }
+.profile-app-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--site-border);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--site-text);
+    font: inherit;
+    font-size: 0.76rem;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.profile-app-steps {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--site-text);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+.profile-app-steps strong { word-break: break-all; }
+.profile-app-steps[hidden] { display: none; }
 .profile-app-card[hidden] { display: none; }
 .profile-app[hidden] { display: none; }

@@ -366,5 +366,11 @@
     "pf_app_title": "App installeren",
     "pf_app_android_btn": "APK downloaden",
     "pf_app_android_note": "Open het gedownloade bestand en sta installatie vanuit deze bron toe.",
-    "pf_app_ios_note": "In Safari: tik op Delen en daarna op „Zet op beginscherm”."
+    "pf_app_ios_note": "In Safari: tik op Delen en daarna op „Zet op beginscherm”.",
+    "pf_app_ios_btn": "Installeren op iPhone",
+    "pf_app_ios_step1": "Open deze link in Safari:",
+    "pf_app_ios_step2": "Tik op de knop Delen (vierkant met een pijl).",
+    "pf_app_ios_step3": "Kies „Zet op beginscherm” en daarna „Voeg toe”.",
+    "pf_app_ios_copy": "Link kopiëren",
+    "pf_app_ios_copied": "Link gekopieerd!"
 }

@@ -366,5 +366,11 @@
     "pf_app_title": "Installa l'app",
     "pf_app_android_btn": "Scarica l'APK",
     "pf_app_android_note": "Apri il file scaricato, poi consenti l'installazione da questa origine.",
-    "pf_app_ios_note": "In Safari: tocca Condividi, poi «Aggiungi alla schermata Home»."
+    "pf_app_ios_note": "In Safari: tocca Condividi, poi «Aggiungi alla schermata Home».",
+    "pf_app_ios_btn": "Installa su iPhone",
+    "pf_app_ios_step1": "Apri questo link in Safari:",
+    "pf_app_ios_step2": "Tocca il pulsante Condividi (quadrato con una freccia).",
+    "pf_app_ios_step3": "Scegli «Aggiungi alla schermata Home», poi «Aggiungi».",
+    "pf_app_ios_copy": "Copia link",
+    "pf_app_ios_copied": "Link copiato!"
 }
