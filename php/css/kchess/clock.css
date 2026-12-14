@@ -118,6 +118,10 @@ body {
     text-align: center;
     cursor: default;
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;   /* pas de délai double-tap / zoom */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
 }
 
 .clock-face:not(:disabled) {

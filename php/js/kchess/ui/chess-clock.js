@@ -33,8 +33,44 @@
     const soundStorageKey = 'kchess.clock.sound';
     let soundOn = true;
     try { soundOn = localStorage.getItem(soundStorageKey) !== '0'; } catch (error) { /* son activé par défaut */ }
+    // Son du clic : Web Audio (buffer pré-décodé, silence de tête retiré) = latence minimale.
+    // Repli sur <audio> si Web Audio indisponible ou fichier non décodable.
     const clickSound = new Audio(divider.dataset.soundSrc);
     clickSound.preload = 'auto';
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+    let clickBuffer = null;
+    if (AudioCtx) {
+        try { audioCtx = new AudioCtx({ latencyHint: 'interactive' }); } catch (error) { audioCtx = null; }
+    }
+    if (audioCtx) {
+        fetch(divider.dataset.soundSrc)
+            .then(response => response.arrayBuffer())
+            .then(data => new Promise((resolve, reject) => audioCtx.decodeAudioData(data, resolve, reject)))
+            .then(buffer => { clickBuffer = trimLeadingSilence(buffer); })
+            .catch(() => { clickBuffer = null; });
+        // déverrouillage autoplay au tout premier geste
+        const unlock = () => { if (audioCtx.state === 'suspended') audioCtx.resume(); };
+        document.addEventListener('pointerdown', unlock, { capture: true });
+        document.addEventListener('keydown', unlock, { capture: true });
+    }
+
+    function trimLeadingSilence(buffer) {
+        const threshold = 0.02;
+        let start = buffer.length;
+        for (let c = 0; c < buffer.numberOfChannels; c++) {
+            const data = buffer.getChannelData(c);
+            for (let i = 0; i < Math.min(start, data.length); i++) {
+                if (Math.abs(data[i]) > threshold) { start = i; break; }
+            }
+        }
+        if (start <= 0 || start >= buffer.length) return buffer;
+        const trimmed = audioCtx.createBuffer(buffer.numberOfChannels, buffer.length - start, buffer.sampleRate);
+        for (let c = 0; c < buffer.numberOfChannels; c++) {
+            trimmed.getChannelData(c).set(buffer.getChannelData(c).subarray(start));
+        }
+        return trimmed;
+    }
     const customTimeStorageKey = 'kchess.clock.customTimes';
 
     let initialTime = 600;
@@ -362,6 +398,16 @@
 
     function playClick() {
         if (!soundOn) return;
+        if (audioCtx && clickBuffer) {
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const source = audioCtx.createBufferSource();
+                source.buffer = clickBuffer;
+                source.connect(audioCtx.destination);
+                source.start(0);
+                return;
+            } catch (error) { /* repli <audio> ci-dessous */ }
+        }
         try {
             clickSound.currentTime = 0;
             const result = clickSound.play();
@@ -383,15 +429,28 @@
         if (show) dividerResetNo.focus();
     }
 
-    clockButtons.forEach(button => button.addEventListener('click', () => {
-        if (!hasStarted && button.dataset.player === 'black') {
+    function pressClock(player) {
+        if (!hasStarted && player === 'black') {
+            start();       // départ immédiat, le son suit
             playClick();
-            start();
-        } else if (running && button.dataset.player === activePlayer) {
+        } else if (running && player === activePlayer) {
+            switchTurn();  // le temps est arrêté avant de jouer le son
             playClick();
-            switchTurn();
         }
-    }));
+    }
+
+    // Déclenchement dès l'appui (pointerdown) et non au relâchement (click) ;
+    // le click reste pour le clavier (Entrée / Espace sur le bouton, event.detail === 0).
+    clockButtons.forEach(button => {
+        button.addEventListener('pointerdown', event => {
+            if (event.button !== 0 || button.disabled) return;
+            event.preventDefault();
+            pressClock(button.dataset.player);
+        });
+        button.addEventListener('click', event => {
+            if (event.detail === 0) pressClock(button.dataset.player);
+        });
+    });
 
     // Barre centrale
     dividerPlayPause.addEventListener('click', () => {
@@ -447,8 +506,9 @@
         const targetIsButton = event.target instanceof Element && event.target.closest('button');
         if (event.code === 'Space' && !event.repeat && !targetIsButton) {
             event.preventDefault();
-            if (running) playClick();
+            const wasRunning = running;
             switchTurn();
+            if (wasRunning) playClick();
         } else if (event.key === 'Escape') {
             if (!dividerConfirm.hidden) showResetConfirm(false);
             else if (settings.hidden) openSettings();
