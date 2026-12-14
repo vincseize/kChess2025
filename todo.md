@@ -154,6 +154,10 @@ V1.9.7
 - ~~SEO prep V2 : titles + meta description + canonical + robots~~ ✅ *(php/seo.php nouveau helper (canonical construit depuis l'hôte courant comme les OG V1.9.1 — migration de domaine sans édition) ; index.php + header.php (app.php) : title « CharlyChess — Les échecs, progressivement » (le « v1.9.4 » en title partait dans les résultats Google), meta description fr, robots index,follow, canonical sans query ; profile.php : noindex,follow (résultats dynamiques FFE, contenu dupliqué — décision) ; infos.php déjà noindex ; php -l OK ×4 ; vérifié local + prod : title/description/canonical/robots servis sur la home et app.php, noindex sur profile)*
 - RESTE V2 (après achat du domaine) : robots.txt + sitemap.xml à la racine du domaine (hors de portée du FTP actuel, limité à /charlychess/ — même contrainte que assetlinks.json, cf. docs/RD_APK.md), soumission Google Search Console, redirections 301 vinc.kinneri.com → charlychess.com, maj manifest/PWA/APK
 
+V1.9.11
+
+- Test une PWA, jouable !? *(à creuser : aujourd'hui sw.js = pass-through sans cache → PWA installable mais rien hors ligne ; jouable offline = précacher pages + JS/CSS/images/sons des parties vs bot et de la pendule, cache versionné par game-config.json `version` pour ne pas coller un vieux deploy ; FFE/FIDE/save parties restent en ligne ; tester install + mode avion sur mobile)*
+
 V2.0
 
 Nom de domaine
