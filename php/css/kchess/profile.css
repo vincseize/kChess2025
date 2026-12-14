@@ -801,3 +801,49 @@ button.profile-club-player:focus-visible { border-color: var(--success-color); o
 .clubs-local-note code { font-size: 0.72rem; }
 .clubs-local .profile-search-btn { align-self: flex-start; }
 @media (max-width: 900px) { .clubs-local-grid { grid-template-columns: 1fr; } }
+
+/* --- Installer l'application (APK Android / iPhone via Safari) --- */
+.profile-app { margin-bottom: 22px; }
+.profile-app h2 i { margin-right: 4px; }
+
+.profile-app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.profile-app-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--site-border);
+    border-radius: 9px;
+    background: var(--site-surface-alt);
+}
+
+.profile-app-card h3 {
+    margin: 0;
+    color: var(--site-text);
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.profile-app-card p {
+    margin: 0;
+    color: var(--site-text-muted);
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+.profile-app-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    align-self: flex-start;
+    text-decoration: none;
+}
+
+.profile-app-btn:hover,
+.profile-app-btn:focus-visible { color: #04201a; }

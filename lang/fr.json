@@ -362,5 +362,9 @@
                 ]
             }
         ]
-    }
+    },
+    "pf_app_title": "Installer l'application",
+    "pf_app_android_btn": "Télécharger l'APK",
+    "pf_app_android_note": "Ouvrez le fichier téléchargé, puis autorisez l'installation depuis cette source.",
+    "pf_app_ios_note": "Dans Safari : bouton Partager, puis « Sur l'écran d'accueil »."
 }

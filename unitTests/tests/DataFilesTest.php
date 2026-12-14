@@ -46,6 +46,15 @@ final class DataFilesTest extends TestCase
         }
     }
 
+    public function testAndroidApkIsPublishedForProfileDownload(): void
+    {
+        $apk = KCHESS_ROOT . '/php/download/charlychess.apk';
+        $this->assertFileExists($apk);
+        $this->assertSame("PK\x03\x04", (string) file_get_contents($apk, false, null, 0, 4), 'APK = archive zip');
+        $this->assertStringContainsString('href="download/charlychess.apk"', (string) file_get_contents(KCHESS_ROOT . '/php/profile.php'));
+        $this->assertFileExists(KCHESS_ROOT . '/php/download/.htaccess');
+    }
+
     public function testBotLevelFilesExist(): void
     {
         // Les storages de progression sont indexés par numéro de level : un level ne doit pas disparaître.

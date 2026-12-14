@@ -681,8 +681,6 @@ if ($profileStandalone):
             </section>
             <?php endif; ?>
 
-            </div>
-
             <div class="profile-levels" aria-labelledby="profile-levels-title">
                 <div class="profile-levels-head">
                     <h2 id="profile-levels-title">
@@ -697,6 +695,29 @@ if ($profileStandalone):
                     <i class="bi bi-emoji-neutral" aria-hidden="true"></i>
                     <?php echo htmlspecialchars($translations['profile_levels_empty'] ?? 'Aucun level complété pour le moment.'); ?>
                 </p>
+            </div>
+
+            <div class="profile-app" aria-labelledby="profile-app-title">
+                <div class="profile-levels-head">
+                    <h2 id="profile-app-title">
+                        <i class="bi bi-phone" aria-hidden="true"></i>
+                        <?php echo htmlspecialchars($translations['pf_app_title'] ?? "Installer l'application"); ?>
+                    </h2>
+                </div>
+                <div class="profile-app-grid">
+                    <div class="profile-app-card">
+                        <h3><i class="bi bi-android2" aria-hidden="true"></i> Android</h3>
+                        <a class="profile-search-btn profile-app-btn" href="download/charlychess.apk" download="CharlyChess.apk">
+                            <i class="bi bi-download" aria-hidden="true"></i>
+                            <span><?php echo htmlspecialchars($translations['pf_app_android_btn'] ?? "Télécharger l'APK"); ?></span>
+                        </a>
+                        <p><?php echo htmlspecialchars($translations['pf_app_android_note'] ?? "Ouvrez le fichier téléchargé, puis autorisez l'installation depuis cette source."); ?></p>
+                    </div>
+                    <div class="profile-app-card">
+                        <h3><i class="bi bi-apple" aria-hidden="true"></i> iPhone / iPad</h3>
+                        <p><?php echo htmlspecialchars($translations['pf_app_ios_note'] ?? "Dans Safari : bouton Partager, puis « Sur l'écran d'accueil »."); ?></p>
+                    </div>
+                </div>
             </div>
 
             <div class="profile-actions">

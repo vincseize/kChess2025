@@ -1,0 +1,9 @@
+# /php/download : fichiers à télécharger (APK Android)
+AddType application/vnd.android.package-archive .apk
+<IfModule mod_headers.c>
+    <FilesMatch "\.apk$">
+        Header set Content-Disposition "attachment; filename=CharlyChess.apk"
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+Options -Indexes

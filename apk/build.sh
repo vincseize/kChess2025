@@ -30,4 +30,8 @@ JAVA_HOME="$JH" cmd //c "$(cygpath -w "$BT")\\\\apksigner.bat" sign \
   --ks-key-alias charlychess --ks-pass "$KS_PASS" --key-pass "$KS_PASS" \
   --out "$(cygpath -w "$PWD")\\\\$OUT" build/aligned.apk
 
-echo "OK : $OUT"
+# Copie publiée pour le téléchargement depuis la page Profil (php/download/, déployé par le panel)
+mkdir -p ../php/download
+cp "$OUT" ../php/download/charlychess.apk
+
+echo "OK : $OUT (+ php/download/charlychess.apk)"

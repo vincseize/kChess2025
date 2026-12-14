@@ -34,12 +34,24 @@ bash apk/build.sh
 # → apk/dist/charlychess-vX.Y.Z.apk
 ```
 
+`build.sh` copie aussi l'APK dans `php/download/charlychess.apk` (V1.9.12) :
+c'est le fichier téléchargé depuis la page **Profil → Installer l'application**,
+envoyé en prod par le panel admin comme le reste de `php/`
+(`php/download/.htaccess` : type MIME APK + téléchargement en pièce jointe).
+
 ## Installation sur Android
 
-1. Copier `apk/dist/charlychess-v1.9.2.apk` sur le téléphone
-   (câble, mail, WhatsApp…).
+1. Page **Profil** → « Télécharger l'APK » (ou copier `apk/dist/charlychess-vX.Y.Z.apk`
+   sur le téléphone : câble, mail, WhatsApp…).
 2. Ouvrir le fichier → autoriser « installer depuis cette source ».
 3. L'app se lance en plein écran sur le site, pas de barre d'adresse.
+
+## iOS
+
+Pas d'APK équivalente : une app iOS exige un Mac + Xcode, un compte Apple
+Developer (99 $/an) et une distribution App Store / TestFlight (pas d'installation
+de fichier comme sur Android). La page Profil indique donc l'installation PWA :
+Safari → Partager → « Sur l'écran d'accueil » (icône + plein écran).
 
 Pour une mise à jour : rebuild avec versionCode+1 dans `AndroidManifest.xml`,
 même keystore obligatoire (sinon désinstallation requise).
