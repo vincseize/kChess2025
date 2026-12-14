@@ -460,6 +460,12 @@ body {
     user-select: none;
 }
 
+/* Copie côté Noirs (joueur en face) : tête en bas, comme sa pendule */
+.clock-divider-increment.is-flipped:not([hidden]) {
+    display: inline-block;
+    transform: rotate(180deg);
+}
+
 .clock-divider-increment[hidden],
 .clock-divider-actions[hidden],
 .clock-divider-confirm[hidden] {

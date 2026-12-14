@@ -18,7 +18,8 @@
                 "project_flow_mapper.php",
                 "config/ftp-config.json",
                 "config/ftp-config.example.json",
-                "js/kchess/bots/unitTests/results/"
+                "js/kchess/bots/unitTests/results/",
+                "_tmp_*"
             ]
         },
         {

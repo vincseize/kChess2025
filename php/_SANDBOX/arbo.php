@@ -1,5 +1,5 @@
 <?php
-// arbo.php - Génère arbo.txt : arborescence + tailles (Ko) du projet.
+// arbo.php - Génère arbo.txt : arborescence + date de modification + tailles (Ko) du projet.
 // En-tête : date de génération | version (game-config.json) | copyright.
 
 $exclude = ['node_modules', '.git', 'vendor', 'logs', 'tmp', 'arbo.txt', 'arbo.php', 'bootstrap', 'TEMPLATE_LAYOUT','templateOLD','fonts','tests','webfonts'];
@@ -16,16 +16,24 @@ if (is_readable($cfgFile)) {
 
 $h = fopen($output, 'w');
 
+// Ligne alignée : nom | date de modification (colonne fixe) | taille en Ko (alignée à droite)
+const ARBO_DATE_COL = 64;
+function arbo_line(string $left, string $path, string $size): string {
+    $pad = max(2, ARBO_DATE_COL - mb_strlen($left, 'UTF-8'));
+    return $left . str_repeat(' ', $pad) . date('Y-m-d H:i', (int) filemtime($path))
+        . '  ' . str_pad($size, 12, ' ', STR_PAD_LEFT) . "\n";
+}
+
 function scan($dir, $exclude, $depth = 0, $h) {
     $items = array_diff(scandir($dir), ['.', '..']);
     foreach ($items as $item) {
         $path = $dir . '/' . $item;
         if (is_dir($path) && !in_array($item, $exclude)) {
-            fwrite($h, str_repeat('  ', $depth) . '📁 ' . $item . "\n");
+            fwrite($h, arbo_line(str_repeat('  ', $depth) . '📁 ' . $item, $path, ''));
             scan($path, $exclude, $depth + 1, $h);
         } elseif (!is_dir($path)) {
-            $sizeKo = number_format(filesize($path) / 1024, 1);
-            fwrite($h, str_repeat('  ', $depth) . '📄 ' . $item . ' (' . $sizeKo . ' Ko)' . "\n");
+            $sizeKo = number_format(filesize($path) / 1024, 1) . ' Ko';
+            fwrite($h, arbo_line(str_repeat('  ', $depth) . '📄 ' . $item, $path, $sizeKo));
         }
     }
 }

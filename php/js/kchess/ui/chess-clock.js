@@ -171,6 +171,7 @@
         black: document.getElementById('blackTime')
     };
     const dividerIncrement = document.getElementById('dividerIncrement');
+    const dividerIncrementBlack = document.getElementById('dividerIncrementBlack');
 
     function formatTime(totalSeconds) {
         const seconds = Math.max(0, Math.ceil(totalSeconds));
@@ -178,8 +179,11 @@
     }
 
     function updateDisplay() {
-        dividerIncrement.hidden = increment <= 0;
-        dividerIncrement.textContent = `+${increment}s`;
+        // incrément affiché des deux côtés de la barre (côté Noirs : tête en bas)
+        for (const badge of [dividerIncrement, dividerIncrementBlack]) {
+            badge.hidden = increment <= 0;
+            badge.textContent = `+${increment}s`;
+        }
         for (const player of ['white', 'black']) {
             timeElements[player].textContent = formatTime(times[player]);
             const panel = document.querySelector(`[data-player-panel="${player}"]`);

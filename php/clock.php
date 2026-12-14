@@ -80,6 +80,7 @@ $version = htmlspecialchars((string) getVersion(), ENT_QUOTES, 'UTF-8');
                     <button type="button" class="clock-divider-btn" id="dividerReset" aria-label="<?php echo $translate('reset'); ?>" title="<?php echo $translate('reset'); ?>">
                         <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
                     </button>
+                    <span class="clock-divider-increment is-flipped" id="dividerIncrementBlack" aria-hidden="true" hidden></span>
                 </div>
                 <div class="clock-divider-group center">
                     <button type="button" class="clock-divider-btn primary" id="dividerPlayPause" aria-label="<?php echo $translate('ready'); ?>" title="<?php echo $translate('ready'); ?>">

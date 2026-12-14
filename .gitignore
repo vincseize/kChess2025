@@ -20,3 +20,6 @@ php/cache/deploy-progress.json
 apk/keystore/
 apk/build/
 apk/dist/
+
+# PHPUnit
+unitTests/.phpunit.cache/
