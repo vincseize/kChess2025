@@ -697,7 +697,7 @@ if ($profileStandalone):
                 </p>
             </div>
 
-            <div class="profile-app" aria-labelledby="profile-app-title">
+            <div class="profile-app" id="profileApp" aria-labelledby="profile-app-title">
                 <div class="profile-levels-head">
                     <h2 id="profile-app-title">
                         <i class="bi bi-phone" aria-hidden="true"></i>
@@ -705,7 +705,7 @@ if ($profileStandalone):
                     </h2>
                 </div>
                 <div class="profile-app-grid">
-                    <div class="profile-app-card">
+                    <div class="profile-app-card" data-os="android">
                         <h3><i class="bi bi-android2" aria-hidden="true"></i> Android</h3>
                         <a class="profile-search-btn profile-app-btn" href="download/charlychess.apk" download="CharlyChess.apk">
                             <i class="bi bi-download" aria-hidden="true"></i>
@@ -713,11 +713,30 @@ if ($profileStandalone):
                         </a>
                         <p><?php echo htmlspecialchars($translations['pf_app_android_note'] ?? "Ouvrez le fichier téléchargé, puis autorisez l'installation depuis cette source."); ?></p>
                     </div>
-                    <div class="profile-app-card">
+                    <div class="profile-app-card" data-os="ios">
                         <h3><i class="bi bi-apple" aria-hidden="true"></i> iPhone / iPad</h3>
                         <p><?php echo htmlspecialchars($translations['pf_app_ios_note'] ?? "Dans Safari : bouton Partager, puis « Sur l'écran d'accueil »."); ?></p>
                     </div>
                 </div>
+                <script>
+                    // OS du visiteur : iPhone/iPad -> pas d’APK (carte Android masquée) ; Android -> carte iPhone masquée ; ordinateur -> les deux.
+                    (function () {
+                        var ua = navigator.userAgent || "";
+                        var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+                        var android = !ios && /Android/i.test(ua);
+                        var box = document.getElementById("profileApp");
+                        if (!box) return;
+                        // déjà dans l’app (WebView de l’APK ou icône installée) : rien à installer
+                        var inApp = /; wv\)/.test(ua) || navigator.standalone === true
+                            || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+                        if (inApp) { box.hidden = true; return; }
+                        if (!ios && !android) return;
+                        box.dataset.os = ios ? "ios" : "android";
+                        box.querySelectorAll(".profile-app-card[data-os]").forEach(function (card) {
+                            card.hidden = card.dataset.os !== box.dataset.os;
+                        });
+                    })();
+                </script>
             </div>
 
             <div class="profile-actions">

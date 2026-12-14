@@ -847,3 +847,5 @@ button.profile-club-player:focus-visible { border-color: var(--success-color); o
 
 .profile-app-btn:hover,
 .profile-app-btn:focus-visible { color: #04201a; }
+.profile-app-card[hidden] { display: none; }
+.profile-app[hidden] { display: none; }
