@@ -55,6 +55,8 @@ $share_base = $share_scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(str_replace(
     
     <link rel="icon" type="image/svg+xml" href="img/icon.svg">
     <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/icon-180x180.png">
+    <meta name="apple-mobile-web-app-title" content="<?php echo htmlspecialchars($config['app_name'] ?? 'CharlyChess'); ?>">
     <meta name="theme-color" content="<?php echo htmlspecialchars($config['colors']['background'] ?? '#0B2024'); ?>">
 
     <!-- V1.9.1 : meta de partage (WhatsApp / réseaux) -->

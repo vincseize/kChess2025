@@ -835,6 +835,11 @@ button.profile-club-player:focus-visible { border-color: var(--success-color); o
 /* --- Installer l'application (APK Android / iPhone via Safari) --- */
 .profile-app { margin-bottom: 22px; }
 .profile-app h2 i { margin-right: 4px; }
+.profile-app-version { font-size: 0.8rem; color: var(--site-text-muted, #666); }
+.profile-app-qr { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.profile-app-qr > div { padding: 6px; background: #fff; border-radius: 8px; line-height: 0; }
+.profile-app-qr img { width: 132px; height: 132px; }
+.profile-app-qr-label { font-size: 0.75rem; color: var(--site-text-muted, #666); text-align: center; }
 
 .profile-app-grid {
     display: grid;

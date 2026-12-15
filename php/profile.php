@@ -9,6 +9,11 @@ $config = loadGameConfig();
 $currentLang = $config['current_lang'] ?? 'fr';
 $translations = $config['lang'][$currentLang] ?? [];
 $assetVersion = $version ?? getVersion();
+// Dépôt d'install (APK) : chemin centralisé dans game-config.json (le site peut changer d'adresse)
+$installCfg = is_array($config['install'] ?? null) ? $config['install'] : [];
+$apkPath = $installCfg['apk_path'] ?? 'download/charlychess.apk';
+$apkName = $installCfg['apk_download_name'] ?? 'CharlyChess.apk';
+$apkVersion = (string)($installCfg['apk_version'] ?? ''); // version de l'APK publiée (≠ version du site)
 
 // ═══════════════════════════════════════════════════════════════
 // Éditeur des clubs + import FFE (V1.8.3) — LOCAL uniquement.
@@ -373,6 +378,9 @@ if ($profileStandalone):
     <title><?php echo htmlspecialchars(($translations['profile'] ?? 'Profil') . ' - ' . ($config['app_name'] ?? 'CharlyChess')); ?></title>
     <meta name="robots" content="noindex, follow">
     <link rel="icon" type="image/svg+xml" href="img/icon.svg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/icon-180x180.png">
+    <meta name="apple-mobile-web-app-title" content="<?php echo htmlspecialchars($config['app_name'] ?? 'CharlyChess'); ?>">
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/bootstrap-icons.css">
     <style>
@@ -707,10 +715,19 @@ if ($profileStandalone):
                 <div class="profile-app-grid">
                     <div class="profile-app-card" data-os="android">
                         <h3><i class="bi bi-android2" aria-hidden="true"></i> Android</h3>
-                        <a class="profile-search-btn profile-app-btn" href="download/charlychess.apk" download="CharlyChess.apk">
+                        <?php if ($apkVersion !== ''): ?>
+                        <span class="profile-app-version">
+                            <?php echo htmlspecialchars(str_replace('{version}', $apkVersion, $translations['pf_app_version'] ?? 'Version disponible : {version}')); ?>
+                        </span>
+                        <?php endif; ?>
+                        <a class="profile-search-btn profile-app-btn" href="<?php echo htmlspecialchars($apkPath); ?>" download="<?php echo htmlspecialchars($apkName); ?>">
                             <i class="bi bi-download" aria-hidden="true"></i>
                             <span><?php echo htmlspecialchars($translations['pf_app_android_btn'] ?? "Télécharger l'APK"); ?></span>
                         </a>
+                        <div class="profile-app-qr">
+                            <div id="profileApkQr" role="img" aria-label="<?php echo htmlspecialchars($translations['pf_app_qr'] ?? "Scannez ce QR code pour partager l'application"); ?>"></div>
+                            <span class="profile-app-qr-label"><?php echo htmlspecialchars($translations['pf_app_qr'] ?? "Scannez ce QR code pour partager l'application"); ?></span>
+                        </div>
                         <p><?php echo htmlspecialchars($translations['pf_app_android_note'] ?? "Ouvrez le fichier téléchargé, puis autorisez l'installation depuis cette source."); ?></p>
                     </div>
                     <div class="profile-app-card" data-os="ios">
@@ -719,6 +736,10 @@ if ($profileStandalone):
                             <i class="bi bi-box-arrow-down" aria-hidden="true"></i>
                             <span><?php echo htmlspecialchars($translations['pf_app_ios_btn'] ?? 'Installer sur iPhone'); ?></span>
                         </button>
+                        <div class="profile-app-qr">
+                            <div id="profileIosQr" role="img" aria-label="<?php echo htmlspecialchars($translations['pf_app_qr'] ?? "Scannez ce QR code pour partager l'application"); ?>"></div>
+                            <span class="profile-app-qr-label"><?php echo htmlspecialchars($translations['pf_app_qr'] ?? "Scannez ce QR code pour partager l'application"); ?></span>
+                        </div>
                         <div class="profile-app-link">
                             <a href="index.php" id="profileIosLink">index.php</a>
                             <button type="button" class="profile-app-copy" id="profileIosCopy"
@@ -728,7 +749,7 @@ if ($profileStandalone):
                             </button>
                         </div>
                         <ol class="profile-app-steps" id="profileIosSteps" hidden>
-                            <li><?php echo htmlspecialchars($translations['pf_app_ios_step1'] ?? 'Ouvrez ce lien dans Safari :'); ?> <strong class="profile-app-steps-url"></strong></li>
+                            <li id="profileIosStepOpen"><?php echo htmlspecialchars($translations['pf_app_ios_step1'] ?? 'Ouvrez ce lien dans Safari :'); ?> <strong class="profile-app-steps-url"></strong></li>
                             <li><?php echo htmlspecialchars($translations['pf_app_ios_step2'] ?? 'Touchez le bouton Partager (carré avec une flèche).'); ?></li>
                             <li><?php echo htmlspecialchars($translations['pf_app_ios_step3'] ?? "Choisissez « Sur l'écran d'accueil », puis « Ajouter »."); ?></li>
                         </ol>
@@ -766,6 +787,25 @@ if ($profileStandalone):
                         </script>
                     </div>
                 </div>
+                <?php // Chargée ici (et non en bas de page) : le script inline qui suit en a besoin immédiatement ?>
+                <script src="js/qrcode.min.js?v=<?php echo htmlspecialchars((string)$assetVersion); ?>"></script>
+                <script>
+                    // QR codes de partage téléphone → téléphone : lien APK (Android) et lien de l'app (iOS).
+                    // URLs absolues construites depuis l'hôte courant : aucun domaine codé en dur.
+                    (function () {
+                        if (typeof qrcode !== "function") return;
+                        var render = function (id, text) {
+                            var el = document.getElementById(id);
+                            if (!el) return;
+                            var qr = qrcode(0, "M");
+                            qr.addData(text);
+                            qr.make();
+                            el.innerHTML = qr.createImgTag(4, 4);
+                        };
+                        render("profileApkQr", new URL(<?php echo json_encode($apkPath); ?>, location.href).href);
+                        render("profileIosQr", new URL("index.php", location.href).href);
+                    })();
+                </script>
                 <script>
                     // OS du visiteur : iPhone/iPad -> pas d’APK (carte Android masquée) ; Android -> carte iPhone masquée ; ordinateur -> les deux.
                     (function () {
@@ -783,6 +823,13 @@ if ($profileStandalone):
                         box.querySelectorAll(".profile-app-card[data-os]").forEach(function (card) {
                             card.hidden = card.dataset.os !== box.dataset.os;
                         });
+                        // iPhone, vrai navigateur (pas la vue intégrée de WhatsApp, Instagram…) : la page est
+                        // installable telle quelle, inutile de rouvrir le lien ; étapes affichées d'office.
+                        if (ios && /Safari\//.test(ua)) {
+                            document.getElementById("profileIosStepOpen").hidden = true;
+                            document.getElementById("profileIosSteps").hidden = false;
+                            document.getElementById("profileIosBtn").setAttribute("aria-expanded", "true");
+                        }
                     })();
                 </script>
             </div>

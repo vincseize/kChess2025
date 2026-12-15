@@ -1,27 +1,33 @@
 Arborescence du dossier : C:\xampp\htdocs\kChess2025
-Généré le : 14/12/2026 18:16
-Version : 1.9.10 | Copy; LRDS 2025-2026
+Généré le : 15/12/2026 12:35
+Version : 1.9.18 | Copy; LRDS 2025-2026
 
 📄 .gitignore                                                    2026-12-14 18:13        0.6 Ko
 📄 .htaccess                                                     2026-12-04 19:20        1.5 Ko
 📄 AGENTS.md                                                     2026-12-04 15:50        1.3 Ko
 📄 README.md                                                     2026-12-13 04:50        7.7 Ko
-📁 apk                                                           2026-12-04 21:31              
-  📄 AndroidManifest.xml                                         2026-12-04 21:30        1.1 Ko
-  📁 build                                                       2026-12-04 21:31              
-    📄 aligned.apk                                               2026-12-04 21:31       11.1 Ko
-    📄 base.apk                                                  2026-12-04 21:31        8.8 Ko
-    📁 classes                                                   2026-12-04 21:31              
-      📁 com                                                     2026-12-04 21:31              
-        📁 lrds                                                  2026-12-04 21:31              
-          📁 charlychess                                         2026-12-04 21:31              
-            📄 MainActivity$1.class                              2026-12-04 21:31        1.2 Ko
-            📄 MainActivity.class                                2026-12-04 21:31        2.6 Ko
-    📄 classes.dex                                               2026-12-04 21:31        4.0 Ko
-    📄 res.zip                                                   2026-12-04 21:31        7.3 Ko
-    📄 unsigned.apk                                              2026-12-04 21:31       11.1 Ko
-  📄 build.sh                                                    2026-12-04 21:31        1.6 Ko
-  📁 dist                                                        2026-12-04 21:31              
+📁 apk                                                           2026-12-15 12:19              
+  📄 AndroidManifest.xml                                         2026-12-15 12:19        1.1 Ko
+  📁 build                                                       2026-12-15 12:19              
+    📄 aligned.apk                                               2026-12-15 12:19       11.1 Ko
+    📄 base.apk                                                  2026-12-15 12:19        8.8 Ko
+    📁 classes                                                   2026-12-15 12:19              
+      📁 com                                                     2026-12-15 12:19              
+        📁 lrds                                                  2026-12-15 12:19              
+          📁 charlychess                                         2026-12-15 12:19              
+            📄 MainActivity$1.class                              2026-12-15 12:19        1.2 Ko
+            📄 MainActivity.class                                2026-12-15 12:19        2.6 Ko
+    📄 classes.dex                                               2026-12-15 12:19        4.0 Ko
+    📄 res.zip                                                   2026-12-15 12:19        7.3 Ko
+    📄 unsigned.apk                                              2026-12-15 12:19       11.1 Ko
+  📄 build.sh                                                    2026-12-14 18:58        1.8 Ko
+  📁 dist                                                        2026-12-15 12:19              
+    📄 charlychess-v1.9.12.apk                                   2026-12-14 18:58       20.5 Ko
+    📄 charlychess-v1.9.12.apk.idsig                             2026-12-14 18:58        5.5 Ko
+    📄 charlychess-v1.9.16.apk                                   2026-12-15 12:04       20.5 Ko
+    📄 charlychess-v1.9.16.apk.idsig                             2026-12-15 12:04        5.5 Ko
+    📄 charlychess-v1.9.17.apk                                   2026-12-15 12:19       20.5 Ko
+    📄 charlychess-v1.9.17.apk.idsig                             2026-12-15 12:19        5.5 Ko
     📄 charlychess-v1.9.2.apk                                    2026-12-04 21:31       20.5 Ko
     📄 charlychess-v1.9.2.apk.idsig                              2026-12-04 21:31        5.5 Ko
   📁 java                                                        2026-12-04 21:30              
@@ -37,12 +43,12 @@ Version : 1.9.10 | Copy; LRDS 2025-2026
       📄 ic_launcher.png                                         2026-12-04 21:30       15.1 Ko
 📄 arbo.txt                                                      2026-12-04 14:30        4.1 Ko
 📄 content_mobile.php                                            2026-12-06 15:02       13.6 Ko
-📁 docs                                                          2026-12-04 21:31              
+📁 docs                                                          2026-12-14 18:58              
   📄 ARCHITECTURE_BOTS.md                                        2026-11-23 23:46       12.4 Ko
   📄 AUDIT_BOTS.md                                               2026-11-23 23:46        9.4 Ko
   📄 BOTS_DECISION_FLOWS.md                                      2026-11-23 23:46       16.4 Ko
   📄 PARTIES_FAVORITES.md                                        2026-11-23 23:46        0.3 Ko
-  📄 RD_APK.md                                                   2026-12-04 21:31        2.4 Ko
+  📄 RD_APK.md                                                   2026-12-14 18:58        3.1 Ko
   📄 RD_CLUBS.md                                                 2026-12-04 16:12        7.1 Ko
   📄 README.md                                                   2026-11-23 23:46        4.7 Ko
   📄 echecs_chapitre16.pdf                                       2026-11-23 23:46    1,100.7 Ko
@@ -51,37 +57,38 @@ Version : 1.9.10 | Copy; LRDS 2025-2026
   📄 AGENTS.md                                                   2026-12-13 04:49        2.5 Ko
   📄 AUDIT_SECURITE.md                                           2026-12-13 04:50        5.4 Ko
   📄 README.md                                                   2026-12-13 04:50        3.9 Ko
-📁 lang                                                          2026-12-06 15:04              
-  📄 de.json                                                     2026-12-06 15:03       16.1 Ko
-  📄 en.json                                                     2026-12-06 15:03       15.0 Ko
-  📄 es.json                                                     2026-12-06 15:03       16.2 Ko
-  📄 fr.json                                                     2026-12-06 15:03       16.4 Ko
-  📄 it.json                                                     2026-12-06 15:03       16.2 Ko
-  📄 nl.json                                                     2026-12-06 15:03       16.0 Ko
-📁 php                                                           2026-12-14 18:15              
+📁 lang                                                          2026-12-15 12:15              
+  📄 de.json                                                     2026-12-15 12:14       16.9 Ko
+  📄 en.json                                                     2026-12-15 12:14       15.7 Ko
+  📄 es.json                                                     2026-12-15 12:15       17.0 Ko
+  📄 fr.json                                                     2026-12-15 12:14       17.2 Ko
+  📄 it.json                                                     2026-12-15 12:14       16.9 Ko
+  📄 nl.json                                                     2026-12-15 12:14       16.7 Ko
+  📄 ru.json                                                     2026-12-15 12:14       22.1 Ko
+📁 php                                                           2026-12-15 12:24              
   📁 _SANDBOX                                                    2026-12-14 18:16              
     📄 .htaccess                                                 2026-12-03 16:53        0.2 Ko
     📄 arbo.bat                                                  2026-11-23 23:46        0.3 Ko
     📄 arbo.php                                                  2026-12-14 18:16        2.0 Ko
-    📄 arbo.txt                                                  2026-12-14 18:16        6.0 Ko
+    📄 arbo.txt                                                  2026-12-15 12:35        6.6 Ko
     📄 gen_icons.py                                              2026-11-23 23:46        1.6 Ko
     📄 gen_icons_chrome.py                                       2026-11-23 23:46        3.5 Ko
   📄 admin.php                                                   2026-12-04 19:11       33.8 Ko
-  📄 app.php                                                     2026-12-05 19:34        9.1 Ko
+  📄 app.php                                                     2026-12-15 12:24        9.2 Ko
   📁 cache                                                       2026-12-04 18:22              
     📄 .htaccess                                                 2026-12-03 17:54        0.2 Ko
-    📄 deploy-progress.json                                      2026-12-14 17:44        0.1 Ko
+    📄 deploy-progress.json                                      2026-12-15 12:25        0.2 Ko
     📁 fide                                                      2026-11-23 23:46              
       📄 0e917c7374809c33523a3ba335887c86.json                   2026-11-25 00:57        3.7 Ko
       📄 9d7268c0754db2b28edfd0885c570cb0.json                   2026-12-03 19:03        0.1 Ko
       📄 bd72798b7cb5ee4e200aa027e28cccde.json                   2026-12-03 19:03        0.4 Ko
   📄 clock.php                                                   2026-12-14 18:15       13.7 Ko
-  📁 config                                                      2026-12-14 18:13              
+  📁 config                                                      2026-12-15 12:24              
     📄 .htaccess                                                 2026-12-03 17:54        0.3 Ko
     📄 clubs.json                                                2026-12-04 16:12       10.4 Ko
     📄 ftp-config.example.json                                   2026-12-14 18:13        0.7 Ko
-    📄 ftp-config.json                                           2026-12-03 22:13        0.7 Ko
-    📄 game-config.json                                          2026-12-14 17:40       52.9 Ko
+    📄 ftp-config.json                                           2026-12-15 12:15        0.8 Ko
+    📄 game-config.json                                          2026-12-15 12:34       53.1 Ko
     📄 parties.json                                              2026-11-24 00:08        9.6 Ko
   📄 config-loader.php                                           2026-12-03 16:52       10.6 Ko
   📄 content.php                                                 2026-12-05 19:05       15.5 Ko
@@ -92,7 +99,7 @@ Version : 1.9.10 | Copy; LRDS 2025-2026
     📄 bootstrap-icons.css                                       2026-11-23 23:46       93.4 Ko
     📄 bootstrap.min.css                                         2026-11-23 23:46      227.3 Ko
     📄 font-awesome.min.css                                      2026-11-23 23:46       23.2 Ko
-    📁 kchess                                                    2026-12-14 18:15              
+    📁 kchess                                                    2026-12-15 12:00              
       📄 captured-pieces.css                                     2026-12-05 19:02        4.2 Ko
       📄 chess-board-animations.css                              2026-11-23 23:46        0.6 Ko
       📄 chess-board-base.css                                    2026-11-23 23:46        1.8 Ko
@@ -105,7 +112,7 @@ Version : 1.9.10 | Copy; LRDS 2025-2026
       📄 components.css                                          2026-12-04 20:29        6.7 Ko
       📄 layout.css                                              2026-12-03 19:52        9.3 Ko
       📄 newGame.css                                             2026-12-04 20:46       31.0 Ko
-      📄 profile.css                                             2026-12-03 19:24       24.9 Ko
+      📄 profile.css                                             2026-12-15 12:00       28.4 Ko
       📄 promotion-modal.css                                     2026-11-23 23:46        4.8 Ko
       📄 responsive.css                                          2026-12-04 00:51        3.5 Ko
       📄 utilities.css                                           2026-11-23 23:46        0.4 Ko
@@ -120,6 +127,9 @@ Version : 1.9.10 | Copy; LRDS 2025-2026
       📄 preset5.css                                             2026-11-23 23:46        1.1 Ko
       📄 preset6.css                                             2026-11-23 23:46        1.1 Ko
     📄 responsive.css                                            2026-11-23 23:46        1.8 Ko
+  📁 download                                                    2026-12-14 18:57              
+    📄 .htaccess                                                 2026-12-14 18:57        0.3 Ko
+    📄 charlychess.apk                                           2026-12-15 12:19       20.5 Ko
   📄 engine-scripts.php                                          2026-12-04 14:29        3.9 Ko
   📄 fide.php                                                    2026-12-03 16:56        5.1 Ko
   📄 footer.php                                                  2026-11-26 15:40        0.1 Ko
@@ -154,13 +164,13 @@ Version : 1.9.10 | Copy; LRDS 2025-2026
     📄 icon.svg                                                  2026-12-04 19:39        1.6 Ko
     📄 opera-game-poster.png                                     2026-11-23 23:46       28.3 Ko
     📄 opera-game.gif                                            2026-11-23 23:46      515.8 Ko
-  📄 index.php                                                   2026-12-04 23:50        6.8 Ko
+  📄 index.php                                                   2026-12-15 12:34        7.0 Ko
   📄 infos.php                                                   2026-12-06 15:02        5.5 Ko
   📁 joke                                                        2026-12-05 19:09              
     📄 joke.css                                                  2026-12-05 19:08        0.9 Ko
     📄 joke.js                                                   2026-12-05 19:08        6.7 Ko
     📄 whale.svg                                                 2026-12-05 19:08        1.4 Ko
-  📁 js                                                          2026-11-23 23:46              
+  📁 js                                                          2026-12-15 11:58              
     📄 bootstrap.bundle.min.js                                   2026-11-23 23:46       78.8 Ko
     📄 bootstrap.min.js                                          2026-11-23 23:46       35.1 Ko
     📄 check_device.js                                           2026-11-23 23:46       13.4 Ko
@@ -268,7 +278,7 @@ Version : 1.9.10 | Copy; LRDS 2025-2026
         📄 sound-manager.js                                      2026-12-03 19:35        4.4 Ko
       📁 debug                                                   2026-11-23 23:46              
         📄 device-logger.js                                      2026-11-23 23:46        5.1 Ko
-      📁 ui                                                      2026-12-14 18:15              
+      📁 ui                                                      2026-12-14 20:26              
         📄 bot-training-progress.js                              2026-12-04 20:11        8.9 Ko
         📄 captured-pieces.js                                    2026-12-05 18:37        3.6 Ko
         📄 chess-clock.js                                        2026-12-14 18:15       22.0 Ko
@@ -281,7 +291,7 @@ Version : 1.9.10 | Copy; LRDS 2025-2026
         📄 chess-game-ui-timer.js                                2026-12-04 21:27        6.7 Ko
         📄 new-game-handler.js                                   2026-12-03 18:16       12.9 Ko
         📄 pgn-parser.js                                         2026-11-23 23:46       10.5 Ko
-        📄 profile.js                                            2026-12-03 18:49       39.8 Ko
+        📄 profile.js                                            2026-12-14 20:26       41.0 Ko
       📁 validators                                              2026-12-04 14:15              
         📄 move-executor.js                                      2026-12-04 14:15        8.8 Ko
         📄 move-handler-core.js                                  2026-12-04 00:43        7.0 Ko
@@ -300,6 +310,7 @@ Version : 1.9.10 | Copy; LRDS 2025-2026
         📄 validator-interface.js                                2026-11-23 23:46        3.9 Ko
     📄 lightbox.min.js                                           2026-11-23 23:46        7.6 Ko
     📄 mousescroll.js                                            2026-11-23 23:46        9.3 Ko
+    📄 qrcode.min.js                                             2026-12-15 11:58       20.3 Ko
     📄 respond.min.js                                            2026-11-23 23:46        3.9 Ko
     📄 smoothscroll.js                                           2026-11-23 23:46        6.4 Ko
     📄 wow.min.js                                                2026-11-23 23:46        4.7 Ko
@@ -310,7 +321,7 @@ Version : 1.9.10 | Copy; LRDS 2025-2026
   📄 manifest.json                                               2026-12-04 19:40        0.7 Ko
   📄 newGame.php                                                 2026-12-06 15:02       32.7 Ko
   📄 parties_save.php                                            2026-12-03 16:56        3.2 Ko
-  📄 profile.php                                                 2026-12-06 15:06       46.3 Ko
+  📄 profile.php                                                 2026-12-15 12:34       58.4 Ko
   📄 project_flow_mapper.php                                     2026-11-23 23:46        3.0 Ko
   📄 seo.php                                                     2026-12-04 23:47        0.8 Ko
   📁 sounds                                                      2026-11-23 23:46              
@@ -349,11 +360,11 @@ Version : 1.9.10 | Copy; LRDS 2025-2026
     📄 chess.png                                                 2026-11-23 23:46        1.1 Ko
     📄 chess_logo.ico                                            2026-11-23 23:46        2.6 Ko
     📄 icon.png                                                  2026-11-23 23:46        1.1 Ko
-📄 todo.md                                                       2026-12-13 05:23       18.4 Ko
+📄 todo.md                                                       2026-12-14 18:38       18.8 Ko
 📁 unitTests                                                     2026-12-14 18:13              
   📄 .htaccess                                                   2026-12-14 15:34        0.3 Ko
   📁 .phpunit.cache                                              2026-12-14 18:13              
-    📄 test-results                                              2026-12-14 18:15        2.0 Ko
+    📄 test-results                                              2026-12-15 12:34        2.3 Ko
   📄 README.md                                                   2026-12-14 18:13        1.7 Ko
   📄 phpunit.phar                                                2026-12-14 15:34    5,647.3 Ko
   📄 phpunit.xml                                                 2026-12-14 18:13        0.5 Ko

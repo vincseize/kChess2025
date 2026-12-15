@@ -358,12 +358,14 @@
                 "title": "Installare l’app",
                 "items": [
                     "Su telefono o tablet usa «Aggiungi alla schermata Home» (PWA). È disponibile anche un’app Android.",
-                    "Disponibile in francese, inglese, spagnolo, tedesco, italiano e olandese."
+                    "Disponibile in francese, inglese, spagnolo, tedesco, italiano, olandese e russo."
                 ]
             }
         ]
     },
     "pf_app_title": "Installa l'app",
+    "pf_app_version": "Versione disponibile: {version}",
+    "pf_app_qr": "Scansiona questo QR code per condividere l'app",
     "pf_app_android_btn": "Scarica l'APK",
     "pf_app_android_note": "Apri il file scaricato, poi consenti l'installazione da questa origine.",
     "pf_app_ios_note": "In Safari: tocca Condividi, poi «Aggiungi alla schermata Home».",

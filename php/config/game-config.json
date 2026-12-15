@@ -1,18 +1,24 @@
 {
     "app_name": "CharlyChess",
-    "version": "1.9.15",
+    "version": "1.9.18",
     "author": "Karlova",
     "author2": "von Vincseize",
+    "install": {
+        "apk_path": "download/charlychess.apk",
+        "apk_download_name": "CharlyChess.apk",
+        "apk_version": "1.9.17"
+    },
     "default_theme": "classic",
     "default_lang": "fr",
-    "available_langs": ["fr", "en", "es", "de", "it", "nl"],
+    "available_langs": ["fr", "en", "es", "de", "it", "nl", "ru"],
     "lang_meta": {
         "fr": { "flag": "\ud83c\uddeb\ud83c\uddf7", "name": "Français" },
         "en": { "flag": "\ud83c\uddec\ud83c\udde7", "name": "English" },
         "es": { "flag": "\ud83c\uddea\ud83c\uddf8", "name": "Español" },
         "de": { "flag": "\ud83c\udde9\ud83c\uddea", "name": "Deutsch" },
         "it": { "flag": "\ud83c\uddee\ud83c\uddf9", "name": "Italiano" },
-        "nl": { "flag": "\ud83c\uddf3\ud83c\uddf1", "name": "Nederlands" }
+        "nl": { "flag": "\ud83c\uddf3\ud83c\uddf1", "name": "Nederlands" },
+        "ru": { "flag": "\ud83c\uddf7\ud83c\uddfa", "name": "Русский" }
     },
     "bots_elo": {
         "1": 250,
@@ -34,7 +40,8 @@
         "flip_board": true,
         "move_history": true,
         "move_validation": true,
-        "responsive": true
+        "responsive": true,
+        "joke": false
     },
     "colors": {
         "background": "#0B2024",

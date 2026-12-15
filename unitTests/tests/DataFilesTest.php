@@ -48,11 +48,27 @@ final class DataFilesTest extends TestCase
 
     public function testAndroidApkIsPublishedForProfileDownload(): void
     {
-        $apk = KCHESS_ROOT . '/php/download/charlychess.apk';
+        $config = json_decode((string) file_get_contents(KCHESS_ROOT . '/php/config/game-config.json'), true);
+        $install = $config['install'] ?? [];
+        $apk = KCHESS_ROOT . '/php/' . ($install['apk_path'] ?? '');
         $this->assertFileExists($apk);
         $this->assertSame("PK\x03\x04", (string) file_get_contents($apk, false, null, 0, 4), 'APK = archive zip');
-        $this->assertStringContainsString('href="download/charlychess.apk"', (string) file_get_contents(KCHESS_ROOT . '/php/profile.php'));
+        $this->assertStringContainsString('href="<?php echo htmlspecialchars($apkPath); ?>"', (string) file_get_contents(KCHESS_ROOT . '/php/profile.php'));
         $this->assertFileExists(KCHESS_ROOT . '/php/download/.htaccess');
+        // La version affichée doit être celle de l'APK construite
+        $manifest = (string) file_get_contents(KCHESS_ROOT . '/apk/AndroidManifest.xml');
+        $this->assertStringContainsString('android:versionName="' . ($install['apk_version'] ?? '?') . '"', $manifest);
+    }
+
+    public function testQrLibraryIsLoadedBeforeItsInlineUse(): void
+    {
+        // Régression V1.9.17 : librairie chargée après le script inline => QR codes vides, sans erreur.
+        $html = (string) file_get_contents(KCHESS_ROOT . '/php/profile.php');
+        $lib = strpos($html, 'src="js/qrcode.min.js');
+        $use = strpos($html, 'typeof qrcode');
+        $this->assertIsInt($lib);
+        $this->assertIsInt($use);
+        $this->assertLessThan($use, $lib);
     }
 
     public function testBotLevelFilesExist(): void

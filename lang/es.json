@@ -358,12 +358,14 @@
                 "title": "Instalar la aplicación",
                 "items": [
                     "En móvil o tableta, usa «Añadir a la pantalla de inicio» (PWA). También hay una aplicación Android.",
-                    "Disponible en francés, inglés, español, alemán, italiano y neerlandés."
+                    "Disponible en francés, inglés, español, alemán, italiano, neerlandés y ruso."
                 ]
             }
         ]
     },
     "pf_app_title": "Instalar la aplicación",
+    "pf_app_version": "Versión disponible: {version}",
+    "pf_app_qr": "Escanea este código QR para compartir la aplicación",
     "pf_app_android_btn": "Descargar el APK",
     "pf_app_android_note": "Abre el archivo descargado y permite la instalación desde esta fuente.",
     "pf_app_ios_note": "En Safari: botón Compartir y luego «Añadir a pantalla de inicio».",

@@ -358,12 +358,14 @@
                 "title": "Install the app",
                 "items": [
                     "On a phone or tablet, use “Add to home screen” (PWA). An Android app is also available.",
-                    "Available in French, English, Spanish, German, Italian and Dutch."
+                    "Available in French, English, Spanish, German, Italian, Dutch and Russian."
                 ]
             }
         ]
     },
     "pf_app_title": "Install the app",
+    "pf_app_version": "Available version: {version}",
+    "pf_app_qr": "Scan this QR code to share the app",
     "pf_app_android_btn": "Download the APK",
     "pf_app_android_note": "Open the downloaded file, then allow installs from this source.",
     "pf_app_ios_note": "In Safari: tap Share, then “Add to Home Screen”.",
